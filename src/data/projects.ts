@@ -9,7 +9,7 @@ const projects: IProjectItem[] = [
     icon: "/skills/nextjs.png",
     repoType: RepoType.Public,
     projectType: ProjectType.Personal,
-    url: "https://drive.google.com/file/d/1o1PXLE25EkY2OdbgKqukt6VLeV8kNX3g/view",
+    url: "https://shipgoods-web.onrender.com/",
     githubUrl: "https://github.com/Himu25/ShipGoods",
     tags: [
       "Next.js",

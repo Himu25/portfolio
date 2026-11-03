@@ -45,7 +45,7 @@ Nixon Bit — Frontend Intern, Noida, India (Remote), July 2023 – October 2023
 
 PROJECTS
 
-ShipGoods: Logistics & Shipment Platform (May 2026 – Present) — Next.js, React, Redux Toolkit,
+ShipGoods: Logistics & Shipment Platform (May 2026 – Present, live at shipgoods-web.onrender.com) — Next.js, React, Redux Toolkit,
 Tailwind CSS, Node.js, MongoDB, Redis, Socket.IO, Kafka, Groq LLM
 - Built pixel-perfect, responsive booking, live-tracking and admin screens in Next.js, Tailwind CSS
   and Redux Toolkit, rendering routes and rotating driver markers on Leaflet maps from live Socket.IO
@@ -57,9 +57,9 @@ Tailwind CSS, Node.js, MongoDB, Redis, Socket.IO, Kafka, Groq LLM
   validated locations into MongoDB, dropping GPS jumps over 5 km and matching bookings to drivers
   within 100 km.
 
-BidKaro — Svelte, TypeScript, Node.js, Redis: real-time auction platform with live bidding.
+BidKaro — Svelte, TypeScript, Node.js, Redis: real-time auction platform with live bidding (bid-karo.vercel.app).
 Ticketing App — Next.js, TypeScript, Docker, Kubernetes, Stripe, NATS: microservices ticket marketplace.
-AI Blog (IIITU) — Next.js, Prisma, MongoDB, NextAuth: blog platform for IIIT Una students.
+AI Blog (IIITU) — Next.js, Prisma, MongoDB, NextAuth: blog platform for IIIT Una students (ai-blog-iiitu.vercel.app).
 
 This portfolio itself is built with Next.js, TypeScript, Tailwind CSS and Framer Motion, and this
 assistant is an LLM feature he wired up with Groq.
