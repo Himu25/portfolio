@@ -1,15 +1,15 @@
 const ABOUT_ME_CONTEXT = `
 Name: Himanshu Singh
 Location: Noida, India
-Role: Backend Engineer, interested in Agentic AI / LLM systems
+Role: Full-Stack Engineer, frontend-first (React / Next.js / TypeScript), building LLM-powered features
 Status: Immediate joiner, open to Noida, Delhi, Gurgaon, Bangalore, Pune, Hyderabad
 Contact: Himanshu638684@gmail.com · +91-6386845325 · github.com/Himu25 · linkedin.com/in/Himanshu255
 
 SUMMARY
-Software Engineer with 1 year of full-time experience at MAQ Software and 1+ year of internship
-experience, building scalable backend services and full-stack web applications using Node.js,
-TypeScript, React, PostgreSQL and Redis. Improved a data pipeline's ingestion speed 6x and built an
-LLM-powered AI voice agent. Solved 300+ DSA problems on LeetCode and other platforms.
+Software Engineer with 1 year at MAQ Software and 1+ year of internships building React.js, Next.js
+and TypeScript apps with Redux, Vite, Jest unit testing, reusable components and pixel-perfect UIs,
+backed by Node.js APIs. Has shipped LLM features (Groq function calling voice agent, OpenAI-powered
+page builder). Immediate joiner. Looking for Frontend / Full-Stack (LLM) roles.
 
 EDUCATION
 Indian Institute of Information Technology (IIIT) Una, Himachal Pradesh, India
@@ -18,71 +18,63 @@ B.Tech in Computer Science and Engineering, 2021 – 2025
 EXPERIENCE
 
 MAQ Software — Software Engineer I, Noida, India (On-site), June 2025 – May 2026
-- Secured a multi-tenant monitoring platform using Microsoft Entra ID authentication, tenant-scoped
-  request isolation, and role-based access control (RBAC) for dashboard views and actions.
-- Reduced dashboard load time 75% (2.4s to 0.6s) by partitioning PostgreSQL telemetry tables by day,
-  adding BRIN indexes, and serving charts from pre-aggregated minute/hour/day rollups.
-- Cut database read load by adding Redis query caching with per-granularity TTLs and per-tenant
-  rate limiting, so one busy tenant can't slow down others.
-- Increased telemetry ingestion throughput 6x by building Azure Event Hubs consumers that bulk-load
-  data with PostgreSQL COPY and idempotent upserts, making failed batches safe to retry.
+- Reduced initial JavaScript load by 58% (205 kB to 87 kB gzipped) for a multi-tenant React
+  monitoring dashboard with route-based code splitting using React.lazy, Suspense and error boundaries.
+- Rendered 1.2M+ weekly telemetry events per tenant as at most 170 chart points (over 7,000x less
+  data) by designing Recharts visualizations around server-side time bucketing, on a platform sized
+  for 17M+ events/day.
+- Delivered live, flicker-free dashboards across 8 pages with 30-second background auto-refresh via
+  a reusable React data-fetching hook with AbortController cancellation.
+- Eliminated unexpected logouts by cutting duplicate token refresh calls from 4-6 to 1 with in-memory
+  access tokens and a shared silent-refresh flow on top of rotating refresh tokens.
 
 MobiGuest — Software Development Intern, Bangalore, India (Remote), November 2023 – December 2024
-- Reduced manual front-desk work 60% by building a 5-step digital guest check-in flow (ID upload,
-  room selection, preferences, payment) in React and Redux with persisted form state.
-- Migrated hotel business logic from Firebase Functions to Node.js REST APIs with schema
-  validation, standardized responses, and structured logging.
-- Integrated 30+ REST APIs into the Next.js hotel portal with consistent loading, error, and toast
-  states.
-- Built a drag-and-resize QR page builder with React-RND and the OpenAI API for branded digital
-  menus and guest-service pages with AI-generated backgrounds.
+- Reduced manual front-desk work 60% with a 5-step guest check-in flow in React.js and Redux (ID
+  upload, room selection, preferences, payment) with form state persisted across steps.
+- Integrated 30+ REST APIs into the Next.js hotel portal with error handling, reusable loading states
+  and AbortController request cancellation.
+- Built a drag-and-resize QR code builder with React-RND and the OpenAI API for branded digital menus
+  and guest-service pages with AI-generated backgrounds.
+- Migrated hotel business logic from Firebase Functions to Node.js REST APIs with JSON schema
+  validation, standardized responses and structured logging.
 
 Nixon Bit — Frontend Intern, Noida, India (Remote), July 2023 – October 2023
-- Built the frontend architecture for a CDR (call-detail record) analysis platform used by law
-  enforcement: auth, case workflows, analysis views, protected routing.
-- Implemented Formik + Yup validation across login, signup, profile, password, and case-creation
-  forms.
-- Developed a CDR/IPDR file scanning pipeline that parses large multi-format call-detail CSVs into
-  structured Redux datasets for analysis and geo mapping.
+- Built the frontend for a CDR (call-detail record) analysis platform used by law enforcement: auth,
+  case workflows, analysis views, protected routing, Formik + Yup validation, and a CSV parsing
+  pipeline into Redux datasets for analysis and geo mapping.
 
 PROJECTS
 
-ShipGoods (May 2026 – Present) — Next.js, Node.js, MongoDB, Redis, Socket.IO, Kafka, Groq LLM,
-Docker, Kubernetes
-- Built an LLM-powered AI voice agent (using Groq function calling over 6 guarded tools) that calls
-  riders in-app when their driver is 5 km away and again on arrival, answering ETA, driver, and
-  car-finder questions in Hindi.
-- Enabled horizontal scaling of real-time driver tracking with the Socket.IO Redis adapter, routing
-  location and booking events to per-user and per-driver rooms across all server instances over
-  JWT-authenticated sockets.
-- Engineered a Kafka pipeline that streams validated driver locations into MongoDB, filtering out
-  invalid coordinates and GPS jumps over 5 km, and matched bookings to drivers within 100 km using
-  MongoDB geospatial queries.
+ShipGoods: Logistics & Shipment Platform (May 2026 – Present) — Next.js, React, Redux Toolkit,
+Tailwind CSS, Node.js, MongoDB, Redis, Socket.IO, Kafka, Groq LLM
+- Built pixel-perfect, responsive booking, live-tracking and admin screens in Next.js, Tailwind CSS
+  and Redux Toolkit, rendering routes and rotating driver markers on Leaflet maps from live Socket.IO
+  updates.
+- Built an LLM-powered AI voice agent that calls riders in-app when the driver is 5 km away and on
+  arrival, answering ETA, driver and car-finder questions in Hindi via Groq function calling over 6
+  guarded tools.
+- Scaled real-time driver tracking with the Socket.IO Redis adapter and a Kafka pipeline that streams
+  validated locations into MongoDB, dropping GPS jumps over 5 km and matching bookings to drivers
+  within 100 km.
 
-BidKaro — Svelte, TypeScript, Node.js, Redis
-- Real-time auction/bidding platform with secure authentication and smooth, low-latency bidding
-  flows.
+BidKaro — Svelte, TypeScript, Node.js, Redis: real-time auction platform with live bidding.
+Ticketing App — Next.js, TypeScript, Docker, Kubernetes, Stripe, NATS: microservices ticket marketplace.
+AI Blog (IIITU) — Next.js, Prisma, MongoDB, NextAuth: blog platform for IIIT Una students.
 
-Ticketing App — Next.js, TypeScript, Docker, Kubernetes, Stripe, NATS
-- Microservices ticketing platform with its own auth service, ticket trading between services via a
-  NATS event bus, and Stripe payments, deployed with Docker and orchestrated with Kubernetes.
-
-AI Blog (IIITU) — Next.js, Prisma, MongoDB, NextAuth
-- Blog platform for IIIT Una students with AI-generated content assistance and secure NextAuth
-  authentication.
+This portfolio itself is built with Next.js, TypeScript, Tailwind CSS and Framer Motion, and this
+assistant is an LLM feature he wired up with Groq.
 
 SKILLS
-Languages: JavaScript, TypeScript, Java
-Backend: Node.js, Express.js, Fastify, REST APIs, Microservices, Caching, Rate Limiting
-Frontend: React, Next.js, Redux, Tailwind CSS, HTML, CSS
-Databases: PostgreSQL, MongoDB, MySQL, Redis
-Messaging & Real-time: Azure Event Hubs, Kafka, Socket.IO (Redis adapter), BullMQ
-Cloud & DevOps: Azure, Firebase, Docker, Kubernetes, Git, Linux
-AI & LLMs: AI Agents, LLM Function Calling, MCP, Prompt Guardrails, Groq, OpenAI API, Claude,
-GitHub Copilot
+Languages: JavaScript (ES6+), TypeScript, Java, SQL
+Frontend: React.js, Next.js, Redux, Redux Toolkit, Vite, HTML, CSS, Tailwind CSS
+Testing & Tools: Jest, React Testing Library, Git, GitHub
+Backend & Databases: Node.js, REST APIs, MongoDB, Redis
+Cloud & DevOps: Azure (Functions, Entra ID, Application Insights), Azure DevOps, Firebase, Docker,
+Kubernetes, Linux
+Messaging & AI: Kafka, Socket.IO, LLM Function Calling, OpenAI API, Groq
 
 ACHIEVEMENTS
-- Solved 300+ DSA problems on LeetCode and other platforms.
+- Solved 300+ DSA problems on online platforms.
 `.trim();
 
 export default ABOUT_ME_CONTEXT;

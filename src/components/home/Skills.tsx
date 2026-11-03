@@ -24,7 +24,7 @@ export default function Skills({ id }: { id: string }) {
             Skills
           </p>
           <h2 className="display mt-4 max-w-2xl text-4xl font-bold md:text-5xl">
-            Tools I use to move systems from idea to production.
+            Frontend-first stack, with the backend and LLM tools to ship end to end.
           </h2>
         </div>
 

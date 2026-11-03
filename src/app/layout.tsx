@@ -33,10 +33,10 @@ const plexMono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-  title: `${Strings.fullName} · Backend Engineer | Immediate Joiner`,
+  title: `${Strings.fullName} · Full-Stack Engineer (Frontend + LLM) | Immediate Joiner`,
   description: `${Strings.seeking}. ${Strings.tagline} ${Strings.openLocationsLabel}.`,
   openGraph: {
-    title: `${Strings.fullName} · Backend Engineer | Immediate Joiner`,
+    title: `${Strings.fullName} · Full-Stack Engineer (Frontend + LLM) | Immediate Joiner`,
     description: `${Strings.seeking}. ${Strings.openLocationsLabel}.`,
     type: "website",
   },

@@ -9,13 +9,12 @@ const experiences: IExperienceItem[] = [
     isCurrentJob: false,
     location: "Noida, India (On-site)",
     shortDescription:
-      "Backend engineer on a multi-tenant monitoring platform — cut dashboard load time 75% and scaled ingestion 6x.",
+      "Frontend-focused engineer on a multi-tenant React monitoring dashboard — cut initial JS load 58% and kept 8 live pages flicker-free.",
     description: [
-      "Cut dashboard load time 75% (2.4s to 0.6s) by partitioning PostgreSQL telemetry tables by day, adding BRIN indexes, and serving charts from pre-aggregated minute/hour/day rollups.",
-      "Scaled telemetry ingestion 6x by building BullMQ workers that bulk-load data with PostgreSQL COPY and idempotent upserts, making failed batches safe to retry.",
-      "Secured the platform with Microsoft Entra ID authentication, tenant-scoped request isolation, and role-based access control (RBAC) across every dashboard view and action.",
-      "Cut PostgreSQL read load with Redis result caching (grain-aware TTLs) and per-tenant rate limiting, so one busy tenant can't slow down the rest.",
-      "Shipped anomaly detection and short-term forecasting with EWMA and Holt methods for ~90-minute early warnings on telemetry trends.",
+      "Reduced initial JavaScript load by 58% (205 kB → 87 kB gzipped) for a multi-tenant React monitoring dashboard with route-based code splitting using React.lazy, Suspense and error boundaries.",
+      "Rendered 1.2M+ weekly telemetry events per tenant as at most 170 chart points (over 7,000× less data) by designing Recharts visualizations around server-side time bucketing, on a platform sized for 17M+ events/day.",
+      "Delivered live, flicker-free dashboards across 8 pages with 30-second background auto-refresh via a reusable React data-fetching hook with AbortController cancellation, so stale responses never overwrite newer data.",
+      "Eliminated unexpected logouts by cutting duplicate token refresh calls from 4–6 to 1 with in-memory access tokens and a shared silent-refresh flow on top of rotating refresh tokens.",
     ],
   },
   {
@@ -26,12 +25,12 @@ const experiences: IExperienceItem[] = [
     isCurrentJob: false,
     location: "Bangalore, India (Remote)",
     shortDescription:
-      "Shipped a 5-step digital check-in flow and 30+ REST API integrations for a hotel guest-experience platform.",
+      "Built a 5-step React/Redux check-in flow, 30+ API integrations in Next.js and an OpenAI-powered QR page builder for hotels.",
     description: [
-      "Reduced manual front-desk work 60% by building a 5-step guest check-in flow with Redux across personal details, documents, rooms, preferences, and payment.",
-      "Integrated 30+ REST APIs into a Next.js frontend with async handling, consistent loading, error states, and toast notifications.",
-      "Migrated business logic from Firebase Functions to Node.js REST APIs with schema validation, standardized responses, and structured logging.",
-      "Built responsive QR experiences with React-RND and OpenAI APIs for customizable digital menus and guest services.",
+      "Reduced manual front-desk work by 60% by building a 5-step guest check-in flow in React.js and Redux (ID upload, room selection, preferences, payment) with form state persisted across steps.",
+      "Integrated 30+ REST APIs into the Next.js hotel portal with proper error handling, reusable loading states and AbortController request cancellation, preventing stale responses when users switched screens.",
+      "Built a drag-and-resize QR code builder with React-RND and the OpenAI API, letting hotels design branded digital menus and guest-service pages with AI-generated backgrounds.",
+      "Improved production debuggability by migrating hotel business logic from Firebase Functions to Node.js REST APIs with JSON schema validation, standardized responses and structured logging.",
     ],
   },
   {

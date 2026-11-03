@@ -10,7 +10,7 @@ export default function About({ id }: { id: string }) {
   const stats = [
     { label: "Availability", value: "Immediate" },
     { label: "Industry exp", value: "1 yr" },
-    { label: "Intern + freelance", value: "1.5+ yrs" },
+    { label: "Internships", value: "1+ yr" },
     { label: "DSA solved", value: "300+" },
   ];
 
@@ -25,17 +25,19 @@ export default function About({ id }: { id: string }) {
             About
           </p>
           <h2 className="display mt-4 text-3xl font-bold sm:text-4xl md:text-5xl">
-            Backend engineer focused on scalable systems and Agentic AI.
+            Frontend-first full-stack engineer shipping fast UIs and LLM features.
           </h2>
         </Reveal>
 
         <div className="space-y-8">
           <Reveal delay={0.08}>
             <p className="text-base leading-relaxed text-[var(--ink-soft)] sm:text-lg">
-              Immediate joiner looking for Backend and Agentic AI roles. Software
-              Engineer with 1 year of industry experience and 1.5+ years of
-              internship and freelance work building scalable backends,
-              distributed systems, REST APIs, and production applications.
+              Immediate joiner looking for Frontend and Full-Stack (LLM) roles.
+              Software Engineer with 1 year at MAQ Software and 1+ year of
+              internships building React.js, Next.js and TypeScript apps with
+              Redux, Vite, Jest unit testing, reusable components and
+              pixel-perfect UIs, backed by Node.js APIs and LLM function
+              calling.
             </p>
           </Reveal>
 

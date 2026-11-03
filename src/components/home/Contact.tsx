@@ -19,10 +19,10 @@ export default function Contact({ id }: { id: string }) {
               Contact · {Strings.availability}
             </p>
             <h2 className="display mt-4 max-w-3xl text-3xl font-bold sm:text-4xl md:text-6xl">
-              Hiring for Backend or Agentic AI?
+              Hiring for Frontend or Full-Stack + LLM?
             </h2>
             <p className="mt-5 max-w-xl text-base text-[rgba(243,246,249,0.72)] sm:text-lg">
-              I&apos;m an immediate joiner looking for Backend / Agentic AI roles.
+              I&apos;m an immediate joiner looking for Frontend / Full-Stack (LLM) roles.
               Open to {Strings.openLocations.join(", ")}.
             </p>
 

@@ -43,7 +43,6 @@ const FloatingNavbar = ({
                   "relative flex items-center space-x-1 text-neutral-50 group"
                 )}
               >
-                {/* Icon with the same style and hover effect */}
                 <span className="block sm:hidden relative overflow-hidden">
                   <span className="relative z-10">
                     <FontAwesomeIcon

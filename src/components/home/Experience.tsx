@@ -8,8 +8,6 @@ const METRIC_PATTERN =
   /(~?\d+(?:\.\d+)?(?:x\b|%|\+)|\d+(?:\.\d+)?s\b|~?\d+-(?:minute|step))/gi;
 
 function Highlighted({ text }: { text: string }) {
-  // The pattern has a single capturing group, so String.split alternates
-  // [plain, match, plain, match, ...] — odd indices are always the metric matches.
   const parts = text.split(METRIC_PATTERN);
   return (
     <>

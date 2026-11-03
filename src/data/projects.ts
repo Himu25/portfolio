@@ -5,7 +5,7 @@ const projects: IProjectItem[] = [
     id: "shipgoods",
     title: "ShipGoods",
     description:
-      "Logistics platform with an LLM voice agent, real-time driver tracking, and fleet visibility across a 100 km search radius.",
+      "Full-stack logistics app: pixel-perfect Next.js booking & live-tracking UI, plus an LLM voice agent that talks to riders in Hindi.",
     icon: "/skills/nextjs.png",
     repoType: RepoType.Public,
     projectType: ProjectType.Personal,
@@ -13,17 +13,19 @@ const projects: IProjectItem[] = [
     githubUrl: "https://github.com/Himu25/ShipGoods",
     tags: [
       "Next.js",
+      "React",
+      "Redux Toolkit",
+      "Tailwind CSS",
+      "Leaflet",
+      "Socket.IO",
+      "Groq LLM",
       "Node.js",
       "MongoDB",
       "Redis",
       "Kafka",
-      "Socket.IO",
-      "Groq LLM",
-      "Docker",
-      "Kubernetes",
     ],
     about:
-      "Built an LLM-powered AI voice agent that calls riders in-app when their driver is 5 km away and on arrival, answering ETA, driver, and car-finder questions in Hindi via Groq function calling over 6 guarded tools. Scaled real-time driver tracking horizontally with the Socket.IO Redis adapter over JWT-authenticated sockets, and streamed validated driver locations through a Kafka pipeline into MongoDB, matching bookings to drivers within 100 km using geospatial queries.",
+      "Built pixel-perfect, responsive booking, live-tracking and admin screens in Next.js, Tailwind CSS and Redux Toolkit, rendering routes and rotating driver markers on Leaflet maps from live Socket.IO updates. Built an LLM-powered AI voice agent that calls riders in-app when the driver is 5 km away and on arrival, answering ETA, driver and car-finder questions in Hindi via Groq function calling over 6 guarded tools. Scaled real-time tracking with the Socket.IO Redis adapter and a Kafka pipeline that streams validated locations into MongoDB, dropping GPS jumps over 5 km and matching bookings to drivers within 100 km.",
   },
   {
     id: "bidkaro",

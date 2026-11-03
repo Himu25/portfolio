@@ -20,7 +20,6 @@ export const TypewriterEffect = ({
   duration?: number;
   cursorClassName?: string;
 }) => {
-  // split text inside of words into array of characters
   const wordsArray = words.map((word) => {
     return {
       ...word,
@@ -118,7 +117,6 @@ export const TypewriterEffectSmooth = ({
   delay?: number;
   duration?: number;
 }) => {
-  // split text inside of words into array of characters
   const wordsArray = words.map((word) => {
     return {
       ...word,

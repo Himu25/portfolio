@@ -21,7 +21,7 @@ interface Message {
 }
 
 const SUGGESTIONS = [
-  "What has he been working on at MAQ Software?",
+  "What frontend work did he do at MAQ Software?",
   "Tell me about the ShipGoods voice agent.",
   "What's his tech stack?",
   "Is he open to relocate / which cities?",

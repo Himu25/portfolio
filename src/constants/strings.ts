@@ -17,13 +17,13 @@ class Strings {
 
   static fullName = "Himanshu Singh";
   static shortName = "Himanshu";
-  static role = "Backend Engineer";
+  static role = "Full-Stack Engineer (Frontend + LLM)";
   static tagline =
-    "Building scalable backend systems, REST APIs, distributed services, and Agentic AI workflows.";
+    "Building fast, pixel-perfect React & Next.js interfaces, backed by Node.js APIs and LLM-powered features.";
 
   static availability = "Immediate joiner";
   static seeking =
-    "Looking for Backend / Agentic AI roles";
+    "Looking for Frontend / Full-Stack (LLM) roles";
   static openLocations = [
     "Noida",
     "Delhi",

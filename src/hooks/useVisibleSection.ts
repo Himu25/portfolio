@@ -15,15 +15,13 @@ function useVisibleSection(sections = navMenus) {
     const sectionPosition = section.getBoundingClientRect();
     const vHeight = window.innerHeight || document.documentElement.clientHeight;
 
-    // Calculate the threshold for more than 50% visibility
     var threshold = vHeight * 0.5;
 
-    // Check if more than 50% of the element is visible from the start or end in the viewport
     return (
       (sectionPosition.top <= threshold &&
-        sectionPosition.bottom >= threshold) || // More than 50% from the start
+        sectionPosition.bottom >= threshold) ||
       (sectionPosition.bottom >= vHeight - threshold &&
-        sectionPosition.top <= vHeight - threshold) // More than 50% from the end
+        sectionPosition.top <= vHeight - threshold)
     );
   };
 

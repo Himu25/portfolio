@@ -16,7 +16,6 @@ const HomeSection1 = ({ id }: Readonly<{ id: string }>) => {
     >
       <ConstrainedBox classNames="z-20 px-4 py-8 pt-16 items-center justify-center">
         <Column classNames="w-full items-center text-center space-y-4">
-          {/* Heading */}
           <div className="flex flex-wrap justify-center items-center gap-2">
             <p className="text-xl sm:text-2xl md:text-3xl lg:text-5xl xl:text-6xl font-bold text-[var(--textColor)] dark:text-[var(--textColor)]">
               Hi there, I am
@@ -27,12 +26,10 @@ const HomeSection1 = ({ id }: Readonly<{ id: string }>) => {
             />
           </div>
 
-          {/* Subheading */}
           <p className="text-sm sm:text-base text-[var(--textColorLight)] dark:text-[var(--textColorLight)]">
             Frontend Developer 💻 | SDE 🛠️
           </p>
 
-          {/* CTA Buttons */}
           <div className="mt-10 flex flex-col sm:flex-row gap-4 items-center justify-center">
             <TalkButton />
             <Link
@@ -45,7 +42,6 @@ const HomeSection1 = ({ id }: Readonly<{ id: string }>) => {
             </Link>
           </div>
 
-          {/* Social Icons */}
           <div className="mt-12 flex flex-col items-center">
             <p className="text-base sm:text-lg font-medium">Follow me here</p>
             <Row classNames="mt-3 gap-3">

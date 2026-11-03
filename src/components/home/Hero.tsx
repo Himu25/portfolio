@@ -4,9 +4,9 @@ import { motion } from "framer-motion";
 import Strings from "@/constants/strings";
 import MagneticButton from "@/components/common/MagneticButton";
 
-const BADGES = ["Backend Engineer", "Agentic AI", "Immediate Joiner"];
+const BADGES = ["Frontend-first Full-Stack", "LLM Features", "Immediate Joiner"];
 
-const STACK_LINE = "Node.js · TypeScript · PostgreSQL · Redis · Kafka · Groq";
+const STACK_LINE = "React · Next.js · TypeScript · Redux · Node.js · Groq LLM";
 
 export default function Hero({ id }: { id: string }) {
   return (
