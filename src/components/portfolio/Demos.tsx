@@ -1,25 +1,4 @@
 import { useEffect, useState } from "react";
-import { TrackingMap } from "./Artwork";
-
-const updates = ["Pickup confirmed", "On the way · 25 min", "Nearby · 12 min", "Delivered"];
-
-export function Shipment() {
-  const [step, setStep] = useState(0);
-  return (
-    <>
-      <TrackingMap step={step} />
-      <div className="demo-row">
-        <div>
-          <small>Noida → Delhi</small>
-          <b aria-live="polite">{updates[step]}</b>
-        </div>
-        <button className="btn" onClick={() => setStep((step + 1) % updates.length)}>
-          {step === 3 ? "Replay" : "Next update"}
-        </button>
-      </div>
-    </>
-  );
-}
 
 const price = (n: number) => "₹" + n.toLocaleString("en-IN");
 

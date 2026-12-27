@@ -36,15 +36,3 @@ export function Icon({ name, size = 19 }: { name: keyof typeof paths; size?: num
     </svg>
   );
 }
-
-export function Brand() {
-  return (
-    <a className="brand" href="#about" aria-label="Himanshu Singh, home">
-      <svg width="44" height="36" viewBox="0 0 48 36" fill="currentColor" aria-hidden="true">
-        <path d="M9 3h7l-3.5 12h8L24 3h7l-9 30h-7l3.5-12h-8L7 33H0z" />
-        <path d="M34 3h14l-2 6H34l-1.8 6h7.3q5.5 0 4 5l-2.4 8Q39.6 33 34 33h-9l1.8-6h8l1.8-6H29q-5 0-3.4-5L28 8q1.5-5 6-5Z" />
-      </svg>
-      Himanshu Singh
-    </a>
-  );
-}

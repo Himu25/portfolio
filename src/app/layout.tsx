@@ -1,4 +1,5 @@
 import "./globals.scss";
+import "./site.css";
 import "./portfolio.css";
 import type { ReactNode } from "react";
 import type { Metadata } from "next";
@@ -11,7 +12,7 @@ config.autoAddCss = false;
 const Assistant = dynamic(() => import("@/components/common/AskAboutMeWidget"));
 const title = "Himanshu Singh | Full-Stack Engineer";
 const description =
-  "React, Next.js and Node.js engineer based in Noida, India. Explore my work at MAQ Software, try four interactive projects and download my résumé.";
+  "React, Next.js and Node.js engineer based in Noida, India. Explore my work at MAQ Software, try six interactive demos and download my résumé.";
 
 const host = process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL;
 export const metadata: Metadata = {
@@ -34,7 +35,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           crossOrigin="anonymous"
         />
       </head>
-      <body>
+      <body className="site">
         {children}
         {process.env.GROQ_API_KEY && <Assistant />}
         <Analytics />
