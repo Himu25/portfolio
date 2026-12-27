@@ -9,7 +9,7 @@ const experiences: IExperienceItem[] = [
     isCurrentJob: false,
     location: "Noida, India (On-site)",
     shortDescription:
-      "Frontend-focused engineer on a multi-tenant React monitoring dashboard — cut initial JS load 58% and kept 8 live pages flicker-free.",
+      "Cut the dashboard’s initial JavaScript load by 58% and kept eight pages updated as new data arrived.",
     description: [
       "Reduced initial JavaScript load by 58% (205 kB → 87 kB gzipped) for a multi-tenant React monitoring dashboard with route-based code splitting using React.lazy, Suspense and error boundaries.",
       "Rendered 1.2M+ weekly telemetry events per tenant as at most 170 chart points (over 7,000× less data) by designing Recharts visualizations around server-side time bucketing, on a platform sized for 17M+ events/day.",
@@ -25,7 +25,7 @@ const experiences: IExperienceItem[] = [
     isCurrentJob: false,
     location: "Bangalore, India (Remote)",
     shortDescription:
-      "Built a 5-step React/Redux check-in flow, 30+ API integrations in Next.js and an OpenAI-powered QR page builder for hotels.",
+      "Built a five-step check-in flow that reduced manual work at hotel front desks by 60%.",
     description: [
       "Reduced manual front-desk work by 60% by building a 5-step guest check-in flow in React.js and Redux (ID upload, room selection, preferences, payment) with form state persisted across steps.",
       "Integrated 30+ REST APIs into the Next.js hotel portal with proper error handling, reusable loading states and AbortController request cancellation, preventing stale responses when users switched screens.",
@@ -41,7 +41,7 @@ const experiences: IExperienceItem[] = [
     isCurrentJob: false,
     location: "Noida, India (Remote)",
     shortDescription:
-      "Built the frontend for a law-enforcement CDR/IPDR analysis platform, from auth to geo-mapped case workflows.",
+      "Built an interface for investigators to search call records and map activity across cases.",
     description: [
       "Built the frontend architecture for a CDR analysis platform used by law enforcement, covering auth, case workflows, analysis views, and protected routing.",
       "Developed a CDR/IPDR file scanning pipeline that parses large multi-format call-detail CSVs into structured Redux datasets for analysis and geo mapping.",
