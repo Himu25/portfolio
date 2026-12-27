@@ -1,9 +1,12 @@
+import { Icon } from "@/components/portfolio/Icons";
+import Stream from "./Stream";
 import Strings from "@/constants/strings";
 
 export default function Hero() {
   return (
     <section className="hero s-dark" id="hero">
       <div className="wrap hero-top">
+        <Stream />
         <div className="hero-photo">
           <svg
             viewBox="0 0 1010 850"
@@ -19,9 +22,12 @@ export default function Hero() {
           {Strings.fullName} · Open to frontend and full-stack roles
         </p>
         <h1 className="hero-title">
-          I build fast interfaces
-          <br />
-          <span>for real-time apps.</span>
+          <span className="line-mask">
+            <span>I build fast interfaces</span>
+          </span>{" "}
+          <span className="line-mask">
+            <span>for real-time apps.</span>
+          </span>
         </h1>
       </div>
       <div className="wrap hero-grid">
@@ -33,10 +39,10 @@ export default function Hero() {
           </p>
           <div className="hero-cta">
             <a href="#work" className="pill pill-light">
-              Try my work
+              Try my work <Icon name="down" size={16} />
             </a>
             <a href={Strings.resumePath} download="Himanshu_Singh_Resume.pdf" className="pill pill-outline">
-              Download resume
+              Download resume <Icon name="download" size={16} />
             </a>
           </div>
           <div className="logos">

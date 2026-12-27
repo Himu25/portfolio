@@ -1,6 +1,7 @@
 import "./globals.scss";
 import "./site.css";
 import "./portfolio.css";
+import "./motion.css";
 import type { ReactNode } from "react";
 import type { Metadata } from "next";
 import dynamic from "next/dynamic";

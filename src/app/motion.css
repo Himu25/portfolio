@@ -1,0 +1,360 @@
+/* The stream is decorative. It never intercepts a click or expands the page. */
+.stream {
+  position: absolute;
+  top: -128px;
+  height: calc(100% + 188px);
+  left: 50%;
+  width: 100vw;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.stream svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.hero-title,
+.hero-hi {
+  position: relative;
+}
+.line-mask {
+  display: block;
+  overflow: hidden;
+  margin: -0.1em -0.05em;
+  padding: 0.1em 0.05em;
+}
+.line-mask > span {
+  display: block;
+}
+.line-mask:last-child > span {
+  width: fit-content;
+  background: linear-gradient(102deg, #8ceecc 0%, #b8f6ec 50%, #8fc2f4 100%);
+  color: transparent;
+  background-clip: text;
+  -webkit-background-clip: text;
+}
+.hero-photo {
+  outline: 1px solid #ffffff24;
+  outline-offset: -1px;
+}
+.hero-cta .pill {
+  gap: 10px;
+}
+.hero-cta svg {
+  transition: transform 0.3s var(--ease);
+}
+.hero-cta .pill:hover svg {
+  transform: translateY(3px);
+}
+.hero-cta .pill-light:hover {
+  background: #aff5da;
+}
+.nav-links a {
+  position: relative;
+}
+.nav-links a[aria-current] {
+  opacity: 1;
+}
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  height: 1.5px;
+  width: 100%;
+  background: currentColor;
+  transform-origin: left;
+  transform: scaleX(0);
+  transition: transform 0.35s var(--ease);
+}
+.nav-links a:is(:hover, [aria-current])::after {
+  transform: scaleX(1);
+}
+.motion-toggle {
+  width: 31px;
+  height: 31px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px currentColor;
+  opacity: 0.72;
+  transition: opacity 0.2s, transform 0.2s;
+}
+.motion-toggle:hover {
+  opacity: 1;
+  transform: scale(1.06);
+}
+.page-progress {
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  background: linear-gradient(90deg, #4adba8, #7bd4ff);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.on-light .page-progress {
+  background: linear-gradient(90deg, #159878, #3681cb);
+}
+@keyframes line-in {
+  from {
+    transform: translateY(112%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+@keyframes draw-stream {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes tide {
+  from {
+    transform: translateY(-8px) skewY(-1deg);
+  }
+  to {
+    transform: translateY(6px) skewY(0.6deg);
+  }
+}
+@keyframes stream-light {
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+@keyframes status-pulse {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.8;
+  }
+  80%,
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+@keyframes logo-in {
+  from {
+    opacity: 0;
+    transform: translateY(9px) scale(0.82);
+  }
+}
+@keyframes detail-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+@keyframes rise-bar {
+  from {
+    transform: scaleY(0);
+  }
+}
+@keyframes option-in {
+  from {
+    opacity: 0;
+    transform: translateX(18px);
+  }
+}
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.975);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-photo svg {
+    transition: transform 0.6s var(--ease);
+  }
+  .hero-photo:hover svg {
+    transform: scale(1.04);
+  }
+  .line-mask > span {
+    animation: line-in 0.72s var(--ease) backwards;
+  }
+  .line-mask:last-child > span {
+    animation-delay: 0.1s;
+  }
+  .stream {
+    animation: draw-stream 1s ease-out;
+  }
+  .ribbon {
+    transform-origin: 60% 75%;
+    animation: tide 6s ease-in-out infinite alternate;
+  }
+  .ribbon:last-child {
+    animation-direction: alternate-reverse;
+    animation-duration: 7.8s;
+  }
+  .spark {
+    animation: stream-light 5.6s linear infinite;
+  }
+  .ribbon:last-child .spark {
+    animation-duration: 7.2s;
+    animation-delay: -4.1s;
+  }
+  .live-dot {
+    position: relative;
+  }
+  .live-dot::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 1px solid var(--signal);
+    animation: status-pulse 2.4s ease-out infinite;
+  }
+  .track.in img {
+    animation: logo-in 0.5s var(--ease) backwards;
+  }
+  .track.in button:nth-child(2) img {
+    animation-delay: 60ms;
+  }
+  .track.in button:nth-child(3) img {
+    animation-delay: 120ms;
+  }
+  .track.in button:nth-child(4) img {
+    animation-delay: 180ms;
+  }
+  .track.in button:nth-child(5) img {
+    animation-delay: 240ms;
+  }
+  .panel.in .panel-l > *,
+  .panel.in .panel-r > :not(.step-arrows),
+  .ci-main > :not(.ci-nav),
+  .db-body,
+  .bundle,
+  .mini article {
+    animation: detail-in 0.38s var(--ease) backwards;
+  }
+  .panel.in .stat,
+  .panel.in .lesson {
+    animation-delay: 70ms;
+  }
+  .proj-art.in .chart-column {
+    transform-origin: bottom;
+    transform-box: fill-box;
+    animation: rise-bar 0.65s var(--ease) backwards;
+  }
+  .proj-art.in .room-choice {
+    animation: option-in 0.6s var(--ease) backwards;
+  }
+  .proj-art.in .eta {
+    animation: panel-in 0.48s var(--ease) 0.32s backwards;
+  }
+  .tile.pending.in:nth-child(2) {
+    transition-delay: 70ms, 70ms, 0s, 0s;
+  }
+  .tile.pending.in:nth-child(3) {
+    transition-delay: 140ms, 140ms, 0s, 0s;
+  }
+  .tile :is(.pass, .headphones, .hills) {
+    transition: transform 0.6s var(--ease);
+  }
+  .tile:is(:hover, :focus-within) .pass {
+    transform: rotate(-4deg) translateY(-4%);
+  }
+  .tile:is(:hover, :focus-within) .headphones {
+    transform: rotate(10deg) scale(1.05);
+  }
+  .tile:is(:hover, :focus-within) .hills {
+    transform: scale(1.08);
+  }
+  dialog[open] {
+    animation: panel-in 0.28s var(--ease);
+  }
+  dialog[open]::backdrop {
+    animation: draw-stream 0.23s ease-out;
+  }
+  .nav-links.expanded {
+    animation: detail-in 0.25s var(--ease);
+  }
+}
+@media (max-width: 900px) {
+  .nav-links.expanded {
+    margin-right: 0;
+  }
+  .stream {
+    opacity: 0.72;
+  }
+}
+@media (max-width: 640px) {
+  .stream {
+    top: -92px;
+    width: 172vw;
+    left: 30%;
+    height: 248px;
+    opacity: 0.88;
+  }
+  .hero-cta .pill {
+    gap: 7px;
+    padding-inline: 14px;
+  }
+  .hero-cta .pill-outline svg {
+    display: none;
+  }
+  .nav-in {
+    padding: 0 16px;
+    gap: 10px;
+  }
+  .nav-name {
+    font-size: 15px;
+  }
+  .nav-cta {
+    padding-inline: 10px;
+  }
+}
+@media (max-width: 369px) {
+  .nav-in {
+    gap: 7px;
+    padding-inline: 11px;
+  }
+  .nav-name {
+    font-size: 14px;
+  }
+  .hero-cta .pill {
+    padding-inline: 11px;
+    font-size: 13px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .motion-toggle,
+  .page-progress,
+  .spark {
+    display: none;
+  }
+  .reveal.pending {
+    translate: none;
+  }
+}
+@media (forced-colors: active) {
+  .line-mask:last-child > span {
+    color: CanvasText;
+  }
+}
+html[data-still] {
+  scroll-behavior: auto;
+}
+html[data-still] .page-progress {
+  display: none;
+}
+:is(html[data-still], .hero.out-of-view) :is(.spark, .ribbon),
+:is(html[data-still], .hero.out-of-view) .live-dot::after {
+  animation-play-state: paused;
+}
+html[data-still] .reveal.pending {
+  opacity: 1;
+  translate: none;
+}
+html[data-still] *,
+html[data-still] *::before,
+html[data-still] *::after {
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+html[data-still] *:not(.ribbon, .spark),
+html[data-still] *::before,
+html[data-still] *:not(.live-dot)::after,
+html[data-still] dialog::backdrop {
+  animation-duration: 0s !important;
+  animation-delay: 0s !important;
+}

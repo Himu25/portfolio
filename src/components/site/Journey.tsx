@@ -113,7 +113,7 @@ export default function Journey() {
           className="track reveal"
           role="tablist"
           aria-label="Career timeline"
-          style={{ "--progress": i * 20 + "%" } as React.CSSProperties}
+          style={{ "--stop": i } as React.CSSProperties}
           onKeyDown={(e) => {
             const next = (
               {
@@ -146,6 +146,7 @@ export default function Journey() {
               <span className="stop-date">{st.when}</span>
             </button>
           ))}
+          <span className="travel-ring" aria-hidden="true" />
         </div>
         <div
           className="panel reveal"
@@ -154,7 +155,7 @@ export default function Journey() {
           aria-labelledby={`stop-${i}`}
           aria-live="polite"
         >
-          <div className="panel-l">
+          <div className="panel-l" key={s.short}>
             <div>
               <p className="kicker">
                 {s.kicker} · {s.when}
@@ -167,8 +168,8 @@ export default function Journey() {
             </div>
           </div>
           <div className="panel-r">
-            <p>{s.body}</p>
-            <div className="lesson">
+            <p key={s.short}>{s.body}</p>
+            <div className="lesson" key={s.lesson}>
               <b>What I took away</b>
               {s.lesson}
             </div>

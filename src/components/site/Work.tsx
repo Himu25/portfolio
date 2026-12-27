@@ -67,6 +67,8 @@ const ArtDashboard = (
         <rect
           key={k}
           x={32 + k * 20}
+          className="chart-column"
+          style={{ animationDelay: `${k * 45}ms` }}
           y={226 - h}
           width="12"
           height={h}
@@ -98,6 +100,8 @@ const ArtCheckin = (
     {[0, 1, 2].map((k) => (
       <rect
         key={k}
+        className="room-choice"
+        style={{ animationDelay: `${k * 100}ms` }}
         x="90"
         y={86 + k * 46}
         width="120"
