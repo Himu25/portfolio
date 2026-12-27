@@ -5,6 +5,7 @@ import { useState } from "react";
 const stops = [
   {
     short: "IIIT Una",
+    logo: "/images/companies/iiit-una.png",
     when: "2021 – 2025",
     kicker: "B.Tech, Computer Science",
     title: "Building a publishing platform for IIIT Una.",
@@ -14,6 +15,7 @@ const stops = [
   },
   {
     short: "Nixon Bit",
+    logo: "/images/companies/nixonbit.png",
     when: "Jul – Oct 2023",
     kicker: "Frontend Intern · Remote",
     title: "Mapping call records for investigators.",
@@ -23,6 +25,8 @@ const stops = [
   },
   {
     short: "MobiGuest",
+    logo: "/images/companies/mobiguest-icon.png",
+    logoClass: "guest-logo",
     when: "Nov 2023 – Dec 2024",
     kicker: "Software Development Intern · Remote",
     title: "Hotel check-in without the front-desk queue.",
@@ -33,6 +37,7 @@ const stops = [
   },
   {
     short: "MAQ Software",
+    logo: "/images/companies/maq-software.png",
     when: "Jun 2025 – May 2026",
     kicker: "Software Engineer I · Noida",
     title: "A monitoring dashboard sized for 17M+ events a day.",
@@ -42,6 +47,8 @@ const stops = [
   },
   {
     short: "ShipGoods",
+    logo: "/images/companies/shipgoods.svg",
+    logoClass: "shipment-logo",
     when: "Now",
     kicker: "Personal project",
     title: "Logistics with a voice agent that speaks Hindi.",
@@ -132,9 +139,11 @@ export default function Journey() {
               aria-selected={k === i}
               onClick={() => setI(k)}
             >
-              <i aria-hidden>{["IIIT", "NB", "MG", "MAQ", "SG"][k]}</i>
+              <picture className="stop-mark">
+                <img className={st.logoClass} src={st.logo} width={56} height={56} alt="" />
+              </picture>
               <b>{st.short}</b>
-              <span>{st.when}</span>
+              <span className="stop-date">{st.when}</span>
             </button>
           ))}
         </div>
