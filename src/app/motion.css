@@ -1,0 +1,124 @@
+@keyframes up {
+  from {
+    opacity: 0;
+    transform: translateY(13px);
+  }
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes pulse {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.8;
+  }
+  80%,
+  100% {
+    transform: scale(2.8);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-copy > *,
+  .portrait,
+  .facts,
+  .nav-links.expanded,
+  dialog[open],
+  .demo-visual,
+  .changing {
+    animation: up 0.55s var(--ease) backwards;
+  }
+  .hero h1 {
+    animation-delay: 60ms;
+  }
+  .role {
+    animation-delay: 120ms;
+  }
+  .about,
+  .portrait {
+    animation-delay: 180ms;
+  }
+  .hero .actions {
+    animation-delay: 220ms;
+  }
+  .facts {
+    animation-delay: 290ms;
+  }
+  .orbit {
+    animation: spin 110s linear infinite;
+  }
+  .live-dot::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 1px solid #55dc93;
+    animation: pulse 2.6s ease-out infinite;
+  }
+  .reveal.pending {
+    opacity: 0;
+    translate: 0 16px;
+    transition: opacity 0.55s var(--ease), translate 0.65s var(--ease);
+  }
+  .reveal.pending.in,
+  .reveal.pending:focus-within,
+  html[data-still] .reveal.pending {
+    opacity: 1;
+    translate: none;
+  }
+  .hero-photo svg,
+  .thumb :is(.pass, .headphones, .hills, .eta) {
+    transition: transform 0.55s var(--ease);
+  }
+  .hero-photo:hover svg {
+    transform: scale(1.04);
+  }
+  .button:hover {
+    transform: translateY(-2px);
+  }
+  .tile:is(:hover, :focus-within) .pass {
+    transform: rotate(-3deg) translateY(-3%);
+  }
+  .tile:is(:hover, :focus-within) .headphones {
+    transform: rotate(9deg) scale(1.05);
+  }
+  .tile:is(:hover, :focus-within) .hills {
+    transform: scale(1.08);
+  }
+  .tile:is(:hover, :focus-within) .eta {
+    transform: translateY(10%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .motion-toggle,
+  .page-progress {
+    display: none;
+  }
+  .tile:hover .mock {
+    transform: none;
+  }
+}
+html[data-still] {
+  scroll-behavior: auto;
+}
+html[data-still] .page-progress {
+  display: none;
+}
+:is(html[data-still], .hero.out-of-view) .orbit,
+:is(html[data-still], .hero.out-of-view) .live-dot::after {
+  animation-play-state: paused;
+}
+html[data-still] *,
+html[data-still] *::before,
+html[data-still] *::after {
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+html[data-still] *:not(.orbit, .landscape *),
+html[data-still] *::before,
+html[data-still] *:not(.live-dot)::after {
+  animation-duration: 0s !important;
+  animation-delay: 0s !important;
+}

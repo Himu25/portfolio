@@ -1,19 +1,21 @@
 const ABOUT_ME_CONTEXT = `
 Name: Himanshu Singh
 Location: Noida, India
-Role: Full-Stack Engineer, frontend-first (React / Next.js / TypeScript), building LLM-powered features
+Role: Full-Stack Engineer working on React interfaces, Node.js services, PostgreSQL, Redis and AI features
 Status: Immediate joiner, open to Noida, Delhi, Gurgaon, Bangalore, Pune, Hyderabad
 Contact: Himanshu638684@gmail.com · +91-6386845325 · github.com/Himu25 · linkedin.com/in/Himanshu255
 
 SUMMARY
 Software Engineer with 1 year at MAQ Software and 1+ year of internships building React.js, Next.js
 and TypeScript apps with Redux, Vite, Jest unit testing, reusable components and pixel-perfect UIs,
-backed by Node.js APIs. Has shipped LLM features (Groq function calling voice agent, OpenAI-powered
+backed by Node.js APIs. Has shipped LLM features (Sarvam pickup voice agent, OpenAI-powered
 page builder). Immediate joiner. Looking for Frontend / Full-Stack (LLM) roles.
 
 EDUCATION
 Indian Institute of Information Technology (IIIT) Una, Himachal Pradesh, India
 B.Tech in Computer Science and Engineering, 2021 – 2025
+Studied data structures and algorithms, computer networks, databases and object-oriented programming.
+College projects included IIIT Una Blog, BidKaro, Tiknow and the Himachal Ultrasound Portal.
 
 EXPERIENCE
 
@@ -45,18 +47,12 @@ Nixon Bit — Frontend Intern, Noida, India (Remote), July 2023 – October 2023
 
 PROJECTS
 
-ShipGoods: Logistics & Shipment Platform (May 2026 – Present, live at shipgoods-web.onrender.com) — Next.js, React, Redux Toolkit,
-Tailwind CSS, Node.js, MongoDB, Redis, Socket.IO, Kafka, Groq LLM
-- Built pixel-perfect, responsive booking, live-tracking and admin screens in Next.js, Tailwind CSS
-  and Redux Toolkit, rendering routes and rotating driver markers on Leaflet maps from live Socket.IO
-  updates.
-- Built an LLM-powered AI voice agent that calls riders in-app when the driver is 5 km away and on
-  arrival, answering ETA, driver and car-finder questions in Hindi via Groq function calling over 6
-  guarded tools.
-- Scaled real-time driver tracking with the Socket.IO Redis adapter and a Kafka pipeline that streams
-  validated locations into MongoDB, dropping GPS jumps over 5 km and matching bookings to drivers
-  within 100 km.
+ShipGoods — Next.js, React, Redux Toolkit, Node.js, Express.js, MongoDB, Redis, Socket.IO, Leaflet, Sarvam and Groq.
+- Built booking, tracking and admin screens. Driver markers follow live location updates on a map.
+- Ritu, the Hindi voice agent, calls once near pickup (ETA within six minutes, or within 2 km if no ETA is available). The in-app agent uses Sarvam with Groq as a fallback. The portfolio demo uses a simulated transcript.
+- Socket.IO and Redis deliver trip updates to the right customers and drivers.
 
+Himachal Ultrasound Portal — Node.js, Express.js, MongoDB, Passport.js and Handlebars. Government health centres issue referral tokens that private ultrasound centres can accept, release or complete. The portfolio demo uses sample data.
 BidKaro — Svelte, TypeScript, Node.js, Redis: real-time auction platform with live bidding (bid-karo.vercel.app).
 Ticketing App — Next.js, TypeScript, Docker, Kubernetes, Stripe, NATS: microservices ticket marketplace.
 AI Blog (IIITU) — Next.js, Prisma, MongoDB, NextAuth: blog platform for IIIT Una students (ai-blog-iiitu.vercel.app).
@@ -68,7 +64,8 @@ SKILLS
 Languages: JavaScript (ES6+), TypeScript, Java, SQL
 Frontend: React.js, Next.js, Redux, Redux Toolkit, Vite, HTML, CSS, Tailwind CSS
 Testing & Tools: Jest, React Testing Library, Git, GitHub
-Backend & Databases: Node.js, REST APIs, MongoDB, Redis
+Backend & Databases: Node.js, Express.js, REST APIs, PostgreSQL, MongoDB, Redis
+AI coding tools: Claude Code, Cursor, GitHub Copilot, Grok
 Cloud & DevOps: Azure (Functions, Entra ID, Application Insights), Azure DevOps, Firebase, Docker,
 Kubernetes, Linux
 Messaging & AI: Kafka, Socket.IO, LLM Function Calling, OpenAI API, Groq

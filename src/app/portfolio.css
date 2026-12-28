@@ -1,0 +1,265 @@
+.art {
+  container-type: inline-size;
+  overflow: hidden;
+  position: relative;
+  aspect-ratio: 1.96;
+  background: linear-gradient(118deg, #caede3, #92cfbf);
+}
+.bidkaro {
+  background: linear-gradient(120deg, #e4e2fc, #b2afe8);
+}
+.ticketing-app {
+  background: linear-gradient(120deg, #ffebcd, #f2b994);
+}
+.ai-blog {
+  background: linear-gradient(120deg, #d7e9f9, #9bbddd);
+}
+.mock {
+  position: absolute;
+  width: 83%;
+  top: 14%;
+  left: 8.5%;
+  height: 92%;
+  border-radius: 2.5cqw 2.5cqw 0 0;
+  box-shadow: 0 3cqw 8cqw #17302930, 0 0 0 1px #193e3310;
+  background: white;
+  overflow: hidden;
+  transition: transform 0.4s;
+}
+.tile:hover .mock {
+  transform: translateY(-2%);
+}
+.mockhead {
+  height: 9.4cqw;
+  padding: 0 4cqw;
+  display: flex;
+  align-items: center;
+  gap: 1.2cqw;
+  font-weight: 730;
+  font-size: 3.2cqw;
+  letter-spacing: -0.04em;
+  color: #106049;
+}
+.mockhead svg {
+  width: 4cqw;
+  height: 4cqw;
+  stroke-width: 2.25;
+}
+.mockhead small {
+  margin-left: auto;
+  background: #e6f6ef;
+  color: inherit;
+  padding: 0.65cqw 1.7cqw;
+  border-radius: 1cqw;
+  font-size: 2cqw;
+  letter-spacing: 0;
+  font-weight: 560;
+}
+.map {
+  width: 100%;
+  display: block;
+}
+.eta {
+  background: white;
+  position: absolute;
+  left: 4%;
+  top: 32%;
+  border-radius: 1.5cqw;
+  padding: 1.6cqw 2.4cqw;
+  font-size: 2.3cqw;
+  box-shadow: 0 0.5cqw 2cqw #142d231c;
+}
+.eta i {
+  display: inline-block;
+  margin: 0 1.6cqw 0 0.5cqw;
+  width: 1.5cqw;
+  height: 1.5cqw;
+  box-shadow: none;
+}
+.eta b {
+  display: block;
+  font-size: 3cqw;
+  font-weight: 620;
+  letter-spacing: -0.03em;
+}
+.bidkaro .mockhead {
+  color: #503caf;
+}
+.bidkaro small {
+  background: #efedff;
+}
+.auction {
+  display: flex;
+  align-items: center;
+  padding: 0 4cqw;
+  gap: 4cqw;
+  color: #211c33;
+}
+.auction .headphones {
+  width: 35cqw;
+  border-radius: 2cqw;
+  background: #f0f0fa;
+}
+.auction b,
+.auction small,
+.auction strong,
+.auction span {
+  display: block;
+  font-size: 3.1cqw;
+  line-height: 1.3;
+  letter-spacing: -0.03em;
+}
+.auction small {
+  font-size: 2.3cqw;
+  margin: 2.5cqw 0 0.6cqw;
+  background: none;
+  color: #686379;
+}
+.auction strong {
+  font-size: 4cqw;
+}
+.auction span {
+  background: #5642bb;
+  color: white;
+  text-align: center;
+  font-size: 2.5cqw;
+  padding: 1.3cqw 0;
+  margin-top: 2cqw;
+  border-radius: 1cqw;
+}
+.ticketing-app .mockhead {
+  color: #b64721;
+}
+.ticketing-app small {
+  background: #fff0e6;
+}
+.pass {
+  display: flex;
+  justify-content: space-between;
+  background: repeating-radial-gradient(ellipse at 74% 130%, transparent 0 2cqw, #ff9f6f40 2.15cqw 2.3cqw),
+    #361d30;
+  color: white;
+  padding: 4cqw;
+  margin: 1.7cqw 4cqw;
+  border-radius: 2cqw;
+  font-size: 2.3cqw;
+}
+.pass strong {
+  display: block;
+  font-size: 5.6cqw;
+  letter-spacing: -0.05em;
+  margin: 1cqw 0;
+}
+.pass b {
+  width: 14cqw;
+  border-left: 1px dashed #fff9;
+  background: repeating-linear-gradient(
+    90deg,
+    white 0 0.5cqw,
+    transparent 0.5cqw 1cqw,
+    white 1cqw 1.25cqw,
+    transparent 1.25cqw 2cqw
+  );
+  background-clip: content-box;
+  padding-left: 4cqw;
+}
+.ai-blog .mockhead {
+  color: #20567f;
+}
+.ai-blog .mockhead small {
+  background: #edf6fe;
+}
+.post {
+  margin: 3cqw 4cqw;
+  font-size: 2.3cqw;
+  letter-spacing: 0.12em;
+}
+.post b {
+  display: block;
+  font: 600 4.2cqw/1.08 Georgia, serif;
+  letter-spacing: -0.035em;
+  margin: 1.7cqw 0 3cqw;
+}
+.post hr {
+  width: 41%;
+  border: 0.36cqw solid #dee4ea;
+  margin: 1.5cqw 0;
+}
+.hills {
+  position: absolute;
+  width: 39%;
+  top: 24%;
+  right: 5%;
+  border-radius: 1.6cqw;
+}
+/* Ultrasound referral preview */
+.ultrasound {
+  background: linear-gradient(115deg, #c4e4ff, #9bb0ed);
+}
+.ultrasound .mockhead {
+  color: #1f4b99;
+  border-bottom: 1px solid #e8ebf4;
+}
+.ultrasound .mockhead svg {
+  background: #305db4;
+  color: white;
+  border-radius: 1cqw;
+  padding: 0.4cqw;
+  stroke-width: 3;
+}
+.ultrasound .mockhead small {
+  background: #ebf0ff;
+}
+.referral-slip {
+  position: relative;
+  margin: 3cqw 4cqw;
+  background: #f4f7ff;
+  border: 1px solid #dde5f7;
+  border-radius: 2cqw;
+  padding: 3cqw 4cqw;
+  color: #193466;
+}
+.referral-slip small {
+  font: 500 2cqw var(--mono);
+  letter-spacing: 0.09em;
+}
+.referral-slip b {
+  display: block;
+  font-size: 5.4cqw;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+}
+.referral-slip > span {
+  position: absolute;
+  right: 4cqw;
+  top: 5.5cqw;
+  padding: 0.8cqw 1.8cqw;
+  font-size: 2.4cqw;
+  font-weight: 550;
+  border-radius: 5cqw;
+  background: #d8f5e6;
+  color: #176849;
+}
+.referral-route {
+  display: flex;
+  justify-content: space-between;
+  gap: 1cqw;
+}
+.referral-route {
+  margin: 4cqw 0 1.7cqw;
+  font-size: 2.4cqw;
+  font-weight: 520;
+}
+.referral-route div {
+  flex: 1;
+}
+.referral-route i {
+  display: block;
+  height: 0.9cqw;
+  background: #3b71d2;
+  border-radius: 1cqw;
+  margin-bottom: 1cqw;
+}
+.referral-route div:last-child i {
+  background: #d4def4;
+}

@@ -1,69 +1,54 @@
 import "./globals.scss";
-import { Syne, IBM_Plex_Sans, IBM_Plex_Mono } from "next/font/google";
-import { ReactNode } from "react";
-import { Metadata } from "next";
+import "./site.css";
+import "./portfolio.css";
+import "./demos.css";
+import "./motion.css";
+import type { ReactNode } from "react";
+import type { Metadata } from "next";
 import dynamic from "next/dynamic";
 import { Analytics } from "@vercel/analytics/next";
 import { config } from "@fortawesome/fontawesome-svg-core";
 import "@fortawesome/fontawesome-svg-core/styles.css";
-import { navMenus } from "@/data/navMenus";
-import Strings from "@/constants/strings";
 
 config.autoAddCss = false;
+const Assistant = dynamic(() => import("@/components/common/AskAboutMeWidget"));
+const title = "Himanshu Singh | Full-Stack Engineer";
+const description =
+  "Explore Himanshu Singh’s projects, from real-time delivery tracking to live auctions. Try the interactive demos and see the tools behind them.";
 
-const syne = Syne({
-  subsets: ["latin"],
-  variable: "--font-display",
-  display: "swap",
-  weight: ["500", "600", "700", "800"],
-});
-
-const plexSans = IBM_Plex_Sans({
-  subsets: ["latin"],
-  variable: "--font-body",
-  display: "swap",
-  weight: ["400", "500", "600"],
-});
-
-const plexMono = IBM_Plex_Mono({
-  subsets: ["latin"],
-  variable: "--font-mono",
-  display: "swap",
-  weight: ["400", "500"],
-});
-
+const host = process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL;
 export const metadata: Metadata = {
-  title: `${Strings.fullName} · Full-Stack Engineer (Frontend + LLM) | Immediate Joiner`,
-  description: `${Strings.seeking}. ${Strings.tagline} ${Strings.openLocationsLabel}.`,
-  openGraph: {
-    title: `${Strings.fullName} · Full-Stack Engineer (Frontend + LLM) | Immediate Joiner`,
-    description: `${Strings.seeking}. ${Strings.openLocationsLabel}.`,
-    type: "website",
-  },
+  metadataBase: new URL(process.env.SITE_URL || (host ? `https://${host}` : "http://localhost:4000")),
+  title,
+  description,
+  openGraph: { title, description, type: "website" },
+  twitter: { card: "summary_large_image", title, description },
 };
 
-const SiteNav = dynamic(() => import("@/components/navbar/SiteNav"));
-const ScrollToTop = dynamic(() => import("@/components/common/ScrollToTop"));
-const AskAboutMeWidget = dynamic(() => import("@/components/common/AskAboutMeWidget"));
-
-const RootLayout = ({ children }: Readonly<{ children: ReactNode }>) => {
+export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html
-      lang="en"
-      className={`${syne.variable} ${plexSans.variable} ${plexMono.variable}`}
-    >
-      <body>
-        <div className="grain" aria-hidden />
-        <SiteNav navItems={navMenus} />
-        <main className="relative z-[2] w-full max-w-full overflow-x-hidden">
-          {children}
-        </main>
-        <ScrollToTop />
-        <AskAboutMeWidget />
+    <html lang="en">
+      <head>
+        <link
+          rel="preload"
+          as="font"
+          href="/fonts/google-sans-flex-latin.woff2"
+          type="font/woff2"
+          crossOrigin="anonymous"
+        />
+        <link
+          rel="preload"
+          as="font"
+          href="/fonts/geist-mono-latin.woff2"
+          type="font/woff2"
+          crossOrigin="anonymous"
+        />
+      </head>
+      <body className="site">
+        {children}
+        {process.env.GROQ_API_KEY && <Assistant />}
         <Analytics />
       </body>
     </html>
   );
-};
-
-export default RootLayout;
+}

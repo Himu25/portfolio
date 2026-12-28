@@ -45,6 +45,7 @@ export interface IProjectItem {
   repoType: RepoType;
   projectType?: ProjectType;
   githubUrl?: string;
+  videoUrl?: string;
   url?: string;
   tags?: string[];
   screenshots?: string[];

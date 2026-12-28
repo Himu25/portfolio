@@ -1,0 +1,507 @@
+.journey-card {
+  --gutter: clamp(24px, 4vw, 46px);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 25px;
+  background: #101828;
+  border: 1px solid #ffffff24;
+  margin-top: 32px;
+  padding: var(--gutter) var(--gutter) 24px;
+  color: #fff;
+}
+.journey-stories {
+  display: grid;
+  width: 54%;
+  min-height: 312px;
+  align-items: center;
+}
+.story {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+.story[aria-hidden="true"] {
+  visibility: hidden;
+}
+.journey-date,
+.journey-date span {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.journey-date {
+  font: 500 11px/1.55 var(--mono);
+  letter-spacing: 0.075em;
+  color: #e1e8ff;
+  text-transform: uppercase;
+  flex-wrap: wrap;
+  row-gap: 4px;
+}
+.journey-date span::before {
+  content: "";
+  width: 18px;
+  height: 1px;
+  background: #ffffff64;
+}
+.journey-card h3 {
+  font-size: clamp(35px, 4.2vw, 50px);
+  font-weight: 520;
+  letter-spacing: -0.036em;
+  line-height: 1.1;
+  margin-top: 15px;
+}
+.journey-card .story p {
+  color: #e0e6f0;
+  line-height: 1.6;
+  font-size: 15.5px;
+  margin-top: 15px;
+  text-shadow: 0 1px 4px #08102a66;
+}
+.story-tools,
+.story-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 20px;
+}
+.story-tools li {
+  font: 12px/1.5 var(--mono);
+  color: #e4eafa;
+  background: #cfe1ff0d;
+  border: 1px solid #e2ecff30;
+  border-radius: 7px;
+  padding: 4px 9px;
+}
+.story-links {
+  gap: 9px 18px;
+}
+.story-links a {
+  gap: 5px;
+  font-size: 13.5px;
+  font-weight: 540;
+}
+.story-links svg {
+  color: #bcb9ff;
+}
+.journey-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-top: 20px;
+  margin-top: 30px;
+  border-top: 1px solid #dce6ff2b;
+}
+.journey-count {
+  color: #aeb9cf;
+  font: 12px var(--mono);
+  letter-spacing: 0.05em;
+}
+.journey-count b {
+  font-weight: 560;
+  color: white;
+}
+.journey-progress {
+  flex: 1;
+  max-width: 245px;
+  height: 3px;
+  display: flex;
+  gap: 6px;
+  margin: 0 10px;
+}
+.journey-progress span {
+  flex: 1;
+  border-radius: 3px;
+  background: #dce3ff3d;
+  overflow: hidden;
+}
+.journey-progress .passed {
+  background: #c1bcff;
+}
+.journey-progress i {
+  display: block;
+  height: 100%;
+  background: #fafaff;
+  transform-origin: left;
+}
+.journey-next {
+  color: #b8bfd1;
+  margin-left: auto;
+  margin-right: 12px;
+  font-size: 13px;
+}
+.journey-next b {
+  color: white;
+  margin-left: 6px;
+  font-weight: 530;
+}
+.journey-controls button {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid #ffffff36;
+  background: #ffffff08;
+}
+.journey-controls button:first-of-type svg {
+  transform: rotate(180deg);
+}
+.journey-controls button:hover {
+  background: #ffffff23;
+}
+html[data-still] .journey-controls .journey-play {
+  display: none;
+}
+
+/* The landscape, light and weather share the full card, beneath the copy. */
+.postcard {
+  --sky: #537ca2;
+  --horizon: #ffcca4;
+  --light: #ffcc9a;
+  --shade: #111c32;
+  overflow: hidden;
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(var(--sky), var(--horizon) 67%, var(--shade) 83%);
+}
+.postcard[data-thermal="cool"] {
+  --light: #94dfff;
+  --shade: #0a2036;
+}
+.postcard[data-thermal="warm"] {
+  --light: #ffae62;
+  --shade: #321c34;
+}
+.postcard[data-palette="warm"] {
+  --sky: #a36786;
+  --horizon: #ffbc79;
+}
+.postcard[data-palette="cool"] {
+  --sky: #426499;
+  --horizon: #b1defd;
+}
+.postcard[data-palette="cloudy"] {
+  --sky: #496284;
+  --horizon: #b3cfde;
+}
+.postcard[data-palette="night"] {
+  --sky: #09132c;
+  --horizon: #715e96;
+}
+.postcard[data-scene="0"] {
+  --light: #acddff;
+}
+.landscape {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 62%;
+  height: 100%;
+  mask-image: linear-gradient(to right, transparent, black 23%);
+}
+.postcard::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, #080f20 0%, #080f20e6 12%, transparent 38%),
+    linear-gradient(
+      90deg,
+      var(--shade) 0%,
+      color-mix(in srgb, var(--shade) 95%, transparent) 28%,
+      color-mix(in srgb, var(--shade) 88%, transparent) 51%,
+      transparent 72%
+    );
+}
+.weather-light,
+.weather-haze {
+  position: absolute;
+  inset: 0 -25%;
+  background: radial-gradient(ellipse at 63% 30%, var(--light), transparent 46%);
+  mix-blend-mode: screen;
+  opacity: 0.19;
+  z-index: 1;
+}
+.weather-haze {
+  background: linear-gradient(
+    166deg,
+    transparent 20%,
+    #b7d7ff70 41%,
+    transparent 52%,
+    #b7d7ff62 65%,
+    transparent 82%
+  );
+  opacity: 0.16;
+}
+.weather-haze[data-fog="true"] {
+  opacity: 0.42;
+}
+.postcard[data-palette="night"] .weather-light {
+  opacity: 0.12;
+}
+.snowfall,
+.rainfall {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  mask-image: linear-gradient(90deg, #0006, #0004 40%, black 72%);
+}
+.weather-caption {
+  position: absolute;
+  top: 22px;
+  right: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  background: #0711289c;
+  backdrop-filter: blur(14px);
+  border: 1px solid #ffffff3d;
+  border-radius: 14px;
+  padding: 11px 15px;
+  z-index: 2;
+  font-size: 13px;
+  font-weight: 510;
+  line-height: 1.4;
+}
+.weather-caption span,
+.weather-caption a {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.weather-caption a {
+  gap: 10px;
+}
+.weather-caption strong {
+  font-weight: 470;
+}
+.weather-caption small {
+  font: 10px/1.4 var(--mono);
+  color: #e3e9f9;
+}
+.weather-caption a:hover small {
+  text-decoration: underline;
+}
+
+@keyframes chapter {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes landscape-in {
+  from {
+    opacity: 0.2;
+    transform: scale(1.03);
+  }
+}
+@keyframes cloud-drift {
+  from {
+    transform: translateX(-28px);
+  }
+  to {
+    transform: translateX(28px);
+  }
+}
+@keyframes falling {
+  to {
+    transform: translateY(280px);
+  }
+}
+@keyframes metro {
+  from {
+    transform: translateX(-302px);
+  }
+  to {
+    transform: translateX(424px);
+  }
+}
+@keyframes shifting-light {
+  from {
+    transform: translateX(-11%);
+  }
+  to {
+    transform: translateX(9%);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-still]) .journey-progress i {
+    animation: chapter 12s linear both;
+  }
+  .journey-card[data-paused="true"] .journey-progress i,
+  .journey-card:has(a:is(:focus, :hover)) .journey-progress i,
+  .journey-card[data-visible="false"] .journey-progress i {
+    animation-play-state: paused !important;
+  }
+  .story[aria-hidden="false"] {
+    animation: up 0.65s var(--ease) backwards;
+  }
+  .postcard {
+    animation: landscape-in 0.75s var(--ease) backwards;
+  }
+  .cloud-drift {
+    animation: cloud-drift 17s ease-in-out alternate infinite;
+  }
+  .metro {
+    animation: metro 11s linear infinite;
+  }
+  .weather-light,
+  .weather-haze {
+    animation: shifting-light 9s ease-in-out alternate infinite;
+  }
+  .weather-haze {
+    animation-duration: 6s;
+  }
+  .snowfall .weather-particles {
+    animation: falling 10s linear infinite;
+  }
+  .snowfall g:last-child .weather-particles {
+    animation-duration: 6s;
+  }
+  .rainfall .weather-particles {
+    animation: falling 0.9s linear infinite;
+  }
+  .rainfall g:last-child .weather-particles {
+    animation-duration: 0.65s;
+  }
+  html[data-still] .postcard *,
+  .journey-card[data-visible="false"] .postcard *,
+  .journey-card[data-paused="true"] .postcard * {
+    animation-play-state: paused;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .journey-card *,
+  .journey-card *::before {
+    transition-property: none;
+  }
+  .journey-controls .journey-play {
+    display: none;
+  }
+}
+@media (max-width: 960px) {
+  .journey-card {
+    --gutter: 28px;
+  }
+  .journey-stories {
+    width: 57%;
+  }
+  .journey-card .story p {
+    font-size: 14.5px;
+  }
+  .journey-date {
+    font-size: 10px;
+  }
+  .story-tools li {
+    font-size: 11px;
+  }
+  .story-links {
+    gap: 6px 14px;
+  }
+  .journey-progress {
+    max-width: 170px;
+  }
+}
+@media (max-width: 740px) {
+  .journey-card {
+    --gutter: clamp(17px, 5vw, 28px);
+    --scene-height: min(68vw, 360px);
+    padding: calc(var(--scene-height) * 0.84) var(--gutter) 18px;
+    border-radius: 19px;
+    margin-top: 24px;
+  }
+  .landscape {
+    width: 100%;
+    height: var(--scene-height);
+    mask-image: none;
+  }
+  .postcard {
+    background: var(--shade);
+  }
+  .postcard::after {
+    background: linear-gradient(
+      transparent calc(var(--scene-height) * 0.56),
+      var(--shade) var(--scene-height),
+      #080f20
+    );
+  }
+  .weather-caption {
+    top: 12px;
+    right: 12px;
+    gap: 2px;
+    font-size: 11.5px;
+    padding: 8px 10px;
+    border-radius: 11px;
+  }
+  .weather-caption small {
+    font-size: 9px;
+  }
+  .snowfall,
+  .rainfall {
+    mask-image: linear-gradient(black 16%, #0004 51%, #0006);
+  }
+  .journey-stories {
+    width: 100%;
+    min-height: 0;
+    align-items: start;
+  }
+  .journey-date {
+    gap: 6px 8px;
+    font-size: 10px;
+    letter-spacing: 0.04em;
+  }
+  .journey-date span {
+    gap: 8px;
+  }
+  .journey-card h3 {
+    font-size: 33px;
+    margin-top: 10px;
+  }
+  .journey-card .story p {
+    margin-top: 12px;
+  }
+  .story-tools,
+  .story-links {
+    margin-top: 16px;
+  }
+  .story-tools li {
+    padding: 4px 7px;
+  }
+  .story-links a {
+    font-size: 13px;
+  }
+  .journey-controls {
+    gap: 7px;
+    margin-top: 22px;
+    padding-top: 16px;
+  }
+  .journey-progress {
+    gap: 4px;
+    max-width: none;
+  }
+  .journey-count {
+    font-size: 11px;
+  }
+  .journey-next {
+    display: none;
+  }
+}
+@media (max-width: 440px) {
+  .journey-date {
+    display: block;
+  }
+  .journey-date span::before {
+    display: none;
+  }
+  .journey-date span {
+    margin-top: 3px;
+  }
+}
+@media (max-width: 355px) {
+  .journey-progress {
+    margin: 0 3px;
+  }
+}

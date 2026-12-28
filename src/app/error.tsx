@@ -1,6 +1,5 @@
 "use client";
 
-import * as Sentry from "@sentry/nextjs";
 import { useEffect } from "react";
 
 const Error = ({
@@ -11,7 +10,9 @@ const Error = ({
   reset: () => void;
 }) => {
   useEffect(() => {
-    Sentry.captureException(error);
+    if (typeof window !== "undefined" && process.env.NEXT_PUBLIC_SENTRY_DSN) {
+      void import("@sentry/nextjs").then(({ captureException }) => captureException(error));
+    }
   }, [error]);
 
   return (
