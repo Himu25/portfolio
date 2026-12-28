@@ -44,9 +44,21 @@ export default function Hero() {
       <div className="wrap">
         <div className="intro">
           <div className="hero-copy">
-            <a className="status" href="#contact">
-              <span className="live-dot" />
-              Available for work
+            <a
+              className="status"
+              href={Strings.linkedInLink}
+              target="_blank"
+              rel="noreferrer"
+              title="View Himanshu’s LinkedIn profile"
+            >
+              <span className="live-dot" aria-hidden="true" />
+              <span className="status-copy">
+                Looking for new opportunities{" "}
+                <span className="previous-employer">
+                  Previously at <strong>MAQ Software</strong>
+                </span>
+              </span>
+              <span className="sr-only">View my LinkedIn profile</span>
             </a>
             <h1>
               {Strings.fullName}
@@ -55,14 +67,12 @@ export default function Hero() {
             <p className="role">Full-stack engineer.</p>
             <p className="about">
               <span className="full-intro">
-                I’ve built multi-tenant monitoring tools and hotel operations software.
-                <br />
-                My work spans React interfaces, Node.js APIs, PostgreSQL and Redis.
+                My work spans frontend, backend and AI, from MAQ Software’s{" "}
+                <span className="whitespace-nowrap">multi-tenant</span> monitoring platform to MobiGuest’s
+                hotel operations tools.
               </span>
               <span className="compact-intro">
-                I’ve built hotel apps and multi-tenant APIs
-                <br />
-                with React, Node.js, PostgreSQL and Redis.
+                I build frontend, backend and AI features for multi-tenant monitoring and hotel operations.
               </span>
             </p>
             <div className="actions">
@@ -104,12 +114,20 @@ export default function Hero() {
             </dd>
           </div>
           <div>
-            <dt>Focus</dt>
-            <dd>Backend systems &amp; AI</dd>
+            <dt>Previous company</dt>
+            <dd>MAQ Software</dd>
           </div>
           <div>
             <dt>Based in</dt>
             <dd>{Strings.location}</dd>
+          </div>
+          <div className="hero-email">
+            <dt>Email</dt>
+            <dd>
+              <a href={Strings.emailLink}>
+                {Strings.emailUsername} <Icon name="upRight" size={13} />
+              </a>
+            </dd>
           </div>
           <div>
             <dt>Status</dt>
