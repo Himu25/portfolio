@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Icon } from "@/components/portfolio/Icons";
 import Strings from "@/constants/strings";
-import AskAboutMeWidget from "@/components/common/AskAboutMeWidget";
+import AskAboutMeWidget, { ChatLauncher } from "@/components/common/AskAboutMeWidget";
 
 const links = [
   { href: "#projects", label: "Projects" },
@@ -13,6 +13,8 @@ const links = [
 ];
 
 export function Nav() {
+  const [phone, setPhone] = useState(false);
+  const dialog = useRef<HTMLDialogElement>(null);
   const [menu, setMenu] = useState(false);
   const [active, setActive] = useState("");
   const [paused, setPaused] = useState(false);
@@ -34,6 +36,19 @@ export function Nav() {
   }, [paused]);
 
   useEffect(() => {
+    const screen = window.matchMedia(
+      "(max-width: 740px), (pointer: coarse) and (max-width: 960px) and (max-height: 540px)"
+    );
+    function update() {
+      setPhone(screen.matches);
+      if (!screen.matches) setMenu(false);
+    }
+    update();
+    screen.addEventListener("change", update);
+    return () => screen.removeEventListener("change", update);
+  }, []);
+
+  useEffect(() => {
     if (!menu) return;
     if (keyboardMenu.current) {
       document.querySelector<HTMLAnchorElement>("#section-nav a")?.focus();
@@ -46,14 +61,10 @@ export function Nav() {
       setMenu(false);
       toggle.current?.focus();
     }
-    const desktop = window.matchMedia("(min-width: 741px)");
-    const close = () => setMenu(false);
-    desktop.addEventListener("change", close);
     document.addEventListener("keydown", escape);
     document.addEventListener("pointerdown", dismiss);
     document.addEventListener("focusin", dismiss);
     return () => {
-      desktop.removeEventListener("change", close);
       document.removeEventListener("keydown", escape);
       document.removeEventListener("pointerdown", dismiss);
       document.removeEventListener("focusin", dismiss);
@@ -93,60 +104,69 @@ export function Nav() {
     };
   }, []);
 
+  function openChat() {
+    setMenu(false);
+    dialog.current?.showModal();
+    if (window.matchMedia("(pointer:fine)").matches) dialog.current?.querySelector("input")?.focus();
+  }
   return (
-    <header className="nav">
-      <div className="nav-in">
-        <a
-          href="#top"
-          className="nav-name"
-          aria-label={Strings.fullName + " home"}
-          onClick={() => setMenu(false)}
-        >
-          <span className="monogram" aria-hidden="true">
-            hs
-          </span>
-          <span className="nav-full-name">{Strings.fullName}</span>
-        </a>
-        <nav id="section-nav" className={menu ? "nav-links expanded" : "nav-links"} aria-label="Sections">
-          {links.map((l) => (
-            <a
-              key={l.href}
-              aria-current={active === l.href ? "location" : undefined}
-              href={l.href}
-              onClick={() => setMenu(false)}
-            >
-              {l.label}
-            </a>
-          ))}
-        </nav>
-        <AskAboutMeWidget onOpen={() => setMenu(false)} />
-        <button
-          type="button"
-          className="motion-toggle"
-          aria-label={paused ? "Resume animations" : "Pause animations"}
-          title={paused ? "Resume animations" : "Pause animations"}
-          onClick={toggleMotion}
-        >
-          <svg viewBox="0 0 20 20" width="16" height="16" fill="currentColor" aria-hidden="true">
-            <path d={paused ? "M6 3.5 16 10 6 16.5Z" : "M5.5 4h3v12h-3zm6 0h3v12h-3z"} />
-          </svg>
-        </button>
-        <button
-          ref={toggle}
-          className="mobile-menu"
-          aria-label={menu ? "Close menu" : "Menu"}
-          aria-controls="section-nav"
-          aria-expanded={menu}
-          onClick={(event) => {
-            keyboardMenu.current = event.detail === 0;
-            setMenu(!menu);
-          }}
-        >
-          <Icon name={menu ? "close" : "menu"} size={22} />
-        </button>
-      </div>
-      <div aria-hidden="true" className="page-progress" ref={progress} />
-    </header>
+    <>
+      <header className="nav">
+        <div className="nav-in">
+          <a
+            href="#top"
+            className="nav-name"
+            aria-label={Strings.fullName + " home"}
+            onClick={() => setMenu(false)}
+          >
+            <span className="monogram" aria-hidden="true">
+              hs
+            </span>
+            <span className="nav-full-name">{Strings.fullName}</span>
+          </a>
+          <nav id="section-nav" className={menu ? "nav-links expanded" : "nav-links"} aria-label="Sections">
+            {links.map((l) => (
+              <a
+                key={l.href}
+                aria-current={active === l.href ? "location" : undefined}
+                href={l.href}
+                onClick={() => setMenu(false)}
+              >
+                {l.label}
+              </a>
+            ))}
+          </nav>
+          {!phone && <ChatLauncher floating={false} onOpen={openChat} />}
+          <button
+            type="button"
+            className="motion-toggle"
+            aria-label={paused ? "Resume animations" : "Pause animations"}
+            title={paused ? "Resume animations" : "Pause animations"}
+            onClick={toggleMotion}
+          >
+            <svg viewBox="0 0 20 20" width="16" height="16" fill="currentColor" aria-hidden="true">
+              <path d={paused ? "M6 3.5 16 10 6 16.5Z" : "M5.5 4h3v12h-3zm6 0h3v12h-3z"} />
+            </svg>
+          </button>
+          <button
+            ref={toggle}
+            className="mobile-menu"
+            aria-label={menu ? "Close menu" : "Menu"}
+            aria-controls="section-nav"
+            aria-expanded={menu}
+            onClick={(event) => {
+              keyboardMenu.current = event.detail === 0;
+              setMenu(!menu);
+            }}
+          >
+            <Icon name={menu ? "close" : "menu"} size={22} />
+          </button>
+        </div>
+        <div aria-hidden="true" className="page-progress" ref={progress} />
+      </header>
+      {phone && <ChatLauncher floating onOpen={openChat} />}
+      <AskAboutMeWidget dialog={dialog} />
+    </>
   );
 }
 

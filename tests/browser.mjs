@@ -77,7 +77,10 @@ test("Portfolio on desktop, mobile and short screens", async (t) => {
     await shot(page.locator("#hero"), "intro-" + width);
     assert.equal(await page.locator(".journey-index").isVisible(), width > 740);
     assert.equal(await page.getByLabel("Select journey stop").isVisible(), width <= 740);
+    assert.equal(await page.locator("header .ask-trigger").count(), width <= 740 ? 0 : 1);
+    assert.equal(await page.locator("header + .floating-chat").count(), width <= 740 ? 1 : 0);
     if (width <= 740) {
+      assert.equal(await trigger.textContent(), "");
       assert(await page.locator(".hero-photo").isVisible());
       assert.equal(await page.locator(".motion-toggle").isVisible(), false);
       assert.equal(await trigger.locator("span").first().isVisible(), false);
@@ -279,7 +282,16 @@ test("Portfolio on desktop, mobile and short screens", async (t) => {
   assert.equal(await phone.locator(".motion-toggle").isVisible(), false);
   await phone.locator(".ask-trigger").tap();
   await phone.locator(".ask-panel").waitFor();
+  await phone.locator(".ask-compose input").fill("Tell me about ShipGoods");
+  await phone.setViewportSize({ width: 844, height: 390 });
+  assert.equal(await phone.locator(".ask-compose input").inputValue(), "Tell me about ShipGoods");
   await phone.getByLabel("Close chat").tap();
+  await phone.locator("header + .floating-chat").waitFor();
+  assert.equal(await phone.locator("header .ask-trigger").count(), 0);
+  assert.equal(await phone.locator(".motion-toggle").isVisible(), false);
+  const rotated = await phone.locator(".floating-chat").boundingBox();
+  assert(rotated.x > 760 && rotated.y + rotated.height === 374);
+  await phone.setViewportSize({ width: 320, height: 568 });
   await phone.locator(".mobile-menu").tap();
   await phone.locator(".nav-links a[href='#journey']").tap();
   await phone.waitForURL("**/#journey");

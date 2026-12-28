@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { type RefObject, useEffect, useRef, useState } from "react";
 import { Icon } from "@/components/portfolio/Icons";
 import { portfolioAnswer } from "@/constants/portfolioAnswers";
 import Strings from "@/constants/strings";
@@ -69,8 +69,49 @@ function Answer({ content }: { content: string }) {
   );
 }
 
-export default function AskAboutMeWidget({ onOpen }: { onOpen: () => void }) {
-  const dialog = useRef<HTMLDialogElement>(null);
+export function ChatLauncher({ floating, onOpen }: { floating: boolean; onOpen: () => void }) {
+  return (
+    <button
+      type="button"
+      className={floating ? "ask-trigger floating-chat" : "ask-trigger"}
+      aria-label="Ask about Himanshu"
+      aria-haspopup="dialog"
+      aria-controls="portfolio-chat"
+      onClick={onOpen}
+    >
+      {floating ? (
+        <svg
+          className="chat-icon"
+          viewBox="0 0 28 28"
+          width="27"
+          height="27"
+          fill="none"
+          aria-hidden="true"
+        >
+          <path
+            d="M24.5 13.5c0 5.8-4.6 10.1-10.5 10.1a11 11 0 0 1-4.5-.9L4 24.3l1.5-5.1a9.7 9.7 0 0 1-2-5.7C3.5 7.8 8.1 3.4 14 3.4s10.5 4.4 10.5 10.1Z"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M14 7.5c.8 3.8 2.3 5.3 6 6-3.7.8-5.2 2.3-6 6-.8-3.7-2.3-5.2-6-6 3.7-.7 5.2-2.2 6-6Z"
+            fill="currentColor"
+          />
+        </svg>
+      ) : (
+        <>
+          <Icon name="sparkle" size={16} />
+          <span>
+            Ask<span className="ask-label"> about me</span>
+          </span>
+        </>
+      )}
+    </button>
+  );
+}
+
+export default function AskAboutMeWidget({ dialog }: { dialog: RefObject<HTMLDialogElement> }) {
   const log = useRef<HTMLDivElement>(null);
   const pending = useRef<AbortController | null>(null);
   const [messages, setMessages] = useState<Message[]>([]);
@@ -101,7 +142,7 @@ export default function AskAboutMeWidget({ onOpen }: { onOpen: () => void }) {
       pending.current?.abort();
       pending.current = null;
     };
-  }, []);
+  }, [dialog]);
   useEffect(() => {
     const body = log.current;
     if (!body) return;
@@ -194,163 +235,126 @@ export default function AskAboutMeWidget({ onOpen }: { onOpen: () => void }) {
   }
 
   return (
-    <>
-      <button
-        type="button"
-        aria-label="Ask about Himanshu"
-        title="Ask about Himanshu"
-        aria-haspopup="dialog"
-        className="ask-trigger"
-        onClick={() => {
-          onOpen();
-          dialog.current?.showModal();
-          if (window.matchMedia("(pointer:fine)").matches) dialog.current?.querySelector("input")?.focus();
-        }}
-      >
-        <Icon name="sparkle" size={16} />
-        <svg
-          className="chat-icon"
-          viewBox="0 0 28 28"
-          width="27"
-          height="27"
-          fill="none"
-          aria-hidden="true"
-        >
-          <path
-            d="M24.5 13.5c0 5.8-4.6 10.1-10.5 10.1a11 11 0 0 1-4.5-.9L4 24.3l1.5-5.1a9.7 9.7 0 0 1-2-5.7C3.5 7.8 8.1 3.4 14 3.4s10.5 4.4 10.5 10.1Z"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinejoin="round"
-          />
-          <path
-            d="M14 7.5c.8 3.8 2.3 5.3 6 6-3.7.8-5.2 2.3-6 6-.8-3.7-2.3-5.2-6-6 3.7-.7 5.2-2.2 6-6Z"
-            fill="currentColor"
-          />
-        </svg>
-        <span>
-          Ask<span className="ask-label"> about me</span>
-        </span>
-      </button>
-      <dialog
-        ref={dialog}
-        className="ask-panel"
-        aria-labelledby="ask-title"
-        onClose={cancel}
-        data-sentry-block="true"
-        onClick={(event) => {
-          if (event.target === dialog.current) dialog.current.close();
-        }}
-      >
-        <div className="ask-inner">
-          <div className="ask-head">
-            <span className="ask-mark">
-              <Icon name="sparkle" size={21} />
-            </span>
-            <div>
-              <h2 id="ask-title">Ask about Himanshu</h2>
-              <p>Portfolio assistant</p>
-            </div>
-            <button onClick={reset} title="New conversation" aria-label="New conversation">
-              <Icon name="reset" size={17} />
-            </button>
-            <button onClick={() => dialog.current?.close()} aria-label="Close chat">
-              <Icon name="close" size={20} />
-            </button>
+    <dialog
+      id="portfolio-chat"
+      ref={dialog}
+      className="ask-panel"
+      aria-labelledby="ask-title"
+      onClose={cancel}
+      data-sentry-block="true"
+      onClick={(event) => {
+        if (event.target === dialog.current) dialog.current.close();
+      }}
+    >
+      <div className="ask-inner">
+        <div className="ask-head">
+          <span className="ask-mark">
+            <Icon name="sparkle" size={21} />
+          </span>
+          <div>
+            <h2 id="ask-title">Ask about Himanshu</h2>
+            <p>Portfolio assistant</p>
           </div>
-          <div className="ask-body" ref={log}>
-            {!messages.length && (
-              <div className="ask-start">
-                <h3>What would you like to know?</h3>
-                <p>Ask about a project, his experience or how to reach him.</p>
-                <div className="ask-options">
-                  {suggestions.map((q) => (
-                    <button key={q} onClick={() => ask(q)}>
-                      {q}
-                      <Icon name="upRight" size={15} />
-                    </button>
-                  ))}
-                </div>
+          <button onClick={reset} title="New conversation" aria-label="New conversation">
+            <Icon name="reset" size={17} />
+          </button>
+          <button onClick={() => dialog.current?.close()} aria-label="Close chat">
+            <Icon name="close" size={20} />
+          </button>
+        </div>
+        <div className="ask-body" ref={log}>
+          {!messages.length && (
+            <div className="ask-start">
+              <h3>What would you like to know?</h3>
+              <p>Ask about a project, his experience or how to reach him.</p>
+              <div className="ask-options">
+                {suggestions.map((q) => (
+                  <button key={q} onClick={() => ask(q)}>
+                    {q}
+                    <Icon name="upRight" size={15} />
+                  </button>
+                ))}
               </div>
-            )}
-            <div role="log" aria-label="Conversation" aria-live="polite">
-              {messages.map((m, i) => (
-                <div className="ask-message" data-role={m.role} key={i}>
-                  {m.role === "assistant" ? (
-                    <>
-                      <small>
-                        {m.source === "gemini"
-                          ? "Gemini · Portfolio assistant"
-                          : m.source === "groq"
-                          ? "Groq · Portfolio assistant"
-                          : "From the portfolio"}
-                      </small>
-                      <Answer content={m.content} />
-                    </>
-                  ) : (
-                    m.content
-                  )}
-                </div>
-              ))}
-              {loading && (
-                <p className="ask-loading" role="status">
-                  Checking the portfolio…
-                </p>
-              )}
             </div>
-          </div>
-          <p className="ask-notice" role="status">
-            {notice || "Gemini or Groq may process your questions."}
-          </p>
-          <form
-            className="ask-compose"
-            onSubmit={(event) => {
-              event.preventDefault();
-              ask(input);
-            }}
-          >
-            <input
-              ref={field}
-              autoComplete="off"
-              value={input}
-              onChange={(event) => {
-                setInput(event.target.value);
-                setNotice("");
-              }}
-              placeholder="Ask a question…"
-              maxLength={questionLimit}
-              aria-label="Your question"
-              readOnly={loading}
-            />
-            {loading ? (
-              <button
-                key="stop"
-                type="button"
-                aria-label="Stop answer"
-                onClick={() => {
-                  cancel();
-                  field.current?.focus();
-                }}
-              >
-                <svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14">
-                  <rect x="1" y="1" width="12" height="12" rx="2" fill="currentColor" />
-                </svg>
-              </button>
-            ) : (
-              <button key="send" type="submit" disabled={!cleanQuestion(input)} aria-label="Send question">
-                <Icon name="up" size={18} />
-              </button>
+          )}
+          <div role="log" aria-label="Conversation" aria-live="polite">
+            {messages.map((m, i) => (
+              <div className="ask-message" data-role={m.role} key={i}>
+                {m.role === "assistant" ? (
+                  <>
+                    <small>
+                      {m.source === "gemini"
+                        ? "Gemini · Portfolio assistant"
+                        : m.source === "groq"
+                        ? "Groq · Portfolio assistant"
+                        : "From the portfolio"}
+                    </small>
+                    <Answer content={m.content} />
+                  </>
+                ) : (
+                  m.content
+                )}
+              </div>
+            ))}
+            {loading && (
+              <p className="ask-loading" role="status">
+                Checking the portfolio…
+              </p>
             )}
-          </form>
-          <div className="ask-footer">
-            <a href={Strings.phoneLink} aria-label={`Call Himanshu at ${Strings.phone}`}>
-              <Icon name="phone" size={14} /> {Strings.phone}
-            </a>
-            <a href={Strings.emailLink}>
-              Email Himanshu <Icon name="upRight" size={12} />
-            </a>
           </div>
         </div>
-      </dialog>
-    </>
+        <p className="ask-notice" role="status">
+          {notice || "Gemini or Groq may process your questions."}
+        </p>
+        <form
+          className="ask-compose"
+          onSubmit={(event) => {
+            event.preventDefault();
+            ask(input);
+          }}
+        >
+          <input
+            ref={field}
+            autoComplete="off"
+            value={input}
+            onChange={(event) => {
+              setInput(event.target.value);
+              setNotice("");
+            }}
+            placeholder="Ask a question…"
+            maxLength={questionLimit}
+            aria-label="Your question"
+            readOnly={loading}
+          />
+          {loading ? (
+            <button
+              key="stop"
+              type="button"
+              aria-label="Stop answer"
+              onClick={() => {
+                cancel();
+                field.current?.focus();
+              }}
+            >
+              <svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14">
+                <rect x="1" y="1" width="12" height="12" rx="2" fill="currentColor" />
+              </svg>
+            </button>
+          ) : (
+            <button key="send" type="submit" disabled={!cleanQuestion(input)} aria-label="Send question">
+              <Icon name="up" size={18} />
+            </button>
+          )}
+        </form>
+        <div className="ask-footer">
+          <a href={Strings.phoneLink} aria-label={`Call Himanshu at ${Strings.phone}`}>
+            <Icon name="phone" size={14} /> {Strings.phone}
+          </a>
+          <a href={Strings.emailLink}>
+            Email Himanshu <Icon name="upRight" size={12} />
+          </a>
+        </div>
+      </div>
+    </dialog>
   );
 }
