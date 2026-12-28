@@ -1,102 +1,117 @@
+import { faGithub, faLinkedinIn } from "@fortawesome/free-brands-svg-icons";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { Icon } from "@/components/portfolio/Icons";
-import Stream from "./Stream";
 import Strings from "@/constants/strings";
+
+function Portrait() {
+  return (
+    <div className="portrait">
+      <svg className="orbit" viewBox="-240 -240 480 480" fill="none" aria-hidden="true">
+        {Array.from({ length: 19 }, (_, i) => (
+          <ellipse
+            key={i}
+            rx={221 - i * 2.7}
+            ry={132 + i * 2.5}
+            transform={`rotate(${i * 6 - 52})`}
+            stroke="currentColor"
+            strokeWidth=".65"
+            opacity={0.4 - i * 0.013}
+          />
+        ))}
+        <g className="orbit-stars">
+          <path d="M-194 38v16m-8-8h16M139-145v12m-6-6h12" stroke="currentColor" />
+          <circle cx="174" cy="91" r="2.3" fill="currentColor" />
+          <circle cx="-85" cy="-167" r="2" fill="currentColor" />
+        </g>
+      </svg>
+      <div className="hero-photo">
+        <svg
+          viewBox="0 0 870 980"
+          role="img"
+          aria-label="Portrait of Himanshu Singh"
+          preserveAspectRatio="xMidYMid slice"
+        >
+          <image href="/images/himanshu.webp" x="-206" y="-108" width="1254" height="1254" />
+        </svg>
+      </div>
+    </div>
+  );
+}
 
 export default function Hero() {
   return (
-    <section className="hero s-dark" id="hero">
-      <div className="wrap hero-top">
-        <Stream />
-        <div className="hero-photo">
-          <svg
-            viewBox="0 0 1010 850"
-            role="img"
-            aria-label="Portrait of Himanshu Singh"
-            preserveAspectRatio="xMidYMid slice"
-          >
-            <image href="/images/himanshu.webp" x="-133" y="-131" width="1254" height="1254" />
-          </svg>
-        </div>
-        <p className="hero-hi">
-          <span className="live-dot" />
-          {Strings.fullName} · Open to frontend and full-stack roles
-        </p>
-        <h1 className="hero-title">
-          <span className="line-mask">
-            <span>I build fast interfaces</span>
-          </span>{" "}
-          <span className="line-mask">
-            <span>for real-time apps.</span>
-          </span>
-        </h1>
-      </div>
-      <div className="wrap hero-grid">
-        <div>
-          <p className="hero-sub">
-            I’m a full-stack engineer based in Noida. At MAQ Software, I cut a React dashboard’s initial
-            JavaScript by 58% and kept eight pages up to date without flicker. Now I’m building ShipGoods,
-            where riders can track a driver on a map and ask for an ETA in Hindi.
-          </p>
-          <div className="hero-cta">
-            <a href="#work" className="pill pill-light">
-              Try my work <Icon name="down" size={16} />
+    <section className="hero" id="hero">
+      <div className="wrap">
+        <div className="intro">
+          <div className="hero-copy">
+            <a className="status" href="#contact">
+              <span className="live-dot" />
+              Available for work
             </a>
-            <a href={Strings.resumePath} download="Himanshu_Singh_Resume.pdf" className="pill pill-outline">
-              Download resume <Icon name="download" size={16} />
-            </a>
-          </div>
-          <div className="logos">
-            <span className="logos-label">Where I’ve worked</span>
-            <div className="logos-row">
-              <span>
-                <strong>MAQ</strong> Software
-              </span>
-              <span>MobiGuest</span>
-              <span>Nixon Bit</span>
+            <h1>
+              {Strings.fullName}
+              <span>.</span>
+            </h1>
+            <p className="role">Full-stack engineer.</p>
+            <p className="about">
+              I build real-time apps with React, Next.js and Node.js. I’m especially interested in what
+              happens between a click on one screen and an update on another.
+            </p>
+            <div className="actions">
+              <a href="#projects" className="button primary">
+                View projects <Icon name="down" size={15} />
+              </a>
+              <a href="#contact" className="button">
+                Get in touch <Icon name="upRight" size={14} />
+              </a>
+              <a
+                href={Strings.githubLink}
+                target="_blank"
+                rel="noreferrer"
+                aria-label="GitHub"
+                className="social"
+              >
+                <FontAwesomeIcon icon={faGithub} />
+              </a>
+              <a
+                href={Strings.linkedInLink}
+                target="_blank"
+                rel="noreferrer"
+                aria-label="LinkedIn"
+                className="social"
+              >
+                <FontAwesomeIcon icon={faLinkedinIn} />
+              </a>
             </div>
           </div>
+          <Portrait />
         </div>
-        <aside className="snap" aria-label="At a glance">
-          <div className="snap-top">
-            <b>{Strings.fullName}</b>
-            <span>B.Tech CSE, IIIT Una · {Strings.location}</span>
+        <dl className="facts">
+          <div>
+            <dt>Total experience</dt>
+            <dd>
+              <a href="#journey">
+                2 yrs 6 mos <span>incl. internships</span>
+              </a>
+            </dd>
           </div>
-          <dl className="snap-list">
-            <div>
-              <dt>Latest role</dt>
-              <dd>
-                Software Engineer I at MAQ Software
-                <br />
-                Jun 2025 – May 2026
-              </dd>
-            </div>
-            <div>
-              <dt>Stack</dt>
-              <dd>React, Next.js, TypeScript and Node.js</dd>
-            </div>
-            <div>
-              <dt>Focus</dt>
-              <dd>Web performance, live data and AI voice interfaces</dd>
-            </div>
-            <div>
-              <dt>Availability</dt>
-              <dd>Immediate · Open to relocation</dd>
-            </div>
-            <div>
-              <dt>Connect</dt>
-              <dd>
-                <a href={Strings.githubLink} target="_blank" rel="noreferrer">
-                  GitHub ↗
-                </a>{" "}
-                ·{" "}
-                <a href={Strings.linkedInLink} target="_blank" rel="noreferrer">
-                  LinkedIn ↗
-                </a>{" "}
-                · <a href={Strings.emailLink}>Email ↗</a>
-              </dd>
-            </div>
-          </dl>
-        </aside>
+          <div>
+            <dt>Focus</dt>
+            <dd>Real-time apps &amp; AI</dd>
+          </div>
+          <div>
+            <dt>Based in</dt>
+            <dd>{Strings.location}</dd>
+          </div>
+          <div>
+            <dt>Currently building</dt>
+            <dd>
+              <a href="#shipgoods">
+                ShipGoods <Icon name="down" size={13} />
+              </a>
+            </dd>
+          </div>
+        </dl>
       </div>
     </section>
   );

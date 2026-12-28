@@ -119,7 +119,7 @@ export default function TrackingDemo() {
   }, [p, km]);
 
   useEffect(() => {
-    logRef.current?.scrollTo?.({ top: logRef.current.scrollHeight, behavior: "smooth" });
+    logRef.current?.scrollTo?.({ top: logRef.current.scrollHeight, behavior: "auto" });
   }, [log]);
 
   const ask = (k: number) => {

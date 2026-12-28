@@ -4,11 +4,10 @@ import { useEffect, useRef, useState } from "react";
 import Strings from "@/constants/strings";
 
 const links = [
-  { href: "#journey", label: "Journey" },
-  { href: "#work", label: "Work" },
   { href: "#projects", label: "Projects" },
-  { href: "#approach", label: "Approach" },
-  { href: "#contact", label: "Contact" },
+  { href: "#skills", label: "Skills" },
+  { href: "#journey", label: "Journey" },
+  { href: "#contact", label: "Connect" },
 ];
 
 export function Nav() {
@@ -16,7 +15,6 @@ export function Nav() {
   const [active, setActive] = useState("");
   const [paused, setPaused] = useState(false);
   const progress = useRef<HTMLDivElement>(null);
-  const onLight = ["#journey", "#work", "#projects"].includes(active);
 
   useEffect(() => {
     try {
@@ -47,7 +45,7 @@ export function Nav() {
       frame = 0;
       const scrollRange = document.documentElement.scrollHeight - innerHeight;
       const fraction = scrollRange > 0 ? Math.min(1, Math.max(0, scrollY / scrollRange)) : 0;
-      const section = sections.filter((item) => item.getBoundingClientRect().top <= 60).pop();
+      const section = sections.filter((item) => item.getBoundingClientRect().top <= 88).pop();
       setActive(fraction >= 0.999 ? "#contact" : "#" + section?.id);
       if (progress.current) progress.current.style.transform = `scaleX(${fraction})`;
     }
@@ -70,9 +68,12 @@ export function Nav() {
   }, []);
 
   return (
-    <header className={`nav${onLight ? " on-light" : ""}`}>
+    <header className="nav">
       <div className="nav-in">
         <a href="#top" className="nav-name" onClick={() => setMenu(false)}>
+          <span className="monogram" aria-hidden="true">
+            hs
+          </span>
           {Strings.fullName}
         </a>
         <nav id="section-nav" className={menu ? "nav-links expanded" : "nav-links"} aria-label="Sections">
@@ -87,9 +88,6 @@ export function Nav() {
             </a>
           ))}
         </nav>
-        <a href={Strings.resumePath} download="Himanshu_Singh_Resume.pdf" className="nav-cta">
-          Resume
-        </a>
         <button
           type="button"
           className="motion-toggle"

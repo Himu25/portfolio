@@ -10,18 +10,17 @@ const projects: IProjectItem[] = [
     repoType: RepoType.Public,
     projectType: ProjectType.Personal,
     videoUrl: "https://drive.google.com/file/d/1o1PXLE25EkY2OdbgKqukt6VLeV8kNX3g/view?usp=sharing",
-    url: "https://shipgoods-web.onrender.com/",
     githubUrl: "https://github.com/Himu25/ShipGoods",
     tags: [
       "Next.js",
       "Socket.IO",
-      "Groq LLM",
+      "Groq",
+      "Node.js",
       "Kafka",
       "React",
       "Redux Toolkit",
       "Tailwind CSS",
       "Leaflet",
-      "Node.js",
       "MongoDB",
       "Redis",
     ],
@@ -31,13 +30,11 @@ const projects: IProjectItem[] = [
   {
     id: "bidkaro",
     title: "BidKaro",
-    description:
-      "Bid on auction listings, follow price changes and review the bid history for each item.",
+    description: "Bid on auction listings, follow price changes and review the bid history for each item.",
     icon: "/skills/svelte.svg",
     repoType: RepoType.Public,
     projectType: ProjectType.Personal,
     githubUrl: "https://github.com/Himu25/BidKaro",
-    url: "https://bid-karo.vercel.app",
     tags: ["Svelte", "TypeScript", "Node.js", "Redis"],
     about:
       "I used a Redis lock for each listing. While holding the lock, the server checks the deadline and current price before it updates the highest bidder, bid history and price index.",
@@ -58,8 +55,7 @@ const projects: IProjectItem[] = [
   {
     id: "ai-blog",
     title: "AI Blog · IIIT Una",
-    description:
-      "Draft and publish stories for IIIT Una with AI suggestions for titles and article text.",
+    description: "Draft and publish stories for IIIT Una with AI suggestions for titles and article text.",
     icon: "/skills/nextjs.png",
     repoType: RepoType.Public,
     projectType: ProjectType.Personal,

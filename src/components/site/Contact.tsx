@@ -1,7 +1,9 @@
 "use client";
 
 import { useState } from "react";
+import { Icon } from "@/components/portfolio/Icons";
 import Strings from "@/constants/strings";
+import SectionTitle from "./SectionTitle";
 
 export default function Contact() {
   const [copied, setCopied] = useState(false);
@@ -15,31 +17,36 @@ export default function Contact() {
     }
   };
   return (
-    <section className="contact s-dark" id="contact">
-      <h2 className="reveal">
-        Have a role in mind?
-        <br />
-        Let’s talk.
-      </h2>
-      <button className="email reveal" onClick={copy}>
-        <span>{Strings.emailUsername}</span>
-        <em>{copied ? "Copied" : "Copy"}</em>
-      </button>
-      <div className="contact-links reveal">
-        <a href={Strings.linkedInLink} target="_blank" rel="noopener">
-          LinkedIn
-        </a>
-        <a href={Strings.githubLink} target="_blank" rel="noopener">
-          GitHub
-        </a>
-        <a href={Strings.emailLink}>Email me</a>
-        <a href={Strings.resumePath} download="Himanshu_Singh_Resume.pdf">
-          Resume
-        </a>
+    <section className="wrap section" id="contact">
+      <SectionTitle index="04" label="Connect">
+        Let’s <span>talk.</span>
+      </SectionTitle>
+      <div className="connect reveal">
+        <div>
+          <p>Have a project in mind or a question about my work?</p>
+          <div className="email">
+            <a href={Strings.emailLink}>{Strings.emailUsername}</a>
+            <button onClick={copy} aria-label="Copy email address">
+              <Icon name={copied ? "check" : "copy"} size={17} />
+              <span role="status">{copied ? "Copied" : ""}</span>
+            </button>
+          </div>
+        </div>
+        <div className="actions">
+          <a href={Strings.githubLink} className="button" target="_blank" rel="noreferrer">
+            GitHub <Icon name="upRight" size={14} />
+          </a>
+          <a href={Strings.linkedInLink} className="button" target="_blank" rel="noreferrer">
+            LinkedIn <Icon name="upRight" size={14} />
+          </a>
+        </div>
       </div>
-      <p className="foot">
+      <footer>
         © {new Date().getFullYear()} {Strings.fullName}
-      </p>
+        <a href="#top">
+          Back to top <Icon name="up" size={14} />
+        </a>
+      </footer>
     </section>
   );
 }

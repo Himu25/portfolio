@@ -13,7 +13,7 @@ config.autoAddCss = false;
 const Assistant = dynamic(() => import("@/components/common/AskAboutMeWidget"));
 const title = "Himanshu Singh | Full-Stack Engineer";
 const description =
-  "React, Next.js and Node.js engineer based in Noida, India. Explore my work at MAQ Software, try six interactive demos and download my résumé.";
+  "Explore Himanshu Singh’s projects, from real-time delivery tracking to live auctions. Try the interactive demos and see the tools behind them.";
 
 const host = process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL;
 export const metadata: Metadata = {

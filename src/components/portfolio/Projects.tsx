@@ -8,9 +8,12 @@ import projects from "@/data/projects";
 import { IProjectItem } from "@/types";
 import { Icon } from "./Icons";
 import Artwork from "./Artwork";
+import TrackingDemo from "@/components/site/demos/TrackingDemo";
+import SectionTitle from "@/components/site/SectionTitle";
 import { Auction, Blog, Ticket } from "./Demos";
 
 const demos: Record<string, () => JSX.Element> = {
+  shipgoods: TrackingDemo,
   bidkaro: Auction,
   "ticketing-app": Ticket,
   "ai-blog": Blog,
@@ -42,57 +45,54 @@ export default function Projects() {
   }
 
   return (
-    <section className="sec s-soft" id="projects">
-      <div className="wrap">
-        <div className="sec-head reveal">
-          <h2>More projects.</h2>
-          <p>Place a bid, reserve a ticket or edit a post. Each demo runs in your browser.</p>
-        </div>
-        <div className="tiles">
-          {projects
-            .filter((project) => project.id !== "shipgoods")
-            .map((project) => (
-              <article className="tile reveal" key={project.id}>
-                <button
-                  className="thumb"
-                  aria-label={"Open " + project.title + " preview"}
-                  aria-haspopup="dialog"
-                  onClick={() => open(project)}
-                >
-                  <Artwork id={project.id} />
-                </button>
-                <div className="tile-text">
-                  <h3>{project.title}</h3>
-                  <p>{project.description}</p>
-                  <div className="tile-tags">
-                    {project.tags?.slice(0, 4).map((tag) => (
-                      <span key={tag}>{tag}</span>
-                    ))}
-                  </div>
-                  <div className="tile-go">
-                    <button
-                      className="pill pill-dark"
-                      onClick={() => open(project)}
-                      aria-haspopup="dialog"
-                      aria-label={"Try " + project.title + " demo"}
-                    >
-                      Try demo
-                    </button>
-                    <a target="_blank" rel="noreferrer" href={project.githubUrl}>
-                      Code ↗
-                    </a>
-                    {project.url && (
-                      <a target="_blank" rel="noreferrer" href={project.url}>
-                        Site ↗
-                      </a>
-                    )}
-                  </div>
-                </div>
-              </article>
-            ))}
-        </div>
-      </div>
+    <section className="wrap section" id="projects">
+      <SectionTitle index="01" label="Selected projects">
+        Things I’ve <span>built.</span>
+      </SectionTitle>
+      {projects.map((project) => (
+        <article className="tile reveal" key={project.id} id={project.id}>
+          <div className="tile-text">
+            <h3>{project.title}</h3>
+            <p>{project.description}</p>
+            <div className="tools">{project.tags?.slice(0, 5).join(" · ")}</div>
+            <div className="actions">
+              <button
+                className="button primary"
+                onClick={() => open(project)}
+                aria-haspopup="dialog"
+                aria-label={"Try " + project.title + " demo"}
+              >
+                <Icon name="play" size={15} /> Try demo
+              </button>
+              {project.githubUrl && (
+                <a className="button" target="_blank" rel="noreferrer" href={project.githubUrl}>
+                  <FontAwesomeIcon icon={faGithub} /> GitHub
+                </a>
+              )}
+              {project.url && (
+                <a className="button" target="_blank" rel="noreferrer" href={project.url}>
+                  Live site <Icon name="upRight" size={13} />
+                </a>
+              )}
+              {project.videoUrl && (
+                <a className="button" target="_blank" rel="noreferrer" href={project.videoUrl}>
+                  Video <Icon name="upRight" size={13} />
+                </a>
+              )}
+            </div>
+          </div>
+          <button
+            className="thumb"
+            aria-label={"Open " + project.title + " preview"}
+            aria-haspopup="dialog"
+            onClick={() => open(project)}
+          >
+            <Artwork id={project.id} />
+          </button>
+        </article>
+      ))}
       <dialog
+        className={active?.id === "shipgoods" ? "trip" : undefined}
         ref={dialog}
         aria-labelledby="demo-title"
         onClose={() => setActive(null)}
@@ -106,11 +106,11 @@ export default function Projects() {
           </button>
           <small>Interactive demo · Sample data</small>
           <h2 id="demo-title">{active?.title}</h2>
-          <div className="mini">{Demo && <Demo />}</div>
+          <div className={active?.id === "shipgoods" ? "stage" : "mini"}>{Demo && <Demo />}</div>
           <h3>How I built it</h3>
           <p>{active?.about}</p>
           <div className="project-links">
-            {active && <Source project={active} />}
+            {active?.githubUrl && <Source project={active} />}
             {active?.videoUrl && (
               <a href={active.videoUrl} className="textlink" target="_blank" rel="noreferrer">
                 Watch video <Icon name="play" size={16} />

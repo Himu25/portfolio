@@ -1,6 +1,6 @@
 # Himanshu Singh · Interactive portfolio
 
-A Next.js and TypeScript site with a locally hosted font, photo, social card and résumé.
+A project gallery built with Next.js and TypeScript. The site serves its font, portrait, organization logos and skill icons locally.
 
 ## Local development
 
@@ -9,24 +9,24 @@ npm ci
 npm run dev -- --hostname 127.0.0.1
 ```
 
-Visit [localhost on port 4000](http://127.0.0.1:4000). Run `npm run lint` and `npm run build` before deploying.
+Visit [localhost on port 4000](http://localhost:4000). Run `npm run lint` and `npm run build` before deploying.
 
-## Interactive examples
+## Interactive projects
 
-The page uses sample data. It never uploads identity documents, charges a card or places a real call.
+The four demos run locally with sample data. Closing a demo resets its state.
 
-- The MAQ Software demo shows how time aggregation changes the number of chart points. The second view compares initial JavaScript sizes.
-- The MobiGuest demo keeps the guest’s choices in memory across five check-in steps.
-- ShipGoods simulates a trip and the Hindi assistant’s responses. Skip to five kilometres or arrival to inspect the automated call prompts.
-- BidKaro, Tiknow and AI Blog each have a browser-only demo in the projects section. Closing a dialog resets its data.
+- ShipGoods simulates a trip and a Hindi assistant’s replies. Start the trip or skip to a waypoint to try it.
+- BidKaro checks a bid against the current price and updates the bid history.
+- Tiknow simulates a ticket hold, expiration and payment. No payment is collected.
+- AI Blog previews an editable post without uploading it.
 
-External websites, the ShipGoods recording and GitHub links are separate from these examples.
+The project repositories, ShipGoods recording and deployed AI Blog are separate from the demos.
 
 ## Editing
 
-- Update personal and contact links in `src/constants/strings.ts` and project URLs in `src/data/projects.ts`.
-- The hero, timeline, work examples, case studies, approach and contact section live in `src/components/site`.
-- Additional project cards and demo dialogs live in `src/components/portfolio`.
-- The photo is `public/images/himanshu.webp`. The résumé is `public/Himanshu_Singh_Resume.pdf`.
-- Set `SITE_URL` to the full public URL for social previews on custom domains. Vercel URLs are detected automatically.
-- Set `GROQ_API_KEY` before building and at runtime to enable the optional portfolio assistant. Its context lives in `src/constants/aboutMeContext.ts`. Sentry is optional and uses `NEXT_PUBLIC_SENTRY_DSN`.
+- Personal links live in `src/constants/strings.ts` and project details in `src/data/projects.ts`.
+- Edit the intro, skills, journey and contact sections in `src/components/site`. Keep the experience total in Hero in sync with the month ranges in Journey. The total includes internships and excludes education and personal projects.
+- The gallery, artwork and dialogs live in `src/components/portfolio`. The ShipGoods simulation lives in `src/components/site/demos/TrackingDemo.tsx`.
+- The portrait is `public/images/himanshu.webp`. The motion switch saves its preference in local storage and the site honors the operating system’s reduced-motion setting.
+- Set `SITE_URL` to the public URL for social previews on custom domains. Vercel URLs are detected automatically.
+- The optional portfolio assistant requires `GROQ_API_KEY` at build time and runtime. Sentry uses `NEXT_PUBLIC_SENTRY_DSN`.

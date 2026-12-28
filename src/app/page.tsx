@@ -1,9 +1,8 @@
 import { Nav, RevealObserver } from "@/components/site/Chrome";
 import Hero from "@/components/site/Hero";
-import Journey from "@/components/site/Journey";
-import Work from "@/components/site/Work";
 import Projects from "@/components/portfolio/Projects";
-import Approach from "@/components/site/Approach";
+import Skills from "@/components/site/Skills";
+import Journey from "@/components/site/Journey";
 import Contact from "@/components/site/Contact";
 
 export default function Home() {
@@ -12,10 +11,9 @@ export default function Home() {
       <Nav />
       <main id="top">
         <Hero />
-        <Journey />
-        <Work />
         <Projects />
-        <Approach />
+        <Skills />
+        <Journey />
         <Contact />
       </main>
       <RevealObserver />
