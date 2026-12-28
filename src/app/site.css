@@ -569,6 +569,7 @@ footer {
 @media (max-width: 740px) {
   html {
     scroll-padding-top: 62px;
+    scroll-padding-bottom: calc(80px + env(safe-area-inset-bottom));
   }
   .wrap,
   .nav-in {
@@ -582,21 +583,21 @@ footer {
     margin-right: auto;
     min-height: 44px;
   }
-  .nav-full-name,
+  /* Keep the fixed chat button relative to the viewport, even in Safari. */
+  .nav {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: #0c0c10;
+  }
+  .nav-full-name {
+    font-size: 15px;
+    letter-spacing: -0.025em;
+    font-weight: 550;
+  }
+  .motion-toggle,
   .nav-links {
     display: none;
   }
-  .nav .ask-label {
-    display: inline;
-  }
-  .nav .ask-trigger {
-    border-radius: 24px;
-    min-height: 40px;
-    padding: 7px 13px;
-    margin-right: 5px;
-    font-size: 13px;
-  }
-  .motion-toggle,
   .mobile-menu {
     width: 42px;
     height: 44px;
@@ -931,6 +932,9 @@ footer {
     min-height: 44px;
     font-size: 13px;
     padding: 0 15px;
+  }
+  #contact {
+    padding-bottom: calc(82px + env(safe-area-inset-bottom));
   }
   footer {
     margin-top: 30px;

@@ -1,126 +1,88 @@
 import { NextResponse } from "next/server";
-import { portfolioAnswer, systemPrompt } from "@/constants/aboutMeContext";
+import { portfolioAnswer } from "@/constants/portfolioAnswers";
+import { cleanQuestion, questionLimit, historyLimit, sensitive, secretWarning } from "@/constants/chat";
+import { checkHeaders, readJson, RequestError, withDeadline } from "@/server/chat/io";
+import { reserve } from "@/server/chat/limits";
+import { generate } from "@/server/chat/provider";
 
 export const runtime = "nodejs";
 
-function validMessage(message: unknown): message is { role: "user" | "assistant"; content: string } {
+function json(body: object, status = 200, extra: Record<string, string> = {}) {
+  return NextResponse.json(body, {
+    status,
+    headers: { "Cache-Control": "private, no-store", "X-Content-Type-Options": "nosniff", ...extra },
+  });
+}
+
+function validText(text: unknown): text is string {
   return (
-    !!message &&
-    typeof message === "object" &&
-    "role" in message &&
-    (message.role === "user" || message.role === "assistant") &&
-    "content" in message &&
-    typeof message.content === "string" &&
-    !!message.content.trim() &&
-    message.content.length <= 1200
+    typeof text === "string" &&
+    !!cleanQuestion(text).replace(/[\p{C}\s]/gu, "") &&
+    !/[\p{Cs}\p{Cc}]/u.test(text.replace(/[\n\r\t]/g, ""))
   );
 }
 
+function recentQuestions(value: unknown) {
+  if (!Array.isArray(value)) return [];
+  return value
+    .slice(-historyLimit)
+    .flatMap((turn) => {
+      if (
+        turn?.role !== "user" ||
+        !validText(turn.content) ||
+        turn.content.length > questionLimit ||
+        sensitive(turn.content)
+      )
+        return [];
+      return [{ role: "user" as const, content: cleanQuestion(turn.content) }];
+    })
+    .slice(-3);
+}
+
 export async function POST(req: Request) {
-  const badRequest = (error: string, status = 400) => NextResponse.json({ error }, { status });
-  if (Number(req.headers.get("content-length")) > 32768) return badRequest("Request too large.", 413);
   let body: unknown;
   try {
-    const text = await req.text();
-    if (text.length > 32768) return badRequest("Request too large.", 413);
-    body = JSON.parse(text);
-  } catch {
-    return badRequest("Invalid request body.");
+    checkHeaders(req);
+    body = await withDeadline(req.signal, 4000, (signal) => readJson(req, 32768, signal));
+  } catch (error) {
+    if (error instanceof RequestError) return json({ error: error.message }, error.status);
+    return json({ error: "Invalid request." }, 400);
   }
-  if (
-    !body ||
-    typeof body !== "object" ||
-    !("question" in body) ||
-    typeof body.question !== "string" ||
-    !body.question.trim()
-  ) {
-    return badRequest("Ask a question first.");
-  }
-  const question = body.question.trim();
-  if (question.length > 600) return badRequest("Use 600 characters or fewer.");
-  const history =
-    "history" in body && Array.isArray(body.history)
-      ? body.history
-          .slice(-6)
-          .filter(validMessage)
-          .map(({ role, content }) => ({ role, content }))
-      : [];
-
-  const fallback = () =>
-    NextResponse.json({ answer: portfolioAnswer(question, history), source: "portfolio" });
-  const geminiKey = process.env.GEMINI_API_KEY?.trim();
-  const groqKey = process.env.GROQ_API_KEY?.trim();
-  if (!geminiKey && !groqKey) return fallback();
-
-  const controller = new AbortController();
-  const cancel = () => controller.abort();
-  const timer = setTimeout(cancel, 15000);
-  req.signal.addEventListener("abort", cancel, { once: true });
+  if (!body || typeof body !== "object" || !("question" in body) || !validText(body.question))
+    return json({ error: "Ask a question first." }, 400);
+  const question = cleanQuestion(body.question);
+  if (question.length > questionLimit) return json({ error: "Use 600 characters or fewer." }, 400);
+  if (sensitive(question)) return json({ answer: secretWarning, source: "portfolio" });
+  const history = recentQuestions("history" in body ? body.history : undefined);
+  const fallback = () => json({ answer: portfolioAnswer(question, history), source: "portfolio" });
+  const gemini = process.env.GEMINI_API_KEY?.trim();
+  const key = gemini || process.env.GROQ_API_KEY?.trim();
+  if (!key) return fallback();
+  const source = gemini ? "gemini" : "groq";
+  const budget = reserve(req.headers);
+  if (!budget.release)
+    return json({ error: "Too many requests." }, 429, { "Retry-After": String(budget.retryAfter) });
+  const started = Date.now();
+  let reason = "network";
   try {
-    if (geminiKey) {
-      const model = process.env.GEMINI_MODEL?.trim() || "gemini-3.1-flash-lite";
-      const response = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(
-          model
-        )}:generateContent`,
-        {
-          method: "POST",
-          cache: "no-store",
-          redirect: "error",
-          signal: controller.signal,
-          headers: { "Content-Type": "application/json", "x-goog-api-key": geminiKey },
-          body: JSON.stringify({
-            systemInstruction: { parts: [{ text: systemPrompt }] },
-            contents: [...history, { role: "user", content: question }].map(({ role, content }) => ({
-              role: role === "assistant" ? "model" : "user",
-              parts: [{ text: content }],
-            })),
-            generationConfig: { maxOutputTokens: 1024 },
-          }),
-        }
-      );
-      if (!response.ok) return fallback();
-      const data = await response.json();
-      const candidate = data?.candidates?.[0];
-      if (candidate?.finishReason !== "STOP" || !Array.isArray(candidate.content?.parts)) return fallback();
-      const answer = candidate.content.parts
-        .filter(
-          (part: { text?: string; thought?: boolean } | null) =>
-            part && !part.thought && typeof part.text === "string"
-        )
-        .map((part: { text: string }) => part.text)
-        .join("")
-        .trim();
-      if (!answer) return fallback();
-      return NextResponse.json({ answer, source: "gemini" });
-    }
-
-    const response = await fetch("https://api.groq.com/openai/v1/chat/completions", {
-      method: "POST",
-      cache: "no-store",
-      signal: controller.signal,
-      headers: { "Content-Type": "application/json", Authorization: `Bearer ${groqKey}` },
-      body: JSON.stringify({
-        model: process.env.GROQ_MODEL?.trim() || "openai/gpt-oss-120b",
-        messages: [
-          { role: "system", content: systemPrompt },
-          ...history,
-          { role: "user", content: question },
-        ],
-        temperature: 0.2,
-        max_completion_tokens: 1024,
-      }),
-    });
-    if (!response.ok) return fallback();
-    const data = await response.json();
-    const answer = data?.choices?.[0]?.message?.content;
-    if (typeof answer !== "string" || !answer.trim() || data.choices[0].finish_reason === "length")
-      return fallback();
-    return NextResponse.json({ answer: answer.trim(), source: "groq" });
-  } catch {
-    return fallback();
+    // Never promote a visitor's supplied text to the model or system role.
+    const turns = history.flatMap((turn, i) => [
+      turn,
+      { role: "assistant" as const, content: portfolioAnswer(turn.content, history.slice(0, i)) },
+    ]);
+    const result = await withDeadline(req.signal, 10000, (signal) =>
+      generate(source, key, [...turns, { role: "user", content: question }], signal)
+    );
+    if (result.answer) return json({ answer: result.answer, source });
+    reason = result.reason || "invalid_reply";
+  } catch (error) {
+    if (req.signal.aborted) return json({ error: "Request cancelled." }, 408);
+    if (error instanceof RequestError) reason = error.status === 408 ? "timeout" : "invalid_response";
   } finally {
-    clearTimeout(timer);
-    req.signal.removeEventListener("abort", cancel);
+    budget.release();
   }
+  // Keep diagnostics free of question text, IP addresses, keys and upstream bodies.
+  if (process.env.NODE_ENV === "production")
+    console.warn("chat_fallback", { source, reason, elapsedMs: Date.now() - started });
+  return fallback();
 }

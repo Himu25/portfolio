@@ -34,11 +34,21 @@ The project repositories, ShipGoods recording and deployed AI Blog are separate 
 
 ## Portfolio assistant
 
-Use **Ask about me** in the navigation to open the assistant. The phone and email links use the public contact details in `src/constants/strings.ts`.
+Open **Ask about me** in the desktop navigation or tap the floating chat icon at the bottom right on mobile. The phone and email links use the public contact details in `src/constants/strings.ts`.
 
 Set `GEMINI_API_KEY` in an ignored `.env.local` file or in the deployment’s server environment, then restart Next.js. The default is `gemini-3.1-flash-lite`. To select a different model, set `GEMINI_MODEL`. A server with only `GROQ_API_KEY` uses Groq and accepts an optional `GROQ_MODEL`. Never commit a key or use a public environment variable for it.
 
-Gemini takes priority when both providers are configured. The selected provider receives the question, up to six recent messages and the portfolio context. With no key, a timeout or a provider error, the server returns labeled portfolio excerpts without sending the request to another provider. The conversation stays in browser memory until reset or reload.
+Gemini takes priority when both providers are configured. The selected provider receives the new question, up to three recent visitor questions, locally reconstructed summaries and public portfolio context. The server ignores client-provided assistant messages. Keep sensitive information out of chat. The browser keeps the last 20 exchanges in memory until reset or reload. Closing chat cancels a pending request and restores the question.
+
+The endpoint accepts JSON up to 32 KiB. Questions are limited to 600 UTF-16 code units. The server allows four seconds for the request body and ten seconds for a single model call. The browser falls back after 15 seconds. If no model is configured, the service is offline, or the reply fails validation, the assistant uses local portfolio answers. It never automatically forwards the question to a second provider. Maintain the local answers in `src/constants/portfolioAnswers.ts` and the model context in `src/constants/aboutMeContext.ts`.
+
+### Deployment checks
+
+- Use a fresh server-only provider key. Configure usage limits at the provider. Leave both keys unset to run exclusively on portfolio data.
+- Apply a shared limit to `POST /api/ask` at the edge before exposing it publicly. The [Vercel Firewall](https://vercel.com/docs/vercel-firewall/vercel-waf/rate-limiting) or a reverse proxy can enforce it across instances. Start with 12 requests per minute per visitor and adjust for shared networks.
+- Each process separately allows six concurrent provider calls and 60 starts per minute. On Vercel the app also limits each platform-supplied address to 12 starts per minute. Replicas and restarts have independent counters. On other hosts only the process limits apply. Preserve the public Host header at the proxy.
+- Watch for HTTP 429 responses and production `chat_fallback` events. These events report the provider, reason and latency. Check provider quotas and model settings if errors persist. Avoid logging request bodies or credentials.
+- Verify a real conversation, a follow-up, a résumé download and the local fallback in staging. Test mobile Safari and Android with the keyboard open. Model answers can contain mistakes, especially on ambiguous questions.
 
 ## Tests
 

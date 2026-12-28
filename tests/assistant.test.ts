@@ -25,6 +25,7 @@ const request = (body: unknown) =>
   POST(
     new Request("http://localhost/api/ask", {
       method: "POST",
+      headers: { "Content-Type": "application/json" },
       body: typeof body === "string" ? body : JSON.stringify(body),
     })
   );
@@ -89,7 +90,9 @@ test("Groq receives only bounded conversation turns and portfolio context", asyn
     assert.equal(url, "https://api.groq.com/openai/v1/chat/completions");
     assert.equal(new Headers(options?.headers).get("Authorization"), "Bearer test-key");
     payload = JSON.parse(String(options?.body));
-    return Response.json({ choices: [{ message: { content: " A concise answer. " } }] });
+    return Response.json({
+      choices: [{ finish_reason: "stop", message: { content: " A concise answer. " } }],
+    });
   };
   const response = await request({
     question: " When did he work there? ",
@@ -108,7 +111,7 @@ test("Groq receives only bounded conversation turns and portfolio context", asyn
   assert.deepEqual(payload.messages, [
     { role: "system", content: systemPrompt },
     { role: "user", content: "MAQ?" },
-    { role: "assistant", content: "MAQ Software" },
+    { role: "assistant", content: portfolioAnswer("MAQ?") },
     { role: "user", content: "When did he work there?" },
   ]);
 });
@@ -148,7 +151,7 @@ test("Gemini takes priority, maps model turns and returns only the final answer"
     assert.deepEqual(payload.systemInstruction.parts, [{ text: systemPrompt }]);
     assert.deepEqual(payload.contents, [
       { role: "user", parts: [{ text: "MAQ?" }] },
-      { role: "model", parts: [{ text: "MAQ Software" }] },
+      { role: "model", parts: [{ text: portfolioAnswer("MAQ?") }] },
       { role: "user", parts: [{ text: "Phone number?" }] },
     ]);
     return Response.json({

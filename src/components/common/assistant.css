@@ -290,3 +290,38 @@
     margin-top: 4px;
   }
 }
+
+.chat-icon {
+  display: none;
+}
+@media (max-width: 740px) {
+  .nav .ask-trigger {
+    position: fixed;
+    z-index: 1;
+    right: calc(clamp(14px, 4vw, 22px) + env(safe-area-inset-right));
+    bottom: calc(16px + env(safe-area-inset-bottom));
+    width: 52px;
+    height: 52px;
+    padding: 0;
+    justify-content: center;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #ded7ff, #ad9aff);
+    box-shadow: 0 4px 18px #06041570, 0 0 0 4px #18132566;
+    border: 1px solid #e0d8ff;
+  }
+  .ask-trigger > span,
+  .ask-trigger > svg:first-child {
+    display: none;
+  }
+  .ask-trigger .chat-icon {
+    display: block;
+    color: #211740;
+  }
+  body:has(dialog[open]) .ask-trigger {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .ask-notice {
+    padding-inline: 12px;
+  }
+}

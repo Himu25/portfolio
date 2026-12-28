@@ -38,6 +38,9 @@ test("Portfolio on desktop, mobile and short screens", async (t) => {
   assert.equal(await current.innerText(), "IIIT Una");
   await page.locator(".journey-index button").nth(3).click();
   await page.emulateMedia({ reducedMotion: "no-preference" });
+  assert(await page.locator(".motion-toggle").isVisible());
+  assert(await trigger.locator("span").first().isVisible());
+  assert.equal(await trigger.locator(".chat-icon").isVisible(), false);
   await trigger.click();
   await page.waitForTimeout(650);
   await shot(chat, "ask");
@@ -76,6 +79,17 @@ test("Portfolio on desktop, mobile and short screens", async (t) => {
     assert.equal(await page.getByLabel("Select journey stop").isVisible(), width <= 740);
     if (width <= 740) {
       assert(await page.locator(".hero-photo").isVisible());
+      assert.equal(await page.locator(".motion-toggle").isVisible(), false);
+      assert.equal(await trigger.locator("span").first().isVisible(), false);
+      assert(await trigger.locator(".chat-icon").isVisible());
+      const launcher = await trigger.boundingBox();
+      assert(launcher.width >= 48 && launcher.height >= 48);
+      assert.equal(launcher.y + launcher.height, height - 16);
+      assert(width - launcher.x - launcher.width >= 12 && width - launcher.x - launcher.width <= 24);
+      await page.locator("footer").scrollIntoViewIfNeeded();
+      assert.deepEqual(await trigger.boundingBox(), launcher);
+      assert((await page.locator("footer").boundingBox()).y < launcher.y);
+      await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
       const boxes = await page.evaluate(() => {
         const bounds = (selector) => document.querySelector(selector).getBoundingClientRect();
         return {
@@ -130,6 +144,10 @@ test("Portfolio on desktop, mobile and short screens", async (t) => {
     }
     await trigger.click();
     await chat.waitFor();
+    if (width <= 740)
+      await page.waitForFunction(
+        () => getComputedStyle(document.querySelector(".ask-trigger")).opacity === "0"
+      );
     assert.equal(await page.locator(".nav-links.expanded").count(), 0);
     assert.equal(
       await chat.locator(".ask-footer a[href^='tel:']").getAttribute("href"),
@@ -216,6 +234,36 @@ test("Portfolio on desktop, mobile and short screens", async (t) => {
   await chat.getByLabel("New conversation").click();
   await page.waitForTimeout(350);
   assert.equal(await chat.locator(".ask-message").count(), 0);
+  await input.fill("More about ShipGoods");
+  await input.press("Enter");
+  await chat.getByLabel("Stop answer").click();
+  await page.waitForTimeout(200);
+  assert.equal(await input.inputValue(), "More about ShipGoods");
+  assert.equal(await replies.count(), 0);
+  await input.press("Enter");
+  await page.keyboard.press("Escape");
+  await page.waitForTimeout(200);
+  await trigger.click();
+  assert.equal(await input.inputValue(), "More about ShipGoods");
+  assert.equal(await replies.count(), 0);
+  await input.fill("api_key=example-only");
+  await input.press("Enter");
+  assert.match(await chat.locator(".ask-notice").innerText(), /remove any keys/);
+  assert.equal(await replies.count(), 0);
+  let attempts = 0;
+  await page.route("**/api/ask", (route) => {
+    attempts++;
+    return route.fulfill({ status: 429, headers: { "Retry-After": "30" } });
+  });
+  await input.fill("What is BidKaro?");
+  await input.press("Enter");
+  await replies.first().waitFor();
+  await input.fill("What's its tech stack?");
+  await input.press("Enter");
+  await replies.nth(1).waitFor();
+  assert.match(await replies.nth(1).innerText(), /Svelte/);
+  assert.equal(attempts, 1);
+
   const phone = await browser.newPage({
     viewport: { width: 320, height: 568 },
     isMobile: true,
@@ -228,6 +276,10 @@ test("Portfolio on desktop, mobile and short screens", async (t) => {
   await phone.waitForSelector(".reveal.pending, .reveal.in", { state: "attached" });
   await phone.evaluate(() => document.fonts.ready);
   assert(await phone.locator(".nav-in").evaluate((el) => el.scrollWidth <= el.clientWidth + 1));
+  assert.equal(await phone.locator(".motion-toggle").isVisible(), false);
+  await phone.locator(".ask-trigger").tap();
+  await phone.locator(".ask-panel").waitFor();
+  await phone.getByLabel("Close chat").tap();
   await phone.locator(".mobile-menu").tap();
   await phone.locator(".nav-links a[href='#journey']").tap();
   await phone.waitForURL("**/#journey");
