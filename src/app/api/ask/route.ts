@@ -47,19 +47,58 @@ export async function POST(req: Request) {
       : [];
 
   const fallback = () => NextResponse.json({ answer: portfolioAnswer(question), source: "portfolio" });
-  const apiKey = process.env.GROQ_API_KEY?.trim();
-  if (!apiKey) return fallback();
+  const geminiKey = process.env.GEMINI_API_KEY?.trim();
+  const groqKey = process.env.GROQ_API_KEY?.trim();
+  if (!geminiKey && !groqKey) return fallback();
 
   const controller = new AbortController();
   const cancel = () => controller.abort();
   const timer = setTimeout(cancel, 15000);
   req.signal.addEventListener("abort", cancel, { once: true });
   try {
+    if (geminiKey) {
+      const model = process.env.GEMINI_MODEL?.trim() || "gemini-3.1-flash-lite";
+      const response = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(
+          model
+        )}:generateContent`,
+        {
+          method: "POST",
+          cache: "no-store",
+          redirect: "error",
+          signal: controller.signal,
+          headers: { "Content-Type": "application/json", "x-goog-api-key": geminiKey },
+          body: JSON.stringify({
+            systemInstruction: { parts: [{ text: systemPrompt }] },
+            contents: [...history, { role: "user", content: question }].map(({ role, content }) => ({
+              role: role === "assistant" ? "model" : "user",
+              parts: [{ text: content }],
+            })),
+            generationConfig: { maxOutputTokens: 1024 },
+          }),
+        }
+      );
+      if (!response.ok) return fallback();
+      const data = await response.json();
+      const candidate = data?.candidates?.[0];
+      if (candidate?.finishReason !== "STOP" || !Array.isArray(candidate.content?.parts)) return fallback();
+      const answer = candidate.content.parts
+        .filter(
+          (part: { text?: string; thought?: boolean } | null) =>
+            part && !part.thought && typeof part.text === "string"
+        )
+        .map((part: { text: string }) => part.text)
+        .join("")
+        .trim();
+      if (!answer) return fallback();
+      return NextResponse.json({ answer, source: "gemini" });
+    }
+
     const response = await fetch("https://api.groq.com/openai/v1/chat/completions", {
       method: "POST",
       cache: "no-store",
       signal: controller.signal,
-      headers: { "Content-Type": "application/json", Authorization: `Bearer ${apiKey}` },
+      headers: { "Content-Type": "application/json", Authorization: `Bearer ${groqKey}` },
       body: JSON.stringify({
         model: process.env.GROQ_MODEL?.trim() || "openai/gpt-oss-120b",
         messages: [

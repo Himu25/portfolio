@@ -14,7 +14,7 @@ const suggestions = [
   "When can he join?",
 ];
 
-type Message = { role: "user" | "assistant"; content: string; source?: "portfolio" | "groq" };
+type Message = { role: "user" | "assistant"; content: string; source?: "portfolio" | "groq" | "gemini" };
 
 const portfolioLinks = new Set([
   Strings.githubLink,
@@ -29,8 +29,15 @@ function Answer({ content }: { content: string }) {
     <>
       {content
         .replace(/\*\*|`/g, "")
-        .split(/(https:\/\/[^\s]+|[\w.+-]+@[\w.-]+\.[a-z]+)/gi)
+        .split(/(\+\d[\d -]{7,18}\d|https:\/\/[^\s]+|[\w.+-]+@[\w.-]+\.[a-z]+)/gi)
         .map((part, i) => {
+          if (part.replace(/[ -]/g, "") === Strings.phone) {
+            return (
+              <a key={i} href={Strings.phoneLink}>
+                {Strings.phone}
+              </a>
+            );
+          }
           if (part.toLowerCase() === Strings.emailUsername.toLowerCase())
             return (
               <a href={Strings.emailLink} key={i}>
@@ -199,7 +206,11 @@ export default function AskAboutMeWidget({ onOpen }: { onOpen: () => void }) {
                   {m.role === "assistant" ? (
                     <>
                       <small>
-                        {m.source === "groq" ? "Groq · Portfolio assistant" : "From the portfolio"}
+                        {m.source === "gemini"
+                          ? "Gemini · Portfolio assistant"
+                          : m.source === "groq"
+                          ? "Groq · Portfolio assistant"
+                          : "From the portfolio"}
                       </small>
                       <Answer content={m.content} />
                     </>
@@ -220,6 +231,7 @@ export default function AskAboutMeWidget({ onOpen }: { onOpen: () => void }) {
               {error}
             </p>
           )}
+          <p className="ask-notice">Questions may be sent to Gemini or Groq.</p>
           <form
             className="ask-compose"
             onSubmit={(event) => {
@@ -240,7 +252,9 @@ export default function AskAboutMeWidget({ onOpen }: { onOpen: () => void }) {
             </button>
           </form>
           <div className="ask-footer">
-            <span>Questions may be sent to Groq.</span>
+            <a href={Strings.phoneLink} aria-label={`Call Himanshu at ${Strings.phone}`}>
+              <Icon name="phone" size={14} /> {Strings.phone}
+            </a>
             <a href={Strings.emailLink}>
               Email Himanshu <Icon name="upRight" size={12} />
             </a>

@@ -34,13 +34,15 @@ The project repositories, ShipGoods recording and deployed AI Blog are separate 
 
 ## Portfolio assistant
 
-The navigation opens a keyboard-accessible Q&A dialog. Without a Groq key, the server returns labeled excerpts from the same data the page displays. Set `GROQ_API_KEY` in the server environment or an ignored `.env.local` file and restart Next.js to enable generated replies. `GROQ_MODEL` optionally overrides the default model. Never put the key in a public environment variable.
+Use **Ask about me** in the navigation to open the assistant. The phone and email links use the public contact details in `src/constants/strings.ts`.
 
-With Groq configured, questions and up to six recent messages are sent to the model with the portfolio context. Timeout, provider failure or empty output falls back to portfolio excerpts. The browser keeps the conversation in memory until reset or reload.
+Set `GEMINI_API_KEY` in an ignored `.env.local` file or in the deployment’s server environment, then restart Next.js. The default is `gemini-3.1-flash-lite`. To select a different model, set `GEMINI_MODEL`. A server with only `GROQ_API_KEY` uses Groq and accepts an optional `GROQ_MODEL`. Never commit a key or use a public environment variable for it.
+
+Gemini takes priority when both providers are configured. The selected provider receives the question, up to six recent messages and the portfolio context. With no key, a timeout or a provider error, the server returns labeled portfolio excerpts without sending the request to another provider. The conversation stays in browser memory until reset or reload.
 
 ## Tests
 
-Run `npm test` for prompt, fallback and API cases. Tests simulate Groq and never use a live key. With a local server running without a key, run `npx playwright-core install chromium` once, then `npm run test:browser`. Set `CHROMIUM_PATH` for an existing Chromium executable or `TEST_URL` for a different local port.
+Run `npm test` for prompt, fallback and API cases. Tests simulate Gemini and Groq without using live keys. With a local server running, run `npx playwright-core install chromium` once, then `npm run test:browser`. Set `CHROMIUM_PATH` for an existing Chromium executable or `TEST_URL` for a different local port.
 
 ## Journey scenes
 

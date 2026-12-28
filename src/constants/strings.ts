@@ -1,5 +1,7 @@
 const email = "Himanshu638684@gmail.com";
 
+const phone = "+916386845325";
+
 const Strings = {
   fullName: "Himanshu Singh",
   role: "Full-stack engineer",
@@ -10,6 +12,8 @@ const Strings = {
   githubLink: "https://github.com/Himu25",
   linkedInLink: "https://linkedin.com/in/Himanshu255",
   maqLink: "https://maqsoftware.com/",
+  phone,
+  phoneLink: `tel:${phone}`,
   emailUsername: email,
   emailLink: `mailto:${email}`,
 };

@@ -8,18 +8,17 @@ import { stops } from "../src/data/journey";
 import { groups } from "../src/data/skills";
 
 const original = globalThis.fetch;
-const key = process.env.GROQ_API_KEY;
-const model = process.env.GROQ_MODEL;
-delete process.env.GROQ_API_KEY;
-delete process.env.GROQ_MODEL;
+const settings = ["GROQ_API_KEY", "GROQ_MODEL", "GEMINI_API_KEY", "GEMINI_MODEL"];
+const originalSettings = settings.map((name) => [name, process.env[name]] as const);
+test.beforeEach(() => {
+  for (const name of settings) delete process.env[name];
+});
 afterEach(() => {
   globalThis.fetch = original;
-  delete process.env.GROQ_API_KEY;
-  delete process.env.GROQ_MODEL;
-});
-test.after(() => {
-  if (key) process.env.GROQ_API_KEY = key;
-  if (model) process.env.GROQ_MODEL = model;
+  for (const [name, value] of originalSettings) {
+    if (value === undefined) delete process.env[name];
+    else process.env[name] = value;
+  }
 });
 
 const request = (body: unknown) =>
@@ -30,12 +29,13 @@ const request = (body: unknown) =>
     })
   );
 
-test("portfolio facts are shared with Groq", () => {
+test("portfolio facts are shared with model providers", () => {
   for (const entry of [...stops, ...projects]) {
     assert(systemPrompt.includes("body" in entry ? entry.body : entry.about));
   }
   for (const g of groups) for (const [skill] of g.items) assert(systemPrompt.includes(skill));
   assert(systemPrompt.includes(Strings.experience));
+  assert(systemPrompt.includes(Strings.phone));
   assert(!systemPrompt.includes("17M"));
 });
 
@@ -45,6 +45,9 @@ test("no key required for the recruiter shortcuts and project answers", async ()
     ["What’s his SDE experience?", /18 months/],
     ["What did he build at MAQ Software?", /tenant isolation/],
     ["What did he build at MobiGuest?", /housekeeping/],
+    ["What is his phone number?", /\+916386845325/],
+    ["What is his mobile number?", /\+916386845325/],
+    ["How do I contact him?", /\+916386845325/],
     ["Which college?", /IIIT Una/],
     ["Nixon Bit", /Delhi Police/],
     ["How does ShipGoods work?", /Sarvam/],
@@ -129,5 +132,68 @@ test("provider failures return grounded answers without exposing credentials", a
     assert.equal(body.source, "portfolio");
     assert.match(body.answer, /Redis/);
     assert(!JSON.stringify(body).includes("test-key"));
+  }
+});
+
+test("Gemini takes priority, maps model turns and returns only the final answer", async () => {
+  process.env.GEMINI_API_KEY = "gemini-test";
+  process.env.GROQ_API_KEY = "groq-test";
+  process.env.GEMINI_MODEL = "test-model";
+  globalThis.fetch = async (url, options) => {
+    assert.equal(url, "https://generativelanguage.googleapis.com/v1beta/models/test-model:generateContent");
+    const headers = new Headers(options?.headers);
+    assert.equal(headers.get("x-goog-api-key"), "gemini-test");
+    assert.equal(headers.has("Authorization"), false);
+    const payload = JSON.parse(String(options?.body));
+    assert.deepEqual(payload.systemInstruction.parts, [{ text: systemPrompt }]);
+    assert.deepEqual(payload.contents, [
+      { role: "user", parts: [{ text: "MAQ?" }] },
+      { role: "model", parts: [{ text: "MAQ Software" }] },
+      { role: "user", parts: [{ text: "Phone number?" }] },
+    ]);
+    return Response.json({
+      candidates: [
+        {
+          finishReason: "STOP",
+          content: {
+            parts: [{ thought: true, text: "internal" }, { text: "Call " }, { text: Strings.phone }],
+          },
+        },
+      ],
+    });
+  };
+  const result = await request({
+    question: "Phone number?",
+    history: [
+      { role: "user", content: "MAQ?" },
+      { role: "assistant", content: "MAQ Software" },
+    ],
+  });
+  assert.deepEqual(await result.json(), { source: "gemini", answer: "Call " + Strings.phone });
+});
+
+test("Gemini failures use portfolio contacts without forwarding to another provider", async () => {
+  process.env.GEMINI_API_KEY = "gemini-test";
+  process.env.GROQ_API_KEY = "groq-test";
+  for (const response of [
+    new Response("gemini-test", { status: 429 }),
+    Response.json({ candidates: [] }),
+    Response.json({ candidates: [{ finishReason: "SAFETY", content: { parts: [{ text: "blocked" }] } }] }),
+    Response.json({
+      candidates: [{ finishReason: "STOP", content: { parts: [{ thought: true, text: "private" }] } }],
+    }),
+  ]) {
+    const urls: string[] = [];
+    globalThis.fetch = async (url) => {
+      urls.push(String(url));
+      return response;
+    };
+    const result = await request({ question: "Can I call him?" });
+    assert.equal(urls.length, 1);
+    assert.match(urls[0], /^https:\/\/generativelanguage\.googleapis\.com\//);
+    assert.deepEqual(await result.json(), {
+      source: "portfolio",
+      answer: portfolioAnswer("Can I call him?"),
+    });
   }
 });

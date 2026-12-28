@@ -71,6 +71,10 @@ test("Portfolio on desktop, mobile and short screens", async (t) => {
     await trigger.click();
     await chat.waitFor();
     assert.equal(await page.locator(".nav-links.expanded").count(), 0);
+    assert.equal(
+      await chat.locator(".ask-footer a[href^='tel:']").getAttribute("href"),
+      "tel:+916386845325"
+    );
     await shot(chat, "chat-" + width);
     for (const el of [chat, chat.locator("input"), chat.locator('[aria-label="Close chat"]')]) {
       const b = await el.boundingBox();
@@ -107,8 +111,16 @@ test("Portfolio on desktop, mobile and short screens", async (t) => {
   await input.fill("x".repeat(620));
   assert.equal((await input.inputValue()).length, 600);
   await input.fill("");
-  await chat.locator(".ask-options button").nth(1).click();
+  await page.route(
+    "**/api/ask",
+    (route) => route.fulfill({ json: { answer: "Call Himanshu at +91 63868 45325.", source: "gemini" } }),
+    { times: 1 }
+  );
+  await input.fill("What is his phone number?");
+  await input.press("Enter");
   await chat.locator('.ask-message[data-role="assistant"]').waitFor();
+  assert.equal(await chat.locator('.ask-message a[href="tel:+916386845325"]').count(), 1);
+  assert.match(await chat.locator(".ask-message small").innerText(), /Gemini/);
   await shot(chat, "answer");
   await chat.getByLabel("New conversation").click();
   let calls = 0;
