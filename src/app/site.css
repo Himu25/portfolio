@@ -50,7 +50,7 @@ body.site {
 .connect,
 footer,
 footer a,
-.story a,
+.story-links a,
 .motion-toggle,
 .eyebrow {
   display: flex;
@@ -274,7 +274,7 @@ footer a:hover,
   flex-wrap: wrap;
 }
 .facts a:hover,
-.story a:hover {
+.story-links a:hover {
   color: var(--accent);
 }
 .facts dd span {
@@ -396,7 +396,7 @@ footer a:hover,
   margin-top: 20px;
 }
 .track {
-  --mark: 56px;
+  --mark: 64px;
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
   position: relative;
@@ -444,8 +444,8 @@ footer a:hover,
   overflow: hidden;
 }
 .stop-mark img {
-  width: 72%;
-  height: 72%;
+  width: 79%;
+  height: 79%;
   object-fit: contain;
 }
 .travel-ring {
@@ -464,29 +464,6 @@ footer a:hover,
   height: var(--mark);
   border-radius: 26%;
   box-shadow: 0 0 0 3px var(--paper), 0 0 0 5px var(--accent), 0 0 40px #896aff44;
-}
-.panel {
-  padding: 34px;
-  border-block: 1px solid var(--line);
-  min-height: 260px;
-}
-.story {
-  max-width: 680px;
-  margin: auto;
-  text-align: center;
-}
-.story h3 {
-  font-size: 26px;
-  margin-top: 10px;
-}
-.story .tools {
-  margin: 14px 0 0;
-}
-.story a {
-  width: fit-content;
-  margin: 14px auto 0;
-  gap: 8px;
-  font-size: 14px;
 }
 .connect,
 footer {
@@ -668,13 +645,6 @@ footer {
     font-size: clamp(10px, 2.9vw, 13px);
     line-height: 1.25;
     text-wrap: balance;
-  }
-  .panel {
-    padding: 24px 0;
-    min-height: 303px;
-  }
-  .story h3 {
-    font-size: 22px;
   }
   .actions {
     gap: 7px;

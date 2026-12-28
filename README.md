@@ -30,3 +30,9 @@ The project repositories, ShipGoods recording and deployed AI Blog are separate 
 - The portrait is `public/images/himanshu.webp`. The motion switch saves its preference in local storage and the site honors the operating system’s reduced-motion setting.
 - Set `SITE_URL` to the public URL for social previews on custom domains. Vercel URLs are detected automatically.
 - The optional portfolio assistant requires `GROQ_API_KEY` at build time and runtime. Sentry uses `NEXT_PUBLIC_SENTRY_DSN`.
+
+## Journey scenes
+
+The five timeline tabs use local SVG illustrations. The location labels represent Una, the Delhi Police project, MobiGuest’s Bengaluru base, and Noida for MAQ Software and freelancing. The [MobiGuest app icon](https://play.google.com/store/apps/details?id=com.mobiguest.businessmanager) is stored locally at 512 × 512 pixels.
+
+The browser fetches a batch of four city readings from [Open-Meteo](https://open-meteo.com/en/docs) every 15 minutes while the page is visible. This uses fixed coordinates, with no visitor geolocation or API key. Temperature and daylight set the color palette. Weather codes select clouds, rain, fog or snow. The snow preview on the Una tab changes only the illustration. When weather data is unavailable or stale, the illustration still works and the temperature is omitted.

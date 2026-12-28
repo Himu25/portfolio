@@ -118,7 +118,7 @@ html[data-still] *::after {
   transition: none !important;
   scroll-behavior: auto !important;
 }
-html[data-still] *:not(.orbit),
+html[data-still] *:not(.orbit, .landscape *),
 html[data-still] *::before,
 html[data-still] *:not(.live-dot)::after {
   animation-duration: 0s !important;
