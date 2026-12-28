@@ -1,4 +1,3 @@
-import { useState } from "react";
 import type { Conditions } from "./weather";
 import { Icon } from "@/components/portfolio/Icons";
 
@@ -301,6 +300,52 @@ function Sky({
   );
 }
 
+// Two repeating layers keep the particles round at any card aspect ratio.
+function Precipitation({ snow }: { snow: boolean }) {
+  return (
+    <svg className={snow ? "snowfall" : "rainfall"} width="100%" height="100%" aria-hidden="true">
+      {[0, 1].map((layer) => (
+        <g key={layer}>
+          <defs>
+            <pattern id={`fall-${layer}`} width="320" height="280" patternUnits="userSpaceOnUse">
+              {repeat(layer ? 16 : 26, (i) => {
+                const x = 8 + ((i * 113 + layer * 71 + i * i * 13) % 304);
+                const y = 6 + ((i * 53 + layer * 31 + i * i * 7) % 252);
+                return snow ? (
+                  <circle
+                    key={i}
+                    fill="white"
+                    cx={x}
+                    cy={y}
+                    r={(layer ? 1.45 : 0.65) + (i % 4) * 0.27}
+                    opacity={0.4 + (i % 5) * 0.13}
+                  />
+                ) : (
+                  <path
+                    key={i}
+                    d={`M${x} ${y}l-3 ${layer ? 16 : 10}`}
+                    stroke="#e0f7ff"
+                    opacity={layer ? 0.57 : 0.33}
+                  />
+                );
+              })}
+            </pattern>
+          </defs>
+          <rect
+            className="weather-particles"
+            x="-10%"
+            y="-280"
+            width="120%"
+            height="100%"
+            style={{ height: "calc(100% + 280px)" }}
+            fill={`url(#fall-${layer})`}
+          />
+        </g>
+      ))}
+    </svg>
+  );
+}
+
 export default function JourneyScene({
   scene,
   location,
@@ -310,77 +355,33 @@ export default function JourneyScene({
   location: string;
   weather?: Conditions;
 }) {
-  const [preview, setPreview] = useState(false);
   const night = weather?.day === false;
-  const snow = preview || weather?.sky === "Snow";
-  const rain = !snow && (weather?.sky === "Rain" || weather?.sky === "Thunderstorms");
-  const cloudy =
-    snow ||
-    rain ||
-    weather?.sky === "Fog" ||
-    weather?.sky === "Overcast" ||
-    weather?.sky === "Partly cloudy" ||
-    (scene === 0 && !weather);
-  const temp = weather?.temperature;
+  const sky = weather?.sky;
+  // The Una chapter is a winter illustration. Keep the measured weather label independent.
+  const snow = scene === 0 || sky === "Snow";
+  const rain = !snow && (sky === "Rain" || sky === "Thunderstorms");
+  const cloudy = snow || rain || sky === "Fog" || sky === "Overcast" || sky === "Partly cloudy";
+  const temperature = weather?.temperature;
+  const thermal =
+    temperature === undefined ? "mild" : temperature < 16 ? "cool" : temperature >= 28 ? "warm" : "mild";
   const palette = night
     ? "night"
-    : snow || rain || weather?.sky === "Fog" || weather?.sky === "Overcast"
+    : snow || rain || sky === "Fog" || sky === "Overcast"
     ? "cloudy"
-    : temp !== undefined
-    ? temp < 16
-      ? "cool"
-      : temp >= 28
-      ? "warm"
-      : "mild"
-    : ["cool", "warm", "mild", "cool", "warm"][scene];
+    : thermal;
   return (
-    <div className="postcard" data-palette={palette}>
-      <svg
-        className="landscape"
-        viewBox="0 0 480 360"
-        aria-hidden="true"
-        preserveAspectRatio="xMidYMid slice"
-      >
+    <div className="postcard" data-palette={palette} data-thermal={thermal} data-scene={scene}>
+      <svg className="landscape" viewBox="0 0 480 360" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
         <Sky {...{ night, cloudy, rain, snow }} />
         {scene === 0 ? <Mountains /> : <Cityscape scene={scene} />}
         {night && <rect width="480" height="360" fill="#151740" opacity=".36" />}
-        {weather?.sky === "Fog" && <rect width="480" height="360" fill="#ced9e2" opacity=".46" />}
-        {(rain || snow) &&
-          repeat(2, (layer) => (
-            <g key={layer} className={snow ? "snowfall" : "rainfall"} opacity={layer ? 0.85 : 0.55}>
-              {repeat(80, (i) => {
-                const x = (i * 153 + layer * 53) % 515,
-                  y = ((i * 97 + layer * 9) % 740) - 370;
-                return rain ? (
-                  <path key={i} d={`M${x} ${y}l-3 14`} stroke="#e0f7ff" strokeWidth="1.2" />
-                ) : (
-                  <circle key={i} r={1 + ((i * 7) % 5) * 0.4} fill="white" cx={x} cy={y} />
-                );
-              })}
-            </g>
-          ))}
       </svg>
-      {scene === 0 && weather?.sky !== "Snow" && (
-        <button className="snow-switch" aria-pressed={preview} onClick={() => setPreview(!preview)}>
-          <svg
-            width="14"
-            height="14"
-            viewBox="0 0 20 20"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            aria-hidden="true"
-          >
-            {[0, 60, 120].map((v) => (
-              <path key={v} transform={`rotate(${v} 10 10)`} d="M10 0v20M7 2l3 3 3-3M7 18l3-3 3 3" />
-            ))}
-          </svg>
-          {preview ? "End snow preview" : "Preview snow"}
-        </button>
-      )}
+      <div className="weather-light" aria-hidden="true" />
+      {cloudy && <div className="weather-haze" data-fog={sky === "Fog"} aria-hidden="true" />}
+      {(rain || snow) && <Precipitation snow={snow} />}
       <div className="weather-caption">
         <span>
-          <Icon name="pin" size={15} />
+          <Icon name="pin" size={14} />
           {location}
         </span>
         <a
@@ -399,12 +400,10 @@ export default function JourneyScene({
               : "Open-Meteo"
           }
         >
-          {weather ? (
-            <>
-              <b>{temp}°C</b> · {weather.sky}
-            </>
-          ) : (
-            "Weather unavailable"
+          {weather && (
+            <strong>
+              {temperature}°C · {sky}
+            </strong>
           )}
           <small>Open-Meteo ↗</small>
         </a>

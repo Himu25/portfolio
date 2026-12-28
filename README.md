@@ -1,6 +1,6 @@
 # Himanshu Singh · Interactive portfolio
 
-A project gallery built with Next.js and TypeScript. The site serves its font, portrait, organization logos and skill icons locally.
+A project gallery built with Next.js and TypeScript. The site serves its fonts, portrait and skill icons locally.
 
 ## Local development
 
@@ -34,9 +34,9 @@ The project repositories, ShipGoods recording and deployed AI Blog are separate 
 
 ## Journey scenes
 
-The five timeline tabs use local SVG illustrations. The location labels represent Una, the Delhi Police project, MobiGuest’s Bengaluru base, and Noida for MAQ Software and freelancing. The [MobiGuest app icon](https://play.google.com/store/apps/details?id=com.mobiguest.businessmanager) is stored locally at 512 × 512 pixels.
+The journey rotates through five illustrated stops every 12 seconds while visible. Visitors can pause, move between stops with the arrow buttons or keys, and follow project links. Reduced motion and the global motion switch disable autoplay.
 
-The browser fetches a batch of four city readings from [Open-Meteo](https://open-meteo.com/en/docs) every 15 minutes while the page is visible. This uses fixed coordinates, with no visitor geolocation or API key. Temperature and daylight set the color palette. Weather codes select clouds, rain, fog or snow. The snow preview on the Una tab changes only the illustration. When weather data is unavailable or stale, the illustration still works and the temperature is omitted.
+The local SVG scenes show Una, New Delhi for the Delhi Police project, Bengaluru for MobiGuest, and Noida for MAQ Software and freelancing. The browser fetches a batch of four city readings from [Open-Meteo](https://open-meteo.com/en/docs) every 15 minutes while the page is visible. This uses fixed coordinates, with no visitor geolocation or API key. Temperature and daylight set the color palette. Weather codes select clouds, rain, fog or snow. Una always has a snow animation. The weather label shows the measured conditions independently of this illustration. When weather data is unavailable or stale, the illustration still works and the temperature is omitted.
 
 
 ## Typography and icons

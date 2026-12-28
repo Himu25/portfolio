@@ -231,7 +231,7 @@ footer a:hover,
   font-size: 18px;
 }
 .portrait {
-  width: 73%;
+  width: 61%;
   justify-self: center;
   position: relative;
 }
@@ -271,8 +271,7 @@ footer a:hover,
   letter-spacing: -0.025em;
 }
 .facts dt,
-.eyebrow,
-.story small {
+.eyebrow {
   font: 500 11px/1.5 var(--mono);
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -343,7 +342,6 @@ footer a:hover,
 }
 .tile p,
 .story p,
-.duration,
 .connect p {
   margin-top: 12px;
   color: var(--muted);
@@ -465,79 +463,6 @@ footer a:hover,
 .toolbox li[data-tool="Next.js"] img {
   filter: brightness(0) invert(1);
 }
-.duration {
-  margin-top: 20px;
-}
-.track {
-  --mark: 64px;
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  position: relative;
-  isolation: isolate;
-  margin: 48px 0 36px;
-}
-.track::before,
-.track::after {
-  content: "";
-  position: absolute;
-  height: 1px;
-  top: calc(var(--mark) / 2);
-  left: 10%;
-  width: 80%;
-  background: var(--edge);
-  z-index: -1;
-}
-.track::after {
-  background: #9480ed;
-  transform: scaleX(calc(var(--stop) / 4));
-  transform-origin: left;
-  transition: transform 0.45s var(--ease);
-}
-.track button {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  align-items: center;
-  color: var(--muted);
-}
-.track button:is(:hover, [aria-selected="true"]) {
-  color: white;
-}
-.track b {
-  font-size: 14px;
-  font-weight: 500;
-}
-.stop-mark {
-  width: var(--mark);
-  height: var(--mark);
-  border-radius: 26%;
-  background: white;
-  display: grid;
-  place-items: center;
-  overflow: hidden;
-}
-.stop-mark img {
-  width: 79%;
-  height: 79%;
-  object-fit: contain;
-}
-.travel-ring {
-  position: absolute;
-  inset: 0 auto auto 0;
-  width: 20%;
-  display: grid;
-  justify-items: center;
-  pointer-events: none;
-  transform: translateX(calc(var(--stop) * 100%));
-  transition: transform 0.45s var(--ease);
-}
-.travel-ring::after {
-  content: "";
-  width: var(--mark);
-  height: var(--mark);
-  border-radius: 26%;
-  box-shadow: 0 0 0 3px var(--paper), 0 0 0 5px var(--accent), 0 0 40px #896aff44;
-}
 .connect,
 footer {
   justify-content: space-between;
@@ -647,14 +572,14 @@ footer {
     position: absolute;
     top: 0;
     right: 10px;
-    width: clamp(78px, 19vw, 110px);
+    width: clamp(68px, 17vw, 96px);
   }
   .hero-photo {
     border-radius: 14px;
     box-shadow: 0 0 0 3px #121119, 0 0 0 4px #ffffff29;
   }
   .status {
-    margin-bottom: clamp(80px, 19vw, 117px);
+    margin-bottom: clamp(68px, 17vw, 102px);
   }
   .hero h1 {
     font-size: clamp(33px, 10.3vw, 58px);
@@ -709,7 +634,6 @@ footer {
   }
   .tile p,
   .story p,
-  .duration,
   .connect p {
     font-size: 15px;
   }
@@ -735,15 +659,6 @@ footer {
   .toolbox img {
     width: 18px;
     height: 18px;
-  }
-  .track {
-    --mark: clamp(36px, 10vw, 50px);
-    margin: 32px 0 24px;
-  }
-  .track b {
-    font-size: clamp(10px, 2.9vw, 13px);
-    line-height: 1.25;
-    text-wrap: balance;
   }
   .actions {
     gap: 7px;

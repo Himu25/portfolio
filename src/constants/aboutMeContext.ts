@@ -14,6 +14,8 @@ page builder). Immediate joiner. Looking for Frontend / Full-Stack (LLM) roles.
 EDUCATION
 Indian Institute of Information Technology (IIIT) Una, Himachal Pradesh, India
 B.Tech in Computer Science and Engineering, 2021 – 2025
+Studied data structures and algorithms, computer networks, databases and object-oriented programming.
+College projects included IIIT Una Blog, BidKaro, Tiknow and the Himachal Ultrasound Portal.
 
 EXPERIENCE
 

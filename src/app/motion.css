@@ -24,7 +24,6 @@
   .hero-copy > *,
   .portrait,
   .facts,
-  .story,
   .nav-links.expanded,
   dialog[open],
   .demo-visual,
@@ -70,15 +69,13 @@
     translate: none;
   }
   .hero-photo svg,
-  .thumb :is(.pass, .headphones, .hills, .eta),
-  .stop-mark {
+  .thumb :is(.pass, .headphones, .hills, .eta) {
     transition: transform 0.55s var(--ease);
   }
   .hero-photo:hover svg {
     transform: scale(1.04);
   }
-  .button:hover,
-  .track button[aria-selected="false"]:hover .stop-mark {
+  .button:hover {
     transform: translateY(-2px);
   }
   .tile:is(:hover, :focus-within) .pass {
