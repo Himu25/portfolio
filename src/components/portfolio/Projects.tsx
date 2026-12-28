@@ -11,6 +11,7 @@ import Artwork from "./Artwork";
 import TrackingDemo from "@/components/site/demos/TrackingDemo";
 import SectionTitle from "@/components/site/SectionTitle";
 import { Auction, Blog, Ticket, Referral } from "./Demos";
+import ProjectSkills from "./ProjectSkills";
 
 const demos: Record<string, () => JSX.Element> = {
   shipgoods: TrackingDemo,
@@ -59,7 +60,7 @@ export default function Projects() {
           <div className="tile-text">
             <h3>{project.title}</h3>
             <p>{project.description}</p>
-            <div className="tools">{project.tags?.slice(0, 5).join(" · ")}</div>
+            <ProjectSkills skills={project.tags} compact />
             <div className="actions">
               <button
                 className="button primary"
@@ -79,7 +80,7 @@ export default function Projects() {
                   Live site <Icon name="upRight" size={13} />
                 </a>
               )}
-              {project.videoUrl && (
+              {!project.url && project.videoUrl && (
                 <a className="button" target="_blank" rel="noreferrer" href={project.videoUrl}>
                   Video <Icon name="upRight" size={13} />
                 </a>
@@ -97,7 +98,8 @@ export default function Projects() {
         </article>
       ))}
       <dialog
-        className={active?.id === "shipgoods" ? "trip" : undefined}
+        className="project-dialog"
+        data-project={active?.id}
         ref={dialog}
         aria-labelledby="demo-title"
         onClose={() => setActive(null)}
@@ -106,14 +108,21 @@ export default function Projects() {
         }}
       >
         <div className="dialog-in">
-          <button className="dismiss" aria-label="Close demo" onClick={() => dialog.current?.close()}>
-            <Icon name="close" size={23} />
-          </button>
-          <small>Interactive demo · Sample data</small>
-          <h2 id="demo-title">{active?.title}</h2>
-          <div className={active?.id === "shipgoods" ? "stage" : "mini"}>{Demo && <Demo />}</div>
-          <h3>How I built it</h3>
-          <p>{active?.about}</p>
+          <div className="demo-top">
+            <div>
+              <small>Interactive demo · Sample data</small>
+              <h2 id="demo-title">{active?.title}</h2>
+            </div>
+            <button className="dismiss" aria-label="Close demo" onClick={() => dialog.current?.close()}>
+              <Icon name="close" size={21} />
+            </button>
+          </div>
+          <div className="stage">{Demo && <Demo />}</div>
+          <section className="demo-notes">
+            <h3>How I built it</h3>
+            <p>{active?.about}</p>
+            <ProjectSkills skills={active?.tags} />
+          </section>
           <div className="project-links">
             {active?.githubUrl && <Source project={active} />}
             {active?.videoUrl && (

@@ -1,4 +1,12 @@
 const paths = {
+  reset: "M3 11a9 9 0 1 1 2 7 M3 4v7h7",
+  audio: "M3 10v4m4-9v14m5-17v20m5-16v12m4-9v6",
+  code: "M7 6l-6 6 6 6m10-12 6 6-6 6M14 3l-4 18",
+  shield: "M12 2 3 6v5q0 7 9 11 9-4 9-11V6L12 2ZM8 11l3 3 5-5",
+  card: "M3 5h18v14H3zM3 10h18M6 15h4",
+  sparkle: "M10 3q0 9-8 10 8 1 8 9 1-8 9-9-8-1-9-10ZM18 2v6m-3-3h6",
+  clock: "M12 2a10 10 0 1 0 .01 0M12 6v6l4 2",
+
   upRight: "M5 19 19 5M6 5h13v13",
   down: "M12 3v18m-7-7 7 7 7-7",
   right: "M3 12h18m-7-7 7 7-7 7",

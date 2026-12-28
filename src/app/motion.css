@@ -27,7 +27,8 @@
   .story,
   .nav-links.expanded,
   dialog[open],
-  .mini article {
+  .demo-visual,
+  .changing {
     animation: up 0.55s var(--ease) backwards;
   }
   .hero h1 {

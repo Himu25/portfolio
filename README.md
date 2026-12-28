@@ -15,11 +15,11 @@ Visit [localhost on port 4000](http://localhost:4000). Run `npm run lint` and `n
 
 The five demos run locally with sample data. Closing a demo resets its state.
 
-- ShipGoods simulates a trip and a Hindi assistant’s replies. Start the trip or skip to a waypoint to try it.
-- Himachal Ultrasound Portal simulates issuing a referral token, accepting or releasing it at a private centre, and completing a visit. It uses no patient data and sends no messages.
-- BidKaro checks a bid against the current price and updates the bid history.
-- Tiknow simulates a ticket hold, expiration and payment. No payment is collected.
-- AI Blog previews an editable post without uploading it.
+- ShipGoods shows a simulated driver approaching Connaught Place. Start the trip or skip to the six-minute pickup alert. Ritu answers scripted questions about traffic and pickup in Hindi. No call is placed.
+- The Himachal Ultrasound Portal issues a sample referral token, lets a private centre accept or release it, and tracks the visit through completion. It uses no real patient data.
+- BidKaro has a live bid history, quick increments, validation, simulated competitor bids and a reset control.
+- Tiknow lets visitors pick a seat, start a five-minute hold, and simulate payment or expiration.
+- AI Blog pairs a local editor with a live preview and example title suggestions. Publishing changes only the demo state.
 
 The project repositories, ShipGoods recording and deployed AI Blog are separate from the demos.
 

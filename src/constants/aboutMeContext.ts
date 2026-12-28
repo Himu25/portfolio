@@ -8,7 +8,7 @@ Contact: Himanshu638684@gmail.com · +91-6386845325 · github.com/Himu25 · link
 SUMMARY
 Software Engineer with 1 year at MAQ Software and 1+ year of internships building React.js, Next.js
 and TypeScript apps with Redux, Vite, Jest unit testing, reusable components and pixel-perfect UIs,
-backed by Node.js APIs. Has shipped LLM features (Groq function calling voice agent, OpenAI-powered
+backed by Node.js APIs. Has shipped LLM features (Sarvam pickup voice agent, OpenAI-powered
 page builder). Immediate joiner. Looking for Frontend / Full-Stack (LLM) roles.
 
 EDUCATION
@@ -45,17 +45,10 @@ Nixon Bit — Frontend Intern, Noida, India (Remote), July 2023 – October 2023
 
 PROJECTS
 
-ShipGoods: Logistics & Shipment Platform (May 2026 – Present, live at shipgoods-web.onrender.com) — Next.js, React, Redux Toolkit,
-Tailwind CSS, Node.js, MongoDB, Redis, Socket.IO, Kafka, Groq LLM
-- Built pixel-perfect, responsive booking, live-tracking and admin screens in Next.js, Tailwind CSS
-  and Redux Toolkit, rendering routes and rotating driver markers on Leaflet maps from live Socket.IO
-  updates.
-- Built an LLM-powered AI voice agent that calls riders in-app when the driver is 5 km away and on
-  arrival, answering ETA, driver and car-finder questions in Hindi via Groq function calling over 6
-  guarded tools.
-- Scaled real-time driver tracking with the Socket.IO Redis adapter and a Kafka pipeline that streams
-  validated locations into MongoDB, dropping GPS jumps over 5 km and matching bookings to drivers
-  within 100 km.
+ShipGoods — Next.js, React, Redux Toolkit, Node.js, Express.js, MongoDB, Redis, Socket.IO, Leaflet, Sarvam and Groq.
+- Built booking, tracking and admin screens. Driver markers follow live location updates on a map.
+- Ritu, the Hindi voice agent, calls once near pickup (ETA within six minutes, or within 2 km if no ETA is available). The in-app agent uses Sarvam with Groq as a fallback. The portfolio demo uses a simulated transcript.
+- Socket.IO and Redis deliver trip updates to the right customers and drivers.
 
 Himachal Ultrasound Portal — Node.js, Express.js, MongoDB, Passport.js and Handlebars. Government health centres issue referral tokens that private ultrasound centres can accept, release or complete. The portfolio demo uses sample data.
 BidKaro — Svelte, TypeScript, Node.js, Redis: real-time auction platform with live bidding (bid-karo.vercel.app).
