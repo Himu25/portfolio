@@ -3,9 +3,7 @@
 import { useRef, useState } from "react";
 import { faGithub } from "@fortawesome/free-brands-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import projects from "@/data/projects";
-
-import { IProjectItem } from "@/types";
+import projects, { type Project } from "@/data/projects";
 import { Icon } from "./Icons";
 import Artwork from "./Artwork";
 import TrackingDemo from "@/components/site/demos/TrackingDemo";
@@ -21,7 +19,7 @@ const demos: Record<string, () => JSX.Element> = {
   "ai-blog": Blog,
 };
 
-function Source({ project }: { project: IProjectItem }) {
+function Source({ project }: { project: Project }) {
   return (
     <a
       className="textlink"
@@ -37,10 +35,10 @@ function Source({ project }: { project: IProjectItem }) {
 
 export default function Projects() {
   const dialog = useRef<HTMLDialogElement>(null);
-  const [active, setActive] = useState<IProjectItem | null>(null);
+  const [active, setActive] = useState<Project | null>(null);
   const Demo = active && demos[active.id];
 
-  function open(project: IProjectItem) {
+  function open(project: Project) {
     setActive(project);
     dialog.current?.showModal();
     if (dialog.current) dialog.current.scrollTop = 0;

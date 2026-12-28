@@ -2,37 +2,45 @@
 
 import { useEffect } from "react";
 
-const Error = ({
+export default function ErrorView({
   error,
   reset,
 }: {
   error: Error & { digest?: string };
   reset: () => void;
-}) => {
+}) {
   useEffect(() => {
-    if (typeof window !== "undefined" && process.env.NEXT_PUBLIC_SENTRY_DSN) {
+    if (process.env.NEXT_PUBLIC_SENTRY_DSN) {
       void import("@sentry/nextjs").then(({ captureException }) => captureException(error));
     }
   }, [error]);
-
   return (
-    <div className="relative flex min-h-screen w-screen max-w-full flex-col items-center justify-center overflow-hidden p-4">
-      <p className="text-2xl font-semibold text-[#b42318] md:text-3xl">
-        Something went wrong
-      </p>
-
-      <div className="mt-4 max-w-lg border border-[#b42318]/40 p-4">
-        <p className="text-sm text-[#b42318] md:text-base">{error.message}</p>
-      </div>
-
+    <main
+      style={{
+        display: "grid",
+        minHeight: "100vh",
+        placeContent: "center",
+        background: "#09090c",
+        color: "#f3f2f6",
+        padding: 24,
+        textAlign: "center",
+        fontFamily: "system-ui",
+      }}
+    >
+      <h1 style={{ fontSize: 24 }}>Couldn’t load the portfolio</h1>
       <button
-        className="mt-6 border border-[var(--ink)] px-4 py-2 text-sm transition-colors hover:bg-[var(--ink)] hover:text-white"
-        onClick={() => reset()}
+        style={{
+          color: "#c5baff",
+          marginTop: 16,
+          textDecoration: "underline",
+          cursor: "pointer",
+          background: "none",
+          border: 0,
+        }}
+        onClick={reset}
       >
-        Refresh
+        Try again
       </button>
-    </div>
+    </main>
   );
-};
-
-export default Error;
+}

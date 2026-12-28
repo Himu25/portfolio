@@ -5,70 +5,11 @@ import { Icon } from "@/components/portfolio/Icons";
 import SectionTitle from "./SectionTitle";
 import JourneyScene from "./JourneyScene";
 import { cities, useWeather } from "./weather";
+import { stops } from "@/data/journey";
 import "./journey.css";
 
-const stops = [
-  {
-    name: "IIIT Una",
-    role: "B.Tech · Computer Science",
-    city: "una",
-    when: "2021 – 2025",
-    body: "I built a foundation in computer science through data structures and algorithms, computer networks, databases and object-oriented programming. I put those fundamentals to work in four projects.",
-    tools: ["DSA", "Computer networks", "DBMS", "OOP"],
-    links: [
-      ["IIIT Una Blog", "#ai-blog"],
-      ["BidKaro", "#bidkaro"],
-      ["Tiknow", "#ticketing-app"],
-      ["Himachal Ultrasound Portal", "#ultrasound"],
-    ],
-  },
-  {
-    name: "Nixon Bit",
-    role: "Frontend intern",
-    city: "delhi",
-    when: "Jul – Oct 2023",
-    body: "I built the interface for a call detail record analysis platform for Delhi Police. Investigators could open a case, filter calls and switch between tables, charts and maps without losing their place.",
-    tools: ["React.js", "Redux Toolkit", "Google Maps", "Chart.js", "Papa Parse"],
-    links: [],
-  },
-  {
-    name: "MobiGuest",
-    role: "Software development intern",
-    city: "bengaluru",
-    when: "Nov 2023 – Dec 2024",
-    body: "I built digital check-in and a QR menu editor for a hotel operations platform covering room service and housekeeping. I also moved hotel workflows from Firebase Functions to Node.js APIs.",
-    tools: [
-      "React.js",
-      "Next.js",
-      "Node.js",
-      "Cloud Functions for Firebase",
-      "Firebase Database",
-      "Google Cloud",
-    ],
-    links: [["Explore MobiGuest", "https://www.mobiguest.com/"]],
-  },
-  {
-    name: "MAQ Software",
-    role: "Software engineer I",
-    city: "noida",
-    when: "Jun 2025 – May 2026",
-    body: "I built live dashboards and REST APIs for a multi-tenant monitoring platform. I worked on authentication and tenant isolation so each team could see only its own data, and helped deploy the services on Azure.",
-    tools: ["React.js", "Node.js", "Express.js", "Redis", "REST APIs", "Azure"],
-    links: [],
-  },
-  {
-    name: "Freelancing",
-    role: "Full-stack engineer",
-    city: "noida",
-    when: "Now",
-    body: "I’m working independently from Noida, building web apps from the first screen to the backend. My current interests are live maps, real-time updates and voice interfaces.",
-    tools: ["Next.js", "Node.js", "Socket.IO", "Voice AI"],
-    links: [["Get in touch", "#contact"]],
-  },
-] as const;
-
 export default function Journey() {
-  const [index, setIndex] = useState(0);
+  const [index, setIndex] = useState(() => stops.findIndex((s) => s.id === "maq"));
   const [paused, setPaused] = useState(false);
   const [visible, setVisible] = useState(false);
   const card = useRef<HTMLDivElement>(null);
@@ -104,10 +45,33 @@ export default function Journey() {
   return (
     <section className="wrap section" id="journey">
       <SectionTitle index="03" label="Journey">
-        Along <span>the way.</span>
+        My engineering <span>journey.</span>
       </SectionTitle>
+      <p className="journey-summary reveal">
+        I spent a year building monitoring tools at MAQ Software after 18 months of internships at Nixon Bit
+        and MobiGuest.
+      </p>
+      <div className="journey-index reveal" role="group" aria-label="Jump to a role or education">
+        {stops.map((item, i) => (
+          <button
+            key={item.id}
+            type="button"
+            aria-pressed={index === i}
+            aria-controls="journey-detail"
+            onClick={() => {
+              setIndex(i);
+              if (window.matchMedia("(max-width: 740px)").matches)
+                card.current?.scrollIntoView({ block: "start" });
+            }}
+          >
+            <span>{item.name}</span>
+            <small>{item.when}</small>
+          </button>
+        ))}
+      </div>
       <div
         className="journey-card reveal"
+        id="journey-detail"
         ref={card}
         role="region"
         aria-roledescription="carousel"
@@ -117,6 +81,8 @@ export default function Journey() {
         onKeyDown={(event) => {
           if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
             event.preventDefault();
+            if (event.target instanceof HTMLAnchorElement)
+              event.currentTarget.querySelector<HTMLButtonElement>('[aria-label="Next stop"]')?.focus();
             move(event.key === "ArrowRight" ? 1 : -1);
           }
         }}

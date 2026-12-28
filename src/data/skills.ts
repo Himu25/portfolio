@@ -1,65 +1,49 @@
-import { ISkillListItem, SkillLevel } from "@/types";
+export const assistants = [
+  ["Claude Code", "/skills/claude.svg"],
+  ["Cursor", "/skills/cursor.svg"],
+  ["GitHub Copilot", "/skills/githubcopilot.svg"],
+  ["Grok", "/skills/grok.svg"],
+];
 
-const skills: ISkillListItem[] = [
+export const groups = [
   {
     title: "Frontend",
     items: [
-      { title: "React.js", level: SkillLevel.Expert, icon: "/skills/react.svg" },
-      { title: "Next.js", level: SkillLevel.Expert, icon: "/skills/nextjs.png" },
-      { title: "Redux / RTK", level: SkillLevel.Expert, icon: "/skills/redux.svg" },
-      { title: "Tailwind CSS", level: SkillLevel.Expert, icon: "/skills/tailwind-css.svg" },
-      { title: "Vite", level: SkillLevel.Intermediate },
-      { title: "HTML", level: SkillLevel.Expert, icon: "/skills/html.svg" },
-      { title: "CSS", level: SkillLevel.Expert, icon: "/skills/css.svg" },
+      ["React", "/skills/react.svg"],
+      ["Next.js", "/skills/nextjs.png"],
+      ["TypeScript", "/skills/typescript.svg"],
+      ["Svelte", "/skills/svelte.svg"],
+      ["Tailwind CSS", "/skills/tailwind-css.svg"],
     ],
   },
   {
-    title: "Languages",
+    title: "Backend",
     items: [
-      { title: "JavaScript", level: SkillLevel.Expert, icon: "/skills/javascript.svg" },
-      { title: "TypeScript", level: SkillLevel.Expert, icon: "/skills/typescript.svg" },
-      { title: "Java", level: SkillLevel.Intermediate, icon: "/skills/java.svg" },
-      { title: "SQL", level: SkillLevel.Intermediate, icon: "/skills/mysql.svg" },
+      ["Node.js", "/skills/nodejs.svg"],
+      ["Express.js", "/skills/express.svg"],
+      ["REST APIs", "/skills/rest-api.svg"],
+      ["Kafka", "/skills/kafka.svg"],
+      ["Socket.IO", "/skills/socket-io.png"],
     ],
   },
   {
-    title: "AI & LLMs",
+    title: "Databases & cloud",
     items: [
-      { title: "LLM Function Calling", level: SkillLevel.Intermediate },
-      { title: "OpenAI API", level: SkillLevel.Intermediate },
-      { title: "Groq", level: SkillLevel.Intermediate },
+      ["PostgreSQL", "/skills/postgresql.svg"],
+      ["Redis", "/skills/redis.svg"],
+      ["MongoDB", "/skills/mongodb.svg"],
+      ["Azure", "/skills/azure.svg"],
+      ["Firebase", "/skills/firebase.svg"],
     ],
   },
   {
-    title: "Testing & Tools",
+    title: "Tools & AI",
     items: [
-      { title: "Jest", level: SkillLevel.Intermediate },
-      { title: "React Testing Library", level: SkillLevel.Intermediate },
-      { title: "Git", level: SkillLevel.Expert, icon: "/skills/git.svg" },
-      { title: "GitHub", level: SkillLevel.Expert, icon: "/skills/github.svg" },
-    ],
-  },
-  {
-    title: "Backend & Real-time",
-    items: [
-      { title: "Node.js", level: SkillLevel.Intermediate, icon: "/skills/nodejs.svg" },
-      { title: "REST APIs", level: SkillLevel.Expert, icon: "/skills/rest-api.svg" },
-      { title: "MongoDB", level: SkillLevel.Intermediate, icon: "/skills/mongodb.svg" },
-      { title: "Redis", level: SkillLevel.Intermediate, icon: "/skills/redis.svg" },
-      { title: "Socket.IO", level: SkillLevel.Intermediate, icon: "/skills/socket-io.png" },
-      { title: "Kafka", level: SkillLevel.Beginner, icon: "/skills/kafka.svg" },
-    ],
-  },
-  {
-    title: "Cloud & DevOps",
-    items: [
-      { title: "Azure", level: SkillLevel.Intermediate, icon: "/skills/azure.svg" },
-      { title: "Firebase", level: SkillLevel.Intermediate, icon: "/skills/firebase.svg" },
-      { title: "Docker", level: SkillLevel.Intermediate, icon: "/skills/docker.svg" },
-      { title: "Kubernetes", level: SkillLevel.Beginner, icon: "/skills/kubernetes.svg" },
-      { title: "Linux", level: SkillLevel.Intermediate, icon: "/skills/ubuntu.png" },
+      ["Git", "/skills/git.svg"],
+      ["Docker", "/skills/docker.svg"],
+      ["Kubernetes", "/skills/kubernetes.svg"],
+      ["Gemini", "/skills/gemini-color.svg"],
+      ["Groq", "/skills/groq.svg"],
     ],
   },
 ];
-
-export default skills;

@@ -46,10 +46,10 @@ export default function Hero() {
           <div className="hero-copy">
             <a
               className="status"
-              href={Strings.linkedInLink}
+              href={Strings.maqLink}
               target="_blank"
               rel="noreferrer"
-              title="View Himanshu’s LinkedIn profile"
+              title="Visit MAQ Software"
             >
               <span className="live-dot" aria-hidden="true" />
               <span className="status-copy">
@@ -58,13 +58,13 @@ export default function Hero() {
                   Previously at <strong>MAQ Software</strong>
                 </span>
               </span>
-              <span className="sr-only">View my LinkedIn profile</span>
+              <span className="sr-only">Visit MAQ Software</span>
             </a>
             <h1>
               {Strings.fullName}
               <span>.</span>
             </h1>
-            <p className="role">Full-stack engineer.</p>
+            <p className="role">{Strings.role}.</p>
             <p className="about">
               <span className="full-intro">
                 My work spans frontend, backend and AI, from MAQ Software’s{" "}
@@ -109,13 +109,17 @@ export default function Hero() {
             <dt>Total experience</dt>
             <dd>
               <a href="#journey">
-                2 yrs 6 mos <span>incl. internships</span>
+                {Strings.experience} <span>incl. internships</span>
               </a>
             </dd>
           </div>
           <div>
             <dt>Previous company</dt>
-            <dd>MAQ Software</dd>
+            <dd>
+              <a href={Strings.maqLink} target="_blank" rel="noreferrer">
+                MAQ Software <Icon name="upRight" size={13} />
+              </a>
+            </dd>
           </div>
           <div>
             <dt>Based in</dt>

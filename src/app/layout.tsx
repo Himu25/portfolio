@@ -5,13 +5,11 @@ import "./demos.css";
 import "./motion.css";
 import type { ReactNode } from "react";
 import type { Metadata } from "next";
-import dynamic from "next/dynamic";
 import { Analytics } from "@vercel/analytics/next";
 import { config } from "@fortawesome/fontawesome-svg-core";
 import "@fortawesome/fontawesome-svg-core/styles.css";
 
 config.autoAddCss = false;
-const Assistant = dynamic(() => import("@/components/common/AskAboutMeWidget"));
 const title = "Himanshu Singh | Full-Stack Engineer";
 const description =
   "Explore Himanshu Singh’s projects, from real-time delivery tracking to live auctions. Try the interactive demos and see the tools behind them.";
@@ -46,7 +44,6 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       </head>
       <body className="site">
         {children}
-        {process.env.GROQ_API_KEY && <Assistant />}
         <Analytics />
       </body>
     </html>

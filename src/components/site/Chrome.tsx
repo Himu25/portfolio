@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Strings from "@/constants/strings";
+import AskAboutMeWidget from "@/components/common/AskAboutMeWidget";
 
 const links = [
   { href: "#projects", label: "Projects" },
@@ -88,6 +89,7 @@ export function Nav() {
             </a>
           ))}
         </nav>
+        <AskAboutMeWidget onOpen={() => setMenu(false)} />
         <button
           type="button"
           className="motion-toggle"
