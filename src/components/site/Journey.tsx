@@ -13,6 +13,7 @@ export default function Journey() {
   const [paused, setPaused] = useState(false);
   const [visible, setVisible] = useState(false);
   const card = useRef<HTMLDivElement>(null);
+  const swipe = useRef<{ x: number; y: number } | null>(null);
   const weather = useWeather();
   const stop = stops[index];
   const next = (index + 1) % stops.length;
@@ -44,7 +45,36 @@ export default function Journey() {
 
   return (
     <section className="wrap section" id="journey">
-      <SectionTitle index="03" label="Journey">
+      <SectionTitle
+        index="03"
+        label="Journey"
+        mobileAction={
+          <label className="journey-picker">
+            All stops
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16">
+              <path
+                d="M4 6l4 4 4-4"
+                stroke="currentColor"
+                strokeWidth="1.6"
+                fill="none"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+            <select
+              aria-label="Select journey stop"
+              value={index}
+              onChange={(e) => setIndex(Number(e.target.value))}
+            >
+              {stops.map((item, i) => (
+                <option value={i} key={item.id}>
+                  {item.name} · {item.when}
+                </option>
+              ))}
+            </select>
+          </label>
+        }
+      >
         My engineering <span>journey.</span>
       </SectionTitle>
       <p className="journey-summary reveal">
@@ -58,11 +88,7 @@ export default function Journey() {
             type="button"
             aria-pressed={index === i}
             aria-controls="journey-detail"
-            onClick={() => {
-              setIndex(i);
-              if (window.matchMedia("(max-width: 740px)").matches)
-                card.current?.scrollIntoView({ block: "start" });
-            }}
+            onClick={() => setIndex(i)}
           >
             <span>{item.name}</span>
             <small>{item.when}</small>
@@ -78,6 +104,24 @@ export default function Journey() {
         aria-label="Education and work"
         data-visible={visible}
         data-paused={paused}
+        onTouchStart={({ touches, target }) => {
+          const touch = touches[0];
+          swipe.current =
+            touches.length === 1 && !(target instanceof Element && target.closest("a,button"))
+              ? { x: touch.clientX, y: touch.clientY }
+              : null;
+        }}
+        onTouchCancel={() => {
+          swipe.current = null;
+        }}
+        onTouchEnd={({ changedTouches }) => {
+          const start = swipe.current;
+          swipe.current = null;
+          if (!start || !changedTouches.length) return;
+          const dx = changedTouches[0].clientX - start.x;
+          const dy = changedTouches[0].clientY - start.y;
+          if (Math.abs(dx) > 52 && Math.abs(dx) > Math.abs(dy) * 2) move(dx < 0 ? 1 : -1);
+        }}
         onKeyDown={(event) => {
           if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
             event.preventDefault();

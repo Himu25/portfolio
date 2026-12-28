@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { Icon } from "@/components/portfolio/Icons";
 import Strings from "@/constants/strings";
 import AskAboutMeWidget from "@/components/common/AskAboutMeWidget";
 
@@ -15,6 +16,8 @@ export function Nav() {
   const [menu, setMenu] = useState(false);
   const [active, setActive] = useState("");
   const [paused, setPaused] = useState(false);
+  const keyboardMenu = useRef(false);
+  const toggle = useRef<HTMLButtonElement>(null);
   const progress = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -29,6 +32,33 @@ export function Nav() {
   useEffect(() => {
     document.documentElement.toggleAttribute("data-still", paused);
   }, [paused]);
+
+  useEffect(() => {
+    if (!menu) return;
+    if (keyboardMenu.current) {
+      document.querySelector<HTMLAnchorElement>("#section-nav a")?.focus();
+    }
+    function dismiss(event: Event) {
+      if (event.target instanceof Element && !event.target.closest(".nav")) setMenu(false);
+    }
+    function escape(event: KeyboardEvent) {
+      if (event.key !== "Escape") return;
+      setMenu(false);
+      toggle.current?.focus();
+    }
+    const desktop = window.matchMedia("(min-width: 741px)");
+    const close = () => setMenu(false);
+    desktop.addEventListener("change", close);
+    document.addEventListener("keydown", escape);
+    document.addEventListener("pointerdown", dismiss);
+    document.addEventListener("focusin", dismiss);
+    return () => {
+      desktop.removeEventListener("change", close);
+      document.removeEventListener("keydown", escape);
+      document.removeEventListener("pointerdown", dismiss);
+      document.removeEventListener("focusin", dismiss);
+    };
+  }, [menu]);
 
   function toggleMotion() {
     setPaused(!paused);
@@ -53,16 +83,11 @@ export function Nav() {
     function check() {
       if (!frame) frame = requestAnimationFrame(update);
     }
-    const close = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setMenu(false);
-    };
-    window.addEventListener("keydown", close);
     check();
     window.addEventListener("scroll", check, { passive: true });
     window.addEventListener("resize", check);
     return () => {
       cancelAnimationFrame(frame);
-      window.removeEventListener("keydown", close);
       window.removeEventListener("scroll", check);
       window.removeEventListener("resize", check);
     };
@@ -71,11 +96,16 @@ export function Nav() {
   return (
     <header className="nav">
       <div className="nav-in">
-        <a href="#top" className="nav-name" onClick={() => setMenu(false)}>
+        <a
+          href="#top"
+          className="nav-name"
+          aria-label={Strings.fullName + " home"}
+          onClick={() => setMenu(false)}
+        >
           <span className="monogram" aria-hidden="true">
             hs
           </span>
-          {Strings.fullName}
+          <span className="nav-full-name">{Strings.fullName}</span>
         </a>
         <nav id="section-nav" className={menu ? "nav-links expanded" : "nav-links"} aria-label="Sections">
           {links.map((l) => (
@@ -102,12 +132,17 @@ export function Nav() {
           </svg>
         </button>
         <button
+          ref={toggle}
           className="mobile-menu"
+          aria-label={menu ? "Close menu" : "Menu"}
           aria-controls="section-nav"
           aria-expanded={menu}
-          onClick={() => setMenu(!menu)}
+          onClick={(event) => {
+            keyboardMenu.current = event.detail === 0;
+            setMenu(!menu);
+          }}
         >
-          {menu ? "Close" : "Menu"}
+          <Icon name={menu ? "close" : "menu"} size={22} />
         </button>
       </div>
       <div aria-hidden="true" className="page-progress" ref={progress} />

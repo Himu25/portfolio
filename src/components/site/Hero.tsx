@@ -55,7 +55,7 @@ export default function Hero() {
               <span className="status-copy">
                 Looking for new opportunities{" "}
                 <span className="previous-employer">
-                  Previously at <strong>MAQ Software</strong>
+                  Previously at <strong>MAQ Software</strong> <Icon name="upRight" size={13} />
                 </span>
               </span>
               <span className="sr-only">Visit MAQ Software</span>
@@ -113,7 +113,7 @@ export default function Hero() {
               </a>
             </dd>
           </div>
-          <div>
+          <div className="hero-employer">
             <dt>Previous company</dt>
             <dd>
               <a href={Strings.maqLink} target="_blank" rel="noreferrer">
@@ -121,14 +121,18 @@ export default function Hero() {
               </a>
             </dd>
           </div>
-          <div>
+          <div className="hero-city">
             <dt>Based in</dt>
-            <dd>{Strings.location}</dd>
+            <dd>
+              <Icon name="pin" size={14} />
+              {Strings.location}
+            </dd>
           </div>
           <div className="hero-email">
             <dt>Email</dt>
             <dd>
               <a href={Strings.emailLink}>
+                <Icon name="mail" size={14} />
                 {Strings.emailUsername} <Icon name="upRight" size={13} />
               </a>
             </dd>

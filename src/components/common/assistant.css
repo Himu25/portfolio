@@ -255,13 +255,6 @@
   }
 }
 @media (max-width: 440px) {
-  .nav .nav-in {
-    gap: 10px;
-  }
-  .ask-trigger {
-    padding: 7px 9px;
-    gap: 4px;
-  }
   .ask-mark {
     display: none;
   }
@@ -270,12 +263,6 @@
   }
 }
 @media (max-width: 360px) {
-  .ask-trigger span {
-    display: none;
-  }
-  .nav .nav-in {
-    gap: 7px;
-  }
   .ask-head h2 {
     font-size: 15px;
   }

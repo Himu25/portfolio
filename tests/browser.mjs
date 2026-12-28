@@ -34,6 +34,9 @@ test("Portfolio on desktop, mobile and short screens", async (t) => {
   assert.equal(await current.innerText(), "MAQ Software");
   assert.equal(await page.locator(".hero .status").getAttribute("href"), "https://maqsoftware.com/");
   assert.match(await page.locator(".hero [aria-label=LinkedIn]").getAttribute("href"), /linkedin.com/);
+  await page.locator(".journey-index button").first().click();
+  assert.equal(await current.innerText(), "IIIT Una");
+  await page.locator(".journey-index button").nth(3).click();
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await trigger.click();
   await page.waitForTimeout(650);
@@ -67,7 +70,29 @@ test("Portfolio on desktop, mobile and short screens", async (t) => {
     assert.deepEqual(overflow, [], String(width) + "px overflow " + overflow.join(" "));
     await shot(page.locator("#journey"), "journey-" + width);
     await shot(page.locator("#hero"), "intro-" + width);
-    if (width <= 740) await page.locator(".mobile-menu").click();
+    assert.equal(await page.locator(".journey-index").isVisible(), width > 740);
+    assert.equal(await page.getByLabel("Select journey stop").isVisible(), width <= 740);
+    if (width <= 740) {
+      assert(await page.locator(".hero-photo").isVisible());
+      assert(
+        await page
+          .locator(".tile")
+          .evaluateAll((tiles) =>
+            tiles.every(
+              (tile) =>
+                tile.querySelector(".thumb").getBoundingClientRect().bottom <=
+                tile.querySelector(".tile-text").getBoundingClientRect().top
+            )
+          )
+      );
+      const menu = page.getByRole("button", { name: "Menu", exact: true });
+      await menu.focus();
+      await menu.press("Enter");
+      await page.waitForSelector("#section-nav a:focus");
+      await page.keyboard.press("Escape");
+      assert(await menu.evaluate((e) => e === document.activeElement));
+      await menu.click();
+    }
     await trigger.click();
     await chat.waitFor();
     assert.equal(await page.locator(".nav-links.expanded").count(), 0);
@@ -95,7 +120,7 @@ test("Portfolio on desktop, mobile and short screens", async (t) => {
     t.diagnostic("Checked viewport " + width + "x" + height);
   }
   for (const [i, name] of ["IIIT Una", "Nixon Bit", "MobiGuest", "MAQ Software", "Freelancing"].entries()) {
-    await page.locator(".journey-index button").nth(i).click();
+    await page.getByLabel("Select journey stop").selectOption(String(i));
     assert.equal(await current.innerText(), name);
     assert.match(
       await page.locator(".weather-caption").innerText(),
@@ -145,5 +170,40 @@ test("Portfolio on desktop, mobile and short screens", async (t) => {
   await chat.getByLabel("New conversation").click();
   await page.waitForTimeout(350);
   assert.equal(await chat.locator(".ask-message").count(), 0);
+  const phone = await browser.newPage({
+    viewport: { width: 320, height: 568 },
+    isMobile: true,
+    hasTouch: true,
+  });
+  phone.setDefaultTimeout(5000);
+  phone.on("pageerror", (e) => errors.push(e.message));
+  await phone.route("https://api.open-meteo.com/**", (r) => r.abort());
+  await phone.goto(url, { waitUntil: "domcontentloaded" });
+  await phone.waitForSelector(".reveal.pending, .reveal.in", { state: "attached" });
+  await phone.evaluate(() => document.fonts.ready);
+  assert(await phone.locator(".nav-in").evaluate((el) => el.scrollWidth <= el.clientWidth + 1));
+  await phone.locator(".mobile-menu").tap();
+  await phone.locator(".nav-links a[href='#journey']").tap();
+  await phone.waitForURL("**/#journey");
+  assert.equal(await phone.locator(".nav-links").isVisible(), false);
+  const card = phone.locator(".journey-card");
+  const swipe = (dx, dy) =>
+    card.evaluate(
+      (target, [x, y]) => {
+        const touch = (clientX, clientY) => new Touch({ identifier: 1, target, clientX, clientY });
+        target.dispatchEvent(new TouchEvent("touchstart", { bubbles: true, touches: [touch(155, 245)] }));
+        target.dispatchEvent(
+          new TouchEvent("touchend", { bubbles: true, changedTouches: [touch(155 + x, 245 + y)] })
+        );
+      },
+      [dx, dy]
+    );
+  const activeStop = phone.locator(".story[aria-hidden=false] h3");
+  await swipe(70, -155);
+  assert.equal(await activeStop.innerText(), "MAQ Software");
+  await swipe(-120, 5);
+  assert.equal(await activeStop.innerText(), "Freelancing");
+  await swipe(120, 5);
+  assert.equal(await activeStop.innerText(), "MAQ Software");
   assert.deepEqual(errors, []);
 });

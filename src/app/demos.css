@@ -820,8 +820,8 @@
     letter-spacing: 0.035em;
   }
   .dismiss {
-    width: 33px;
-    height: 33px;
+    width: 42px;
+    height: 42px;
   }
   .demo-panes {
     grid-template-columns: minmax(0, 1fr);
@@ -840,7 +840,7 @@
   .d-btn {
     font-size: 13px;
     padding: 0 12px;
-    min-height: 37px;
+    min-height: 42px;
   }
   .demo input,
   .demo select,
