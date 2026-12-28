@@ -54,8 +54,16 @@ export default function Hero() {
             </h1>
             <p className="role">Full-stack engineer.</p>
             <p className="about">
-              I build real-time apps with React, Next.js and Node.js. I’m especially interested in what
-              happens between a click on one screen and an update on another.
+              <span className="full-intro">
+                I’ve built multi-tenant monitoring tools and hotel operations software.
+                <br />
+                My work spans React interfaces, Node.js APIs, PostgreSQL and Redis.
+              </span>
+              <span className="compact-intro">
+                I’ve built hotel apps and multi-tenant APIs
+                <br />
+                with React, Node.js, PostgreSQL and Redis.
+              </span>
             </p>
             <div className="actions">
               <a href="#projects" className="button primary">
@@ -97,19 +105,15 @@ export default function Hero() {
           </div>
           <div>
             <dt>Focus</dt>
-            <dd>Real-time apps &amp; AI</dd>
+            <dd>Backend systems &amp; AI</dd>
           </div>
           <div>
             <dt>Based in</dt>
             <dd>{Strings.location}</dd>
           </div>
           <div>
-            <dt>Currently building</dt>
-            <dd>
-              <a href="#shipgoods">
-                ShipGoods <Icon name="down" size={13} />
-              </a>
-            </dd>
+            <dt>Status</dt>
+            <dd className="availability">{Strings.availability}</dd>
           </div>
         </dl>
       </div>

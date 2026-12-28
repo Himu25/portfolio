@@ -10,10 +10,11 @@ import { Icon } from "./Icons";
 import Artwork from "./Artwork";
 import TrackingDemo from "@/components/site/demos/TrackingDemo";
 import SectionTitle from "@/components/site/SectionTitle";
-import { Auction, Blog, Ticket } from "./Demos";
+import { Auction, Blog, Ticket, Referral } from "./Demos";
 
 const demos: Record<string, () => JSX.Element> = {
   shipgoods: TrackingDemo,
+  ultrasound: Referral,
   bidkaro: Auction,
   "ticketing-app": Ticket,
   "ai-blog": Blog,
@@ -46,9 +47,13 @@ export default function Projects() {
 
   return (
     <section className="wrap section" id="projects">
-      <SectionTitle index="01" label="Selected projects">
-        Things I’ve <span>built.</span>
+      <SectionTitle index="01" label="Selected Work">
+        Shipped systems, <span>not just features.</span>
       </SectionTitle>
+      <p className="work-summary reveal">
+        A focused set of products I designed, built and operated. Each one was an exercise in scoping,
+        owning the stack and shipping under real constraints.
+      </p>
       {projects.map((project) => (
         <article className="tile reveal" key={project.id} id={project.id}>
           <div className="tile-text">

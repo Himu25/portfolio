@@ -131,3 +131,100 @@ export function Blog() {
     </>
   );
 }
+
+type ReferralState = "Ready" | "Issued" | "Accepted" | "Completed";
+
+export function Referral() {
+  const [status, setStatus] = useState<ReferralState>("Ready");
+  const [centre, setCentre] = useState("Centre A");
+  const [released, setReleased] = useState(false);
+  const done = status === "Completed";
+
+  function reset() {
+    setStatus("Ready");
+    setCentre("Centre A");
+    setReleased(false);
+  }
+
+  return (
+    <div className="referral-demo">
+      <small>
+        {status === "Ready"
+          ? "Government health centre"
+          : done
+          ? "Referral report"
+          : "Private ultrasound centre"}
+      </small>
+      <h3 role="status">{status === "Ready" ? "New ultrasound referral" : `HP–0248 · ${status}`}</h3>
+      <ol aria-label="Referral progress">
+        {(["Issued", "Accepted", "Completed"] as const).map((step, i) => (
+          <li
+            key={step}
+            aria-current={step === status ? "step" : undefined}
+            className={["Ready", "Issued", "Accepted", "Completed"].indexOf(status) > i ? "reached" : ""}
+          >
+            {step}
+          </li>
+        ))}
+      </ol>
+      {status === "Ready" && (
+        <>
+          <p>Issue a referral token for a sample patient. A private centre can then accept the referral.</p>
+          <button className="btn" onClick={() => setStatus("Issued")}>
+            Issue token
+          </button>
+        </>
+      )}
+      {status === "Issued" && (
+        <>
+          <p>
+            {released
+              ? "The previous centre released the token. Choose a centre to accept it again."
+              : "Choose which private centre will accept the token."}
+          </p>
+          <label>
+            Receiving centre
+            <select value={centre} onChange={(e) => setCentre(e.target.value)}>
+              <option>Centre A</option>
+              <option>Centre B</option>
+            </select>
+          </label>
+          <button className="btn" onClick={() => setStatus("Accepted")}>
+            Accept token
+          </button>
+        </>
+      )}
+      {status === "Accepted" && (
+        <>
+          <p>
+            {centre} accepted the referral. Mark the visit complete or release the token for another centre.
+          </p>
+          <div className="demo-row">
+            <button className="btn" onClick={() => setStatus("Completed")}>
+              Complete visit
+            </button>
+            <button
+              className="textlink"
+              onClick={() => {
+                setReleased(true);
+                setCentre(centre === "Centre A" ? "Centre B" : "Centre A");
+                setStatus("Issued");
+              }}
+            >
+              Release token
+            </button>
+          </div>
+        </>
+      )}
+      {done && (
+        <>
+          <p>{centre} completed the visit. The referral is closed and the token can no longer be used.</p>
+          <button className="btn" onClick={reset}>
+            Start over
+          </button>
+        </>
+      )}
+      <small>Simulation only. No patient records or messages are sent.</small>
+    </div>
+  );
+}

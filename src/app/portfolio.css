@@ -519,3 +519,122 @@ dialog.trip {
     font-size: 12px;
   }
 }
+
+/* Ultrasound referral preview */
+.ultrasound {
+  background: linear-gradient(115deg, #c4e4ff, #9bb0ed);
+}
+.ultrasound .mockhead {
+  color: #1f4b99;
+  border-bottom: 1px solid #e8ebf4;
+}
+.ultrasound .mockhead svg {
+  background: #305db4;
+  color: white;
+  border-radius: 1cqw;
+  padding: 0.4cqw;
+  stroke-width: 3;
+}
+.ultrasound .mockhead small {
+  background: #ebf0ff;
+}
+.referral-slip {
+  position: relative;
+  margin: 3cqw 4cqw;
+  background: #f4f7ff;
+  border: 1px solid #dde5f7;
+  border-radius: 2cqw;
+  padding: 3cqw 4cqw;
+  color: #193466;
+}
+.referral-slip small {
+  font: 500 2cqw var(--mono);
+  letter-spacing: 0.09em;
+}
+.referral-slip b {
+  display: block;
+  font-size: 5.4cqw;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+}
+.referral-slip > span {
+  position: absolute;
+  right: 4cqw;
+  top: 5.5cqw;
+  padding: 0.8cqw 1.8cqw;
+  font-size: 2.4cqw;
+  font-weight: 550;
+  border-radius: 5cqw;
+  background: #d8f5e6;
+  color: #176849;
+}
+.referral-route,
+.referral-demo ol {
+  display: flex;
+  justify-content: space-between;
+  gap: 1cqw;
+}
+.referral-route {
+  margin: 4cqw 0 1.7cqw;
+  font-size: 2.4cqw;
+  font-weight: 520;
+}
+.referral-route div {
+  flex: 1;
+}
+.referral-route i {
+  display: block;
+  height: 0.9cqw;
+  background: #3b71d2;
+  border-radius: 1cqw;
+  margin-bottom: 1cqw;
+}
+.referral-route div:last-child i {
+  background: #d4def4;
+}
+.referral-demo ol {
+  font: 12px var(--mono);
+  gap: 6px;
+  margin-top: 18px;
+}
+.referral-demo li {
+  flex: 1;
+  border-top: 4px solid #d7d8e2;
+  padding-top: 7px;
+  color: #646579;
+}
+.referral-demo .reached {
+  border-color: #4d52b5;
+  color: #343988;
+}
+.referral-demo label {
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+}
+.referral-demo select {
+  border: 1px solid #c9cbd8;
+  border-radius: 8px;
+  padding: 6px;
+  background: white;
+}
+.referral-demo .btn,
+.referral-demo small:last-child {
+  margin-top: 16px;
+}
+.referral-demo .demo-row {
+  margin-top: 16px;
+}
+.referral-demo .demo-row .btn {
+  margin: 0;
+}
+@media (max-width: 380px) {
+  .referral-demo ol {
+    font-size: 10px;
+  }
+  .referral-demo label {
+    flex-wrap: wrap;
+  }
+}

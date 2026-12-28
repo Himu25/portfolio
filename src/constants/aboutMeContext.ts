@@ -1,7 +1,7 @@
 const ABOUT_ME_CONTEXT = `
 Name: Himanshu Singh
 Location: Noida, India
-Role: Full-Stack Engineer, frontend-first (React / Next.js / TypeScript), building LLM-powered features
+Role: Full-Stack Engineer working on React interfaces, Node.js services, PostgreSQL, Redis and AI features
 Status: Immediate joiner, open to Noida, Delhi, Gurgaon, Bangalore, Pune, Hyderabad
 Contact: Himanshu638684@gmail.com · +91-6386845325 · github.com/Himu25 · linkedin.com/in/Himanshu255
 
@@ -57,6 +57,7 @@ Tailwind CSS, Node.js, MongoDB, Redis, Socket.IO, Kafka, Groq LLM
   validated locations into MongoDB, dropping GPS jumps over 5 km and matching bookings to drivers
   within 100 km.
 
+Himachal Ultrasound Portal — Node.js, Express.js, MongoDB, Passport.js and Handlebars. Government health centres issue referral tokens that private ultrasound centres can accept, release or complete. The portfolio demo uses sample data.
 BidKaro — Svelte, TypeScript, Node.js, Redis: real-time auction platform with live bidding (bid-karo.vercel.app).
 Ticketing App — Next.js, TypeScript, Docker, Kubernetes, Stripe, NATS: microservices ticket marketplace.
 AI Blog (IIITU) — Next.js, Prisma, MongoDB, NextAuth: blog platform for IIIT Una students (ai-blog-iiitu.vercel.app).
@@ -68,7 +69,8 @@ SKILLS
 Languages: JavaScript (ES6+), TypeScript, Java, SQL
 Frontend: React.js, Next.js, Redux, Redux Toolkit, Vite, HTML, CSS, Tailwind CSS
 Testing & Tools: Jest, React Testing Library, Git, GitHub
-Backend & Databases: Node.js, REST APIs, MongoDB, Redis
+Backend & Databases: Node.js, Express.js, REST APIs, PostgreSQL, MongoDB, Redis
+AI coding tools: Claude Code, Cursor, GitHub Copilot, Grok
 Cloud & DevOps: Azure (Functions, Entra ID, Application Insights), Azure DevOps, Firebase, Docker,
 Kubernetes, Linux
 Messaging & AI: Kafka, Socket.IO, LLM Function Calling, OpenAI API, Groq

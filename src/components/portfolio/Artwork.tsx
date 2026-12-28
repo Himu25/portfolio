@@ -160,6 +160,32 @@ export default function Artwork({ id }: { id: string }) {
             </div>
           </>
         )}
+        {id === "ultrasound" && (
+          <>
+            <div className="mockhead">
+              <Icon name="plus" /> Ultrasound referrals <small>Health centre</small>
+            </div>
+            <div className="referral-slip">
+              <small>REFERRAL TOKEN</small>
+              <b>HP–0248</b>
+              <span>Accepted</span>
+              <div className="referral-route">
+                <div>
+                  <i />
+                  Issued
+                </div>
+                <div>
+                  <i />
+                  Accepted
+                </div>
+                <div>
+                  <i />
+                  Completed
+                </div>
+              </div>
+            </div>
+          </>
+        )}
         {id === "bidkaro" && (
           <>
             <div className="mockhead">

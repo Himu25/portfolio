@@ -31,7 +31,14 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <link
           rel="preload"
           as="font"
-          href="/fonts/geist-latin.woff2"
+          href="/fonts/google-sans-flex-latin.woff2"
+          type="font/woff2"
+          crossOrigin="anonymous"
+        />
+        <link
+          rel="preload"
+          as="font"
+          href="/fonts/geist-mono-latin.woff2"
           type="font/woff2"
           crossOrigin="anonymous"
         />

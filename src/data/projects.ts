@@ -28,6 +28,18 @@ const projects: IProjectItem[] = [
       "I built the booking and tracking screens in Next.js. Leaflet follows driver locations from Socket.IO, while Kafka carries validated GPS updates to MongoDB. The Hindi voice agent uses Groq tool calls to look up trip details.",
   },
   {
+    id: "ultrasound",
+    title: "Himachal Ultrasound Portal",
+    description:
+      "Government health centres in Himachal Pradesh can refer patients to private ultrasound centres and track each referral with a token.",
+    icon: "/skills/nodejs.svg",
+    repoType: RepoType.Public,
+    githubUrl: "https://github.com/Himu25/Himachal_Govt_Ultrasound_management_portal",
+    tags: ["Node.js", "Express.js", "MongoDB", "Passport.js", "Handlebars"],
+    about:
+      "I built separate workspaces for administrators, government health centres and private ultrasound centres. Passport.js handles sign-in. The portal uses one-time codes to confirm token changes and stores the referral history in MongoDB for reporting.",
+  },
+  {
     id: "bidkaro",
     title: "BidKaro",
     description: "Bid on auction listings, follow price changes and review the bid history for each item.",

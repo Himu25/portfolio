@@ -1,5 +1,12 @@
 import SectionTitle from "./SectionTitle";
 
+const assistants = [
+  ["Claude Code", "/skills/claude.svg"],
+  ["Cursor", "/skills/cursor.svg"],
+  ["GitHub Copilot", "/skills/githubcopilot.svg"],
+  ["Grok", "/skills/grok.svg"],
+];
+
 const groups = [
   {
     title: "Frontend",
@@ -12,23 +19,33 @@ const groups = [
     ],
   },
   {
-    title: "Backend & data",
+    title: "Backend",
     items: [
       ["Node.js", "/skills/nodejs.svg"],
-      ["MongoDB", "/skills/mongodb.svg"],
-      ["Redis", "/skills/redis.svg"],
+      ["Express.js", "/skills/express.svg"],
+      ["REST APIs", "/skills/rest-api.svg"],
       ["Kafka", "/skills/kafka.svg"],
       ["Socket.IO", "/skills/socket-io.png"],
     ],
   },
   {
-    title: "Tools & infrastructure",
+    title: "Databases & cloud",
+    items: [
+      ["PostgreSQL", "/skills/postgresql.svg"],
+      ["Redis", "/skills/redis.svg"],
+      ["MongoDB", "/skills/mongodb.svg"],
+      ["Azure", "/skills/azure.svg"],
+      ["Firebase", "/skills/firebase.svg"],
+    ],
+  },
+  {
+    title: "Tools & AI",
     items: [
       ["Git", "/skills/git.svg"],
       ["Docker", "/skills/docker.svg"],
       ["Kubernetes", "/skills/kubernetes.svg"],
-      ["Azure", "/skills/azure.svg"],
-      ["Firebase", "/skills/firebase.svg"],
+      ["Gemini", "/skills/gemini-color.svg"],
+      ["Groq", "/skills/groq.svg"],
     ],
   },
 ];
@@ -39,6 +56,22 @@ export default function Skills() {
       <SectionTitle index="02" label="Skills">
         My <span>toolkit.</span>
       </SectionTitle>
+      <div className="ai-workflow reveal">
+        <ul aria-label="AI coding tools">
+          {assistants.map(([name, src]) => (
+            <li key={name}>
+              <picture>
+                <img src={src} width={16} height={16} alt="" loading="lazy" />
+              </picture>
+              {name}
+            </li>
+          ))}
+        </ul>
+        <p>
+          <strong>I build with AI in the loop.</strong> I use it to explore unfamiliar code, compare
+          approaches and write tests for edge cases.
+        </p>
+      </div>
       <div className="toolbox reveal">
         {groups.map((group) => (
           <div key={group.title}>
