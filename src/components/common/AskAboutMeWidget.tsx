@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Icon } from "@/components/portfolio/Icons";
+import { portfolioAnswer } from "@/constants/portfolioAnswers";
 import Strings from "@/constants/strings";
 import projects from "@/data/projects";
 import { stops } from "@/data/journey";
@@ -9,19 +10,29 @@ import "./assistant.css";
 
 const suggestions = [
   "What’s his SDE experience?",
-  "What did he build at MAQ Software?",
-  "How does ShipGoods work?",
+  "What did he build at MAQ?",
+  "Which projects use AI?",
   "When can he join?",
 ];
 
 type Message = { role: "user" | "assistant"; content: string; source?: "portfolio" | "groq" | "gemini" };
 
-const portfolioLinks = new Set([
-  Strings.githubLink,
-  Strings.linkedInLink,
-  ...projects.flatMap((p) => [p.url, p.githubUrl, p.videoUrl]),
-  ...stops.flatMap((s) => s.links.map(([, href]) => href)),
+const linkLabel = new Map<string, string>([
+  [Strings.githubLink, "GitHub profile"],
+  [Strings.linkedInLink, "LinkedIn profile"],
+  [Strings.maqLink, "MAQ Software"],
 ]);
+for (const project of projects) {
+  linkLabel.set(project.githubUrl, project.title + " on GitHub");
+  if (project.url) linkLabel.set(project.url, "Open " + project.title);
+  if (project.videoUrl) linkLabel.set(project.videoUrl, "Watch " + project.title + " demo");
+}
+
+for (const stop of stops) {
+  for (const [name, href] of stop.links) {
+    if (href.startsWith("https://")) linkLabel.set(href, name);
+  }
+}
 
 function Answer({ content }: { content: string }) {
   // Treat model output as plain text and only link exact portfolio destinations.
@@ -29,8 +40,15 @@ function Answer({ content }: { content: string }) {
     <>
       {content
         .replace(/\*\*|`/g, "")
-        .split(/(\+\d[\d -]{7,18}\d|https:\/\/[^\s]+|[\w.+-]+@[\w.-]+\.[a-z]+)/gi)
+        .replaceAll(Strings.resume, "[resume]")
+        .split(/(\[resume\]|\+\d[\d -]{7,18}\d|https:\/\/[^\s]+|[\w.+-]+@[\w.-]+\.[a-z]+)/gi)
         .map((part, i) => {
+          if (part === "[resume]")
+            return (
+              <a key={i} href={Strings.resume} target="_blank" rel="noreferrer">
+                View résumé (PDF)
+              </a>
+            );
           if (part.replace(/[ -]/g, "") === Strings.phone) {
             return (
               <a key={i} href={Strings.phoneLink}>
@@ -45,11 +63,11 @@ function Answer({ content }: { content: string }) {
               </a>
             );
           const url = part.replace(/[.,)]+$/, "");
-          if (url.startsWith("https://") && portfolioLinks.has(url)) {
+          if (url.startsWith("https://") && linkLabel.has(url)) {
             return (
               <span key={i}>
                 <a href={url} target="_blank" rel="noreferrer">
-                  {url}
+                  {linkLabel.get(url)}
                 </a>
                 {part.slice(url.length)}
               </span>
@@ -68,7 +86,6 @@ export default function AskAboutMeWidget({ onOpen }: { onOpen: () => void }) {
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState("");
 
   useEffect(() => {
     const viewport = window.visualViewport;
@@ -93,7 +110,15 @@ export default function AskAboutMeWidget({ onOpen }: { onOpen: () => void }) {
     };
   }, []);
   useEffect(() => {
-    if (log.current) log.current.scrollTop = log.current.scrollHeight;
+    const body = log.current;
+    if (!body) return;
+    const last = body.querySelector<HTMLElement>('[role="log"] > :last-child');
+    // Keep the beginning of long answers visible above the phone keyboard.
+    if (last && last.offsetHeight > body.clientHeight - 36) {
+      body.scrollTop += last.getBoundingClientRect().top - body.getBoundingClientRect().top - 14;
+    } else {
+      body.scrollTop = messages.length ? body.scrollHeight : 0;
+    }
   }, [messages, loading]);
 
   function reset() {
@@ -101,7 +126,7 @@ export default function AskAboutMeWidget({ onOpen }: { onOpen: () => void }) {
     pending.current = null;
     setMessages([]);
     setInput("");
-    setError("");
+
     setLoading(false);
   }
 
@@ -111,7 +136,7 @@ export default function AskAboutMeWidget({ onOpen }: { onOpen: () => void }) {
     const controller = new AbortController();
     pending.current = controller;
     const timer = setTimeout(() => controller.abort(), 20000);
-    setError("");
+
     setLoading(true);
     setInput("");
     setMessages([...messages, { role: "user", content: question }]);
@@ -131,9 +156,10 @@ export default function AskAboutMeWidget({ onOpen }: { onOpen: () => void }) {
       setMessages((prev) => [...prev, { role: "assistant", content: data.answer, source: data.source }]);
     } catch {
       if (pending.current !== controller) return;
-      setMessages(messages);
-      setInput(question);
-      setError("Couldn’t load an answer. Try again or email Himanshu.");
+      setMessages((prev) => [
+        ...prev,
+        { role: "assistant", content: portfolioAnswer(question, messages), source: "portfolio" },
+      ]);
     } finally {
       clearTimeout(timer);
       if (pending.current === controller) {
@@ -189,7 +215,7 @@ export default function AskAboutMeWidget({ onOpen }: { onOpen: () => void }) {
             {!messages.length && (
               <div className="ask-start">
                 <h3>What would you like to know?</h3>
-                <p>Explore Himanshu’s work, from multi-tenant systems to AI features.</p>
+                <p>Ask about a project, his experience or how to reach him.</p>
                 <div className="ask-options">
                   {suggestions.map((q) => (
                     <button key={q} onClick={() => ask(q)}>
@@ -226,11 +252,6 @@ export default function AskAboutMeWidget({ onOpen }: { onOpen: () => void }) {
               )}
             </div>
           </div>
-          {error && (
-            <p role="alert" className="ask-error">
-              {error}
-            </p>
-          )}
           <p className="ask-notice">Questions may be sent to Gemini or Groq.</p>
           <form
             className="ask-compose"

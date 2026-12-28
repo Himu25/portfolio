@@ -46,7 +46,8 @@ export async function POST(req: Request) {
           .map(({ role, content }) => ({ role, content }))
       : [];
 
-  const fallback = () => NextResponse.json({ answer: portfolioAnswer(question), source: "portfolio" });
+  const fallback = () =>
+    NextResponse.json({ answer: portfolioAnswer(question, history), source: "portfolio" });
   const geminiKey = process.env.GEMINI_API_KEY?.trim();
   const groqKey = process.env.GROQ_API_KEY?.trim();
   if (!geminiKey && !groqKey) return fallback();

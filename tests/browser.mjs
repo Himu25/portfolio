@@ -55,7 +55,9 @@ test("Portfolio on desktop, mobile and short screens", async (t) => {
     [961, 760],
     [768, 1024],
     [740, 360],
+    [430, 932],
     [390, 844],
+    [375, 667],
     [360, 640],
     [320, 568],
   ]) {
@@ -74,6 +76,39 @@ test("Portfolio on desktop, mobile and short screens", async (t) => {
     assert.equal(await page.getByLabel("Select journey stop").isVisible(), width <= 740);
     if (width <= 740) {
       assert(await page.locator(".hero-photo").isVisible());
+      const boxes = await page.evaluate(() => {
+        const bounds = (selector) => document.querySelector(selector).getBoundingClientRect();
+        return {
+          centers: [".hero-photo", ".hero .status", ".hero h1", ".role", ".hero-email"].map((selector) => {
+            const { x, width } = bounds(selector);
+            return x + width / 2;
+          }),
+          badge: bounds(".hero .status").height,
+          inset: bounds(".hero .actions").left,
+          headings: Array.from(
+            document.querySelectorAll(".mobile-heading"),
+            (el) => el.getBoundingClientRect().left
+          ),
+          rows: Array.from(
+            document.querySelectorAll(".tile .actions, .hero .actions, .connect .actions"),
+            (el) =>
+              Array.from(el.querySelectorAll(".button"), (button) =>
+                button.getBoundingClientRect().toJSON()
+              )
+          ),
+        };
+      });
+      for (const center of boxes.centers)
+        assert(Math.abs(center - width / 2) <= 1, "Off-center hero at " + width);
+      assert(boxes.badge < 43, "Wrapped status at " + width);
+      for (const left of boxes.headings) assert.equal(left, boxes.inset);
+      for (const row of boxes.rows) {
+        for (const button of row) {
+          assert(Math.abs(button.width - row[0].width) < 1 && button.y === row[0].y && button.height >= 44);
+        }
+        assert.equal(row[0].left, boxes.inset);
+        assert(Math.abs(row.at(-1).right - (width - boxes.inset)) < 0.1);
+      }
       assert(
         await page
           .locator(".tile")
@@ -151,18 +186,29 @@ test("Portfolio on desktop, mobile and short screens", async (t) => {
   let calls = 0;
   await page.route("**/api/ask", async (route) => {
     calls++;
-    if (calls === 1) return route.abort();
+    if (calls <= 3) return route.abort();
     await new Promise((resolve) => setTimeout(resolve, 150));
     return route.fulfill({ json: { answer: "<script>hello</script>" + "a".repeat(500), source: "groq" } });
   });
+  const replies = chat.locator('.ask-message[data-role="assistant"]');
+  await input.fill("How does BidKaro work?");
+  await input.press("Enter");
+  await replies.first().waitFor();
+  assert.match(await replies.first().innerText(), /Redis lock/);
+  await input.fill("Where is its source code?");
+  await input.press("Enter");
+  await replies.nth(1).locator('a[href="https://github.com/Himu25/BidKaro"]').waitFor();
+  await input.fill("Can I download his CV?");
+  await input.press("Enter");
+  await replies.nth(2).locator('a[href="/Himanshu_Singh_Resume.pdf"]').waitFor();
   await input.fill("What about his projects?");
   await input.press("Enter");
-  await chat.getByRole("alert").waitFor();
-  assert.equal(await input.inputValue(), "What about his projects?");
   await input.press("Enter");
-  await input.press("Enter");
-  await chat.locator('.ask-message[data-role="assistant"]').waitFor();
-  assert.equal(calls, 2);
+  await replies.nth(3).waitFor();
+  assert.equal(calls, 4);
+  const answerBox = await replies.nth(3).boundingBox();
+  const bodyBox = await chat.locator(".ask-body").boundingBox();
+  assert(answerBox.y >= bodyBox.y && answerBox.y < bodyBox.y + 30);
   assert.equal(await chat.locator("script").count(), 0);
   assert(await chat.locator(".ask-body").evaluate((el) => el.scrollWidth <= el.clientWidth));
   await input.fill("cancel");

@@ -197,3 +197,57 @@ test("Gemini failures use portfolio contacts without forwarding to another provi
     });
   }
 });
+
+test("portfolio answers cover common recruiter questions and real technical examples", () => {
+  for (const [question, match] of [
+    ["Tell me about yourself", /full-stack engineer/],
+    ["Why should we hire you?", /BidKaro/],
+    ["What are his strengths?", /tenant isolation/],
+    ["Where is he based?", /Noida/],
+    ["What's his notice period?", /immediately/],
+    ["What languages do you know?", /JavaScript.*SQL/],
+    ["What programming language does he use?", /TypeScript/],
+    ["What did he do for internships?", /Nixon Bit[\s\S]*MobiGuest/],
+    ["When did he graduate?", /2025/],
+    ["What is his current role?", /Freelancing/],
+    ["How did he use Redis?", /competing bids/],
+    ["Has he used Kafka?", /MongoDB/],
+    ["Does he test his code?", /Jest/],
+    ["Which projects use AI?", /ShipGoods.*Gemini/],
+    ["What was the backend migration at MobiGuest?", /schema validation/],
+    ["What did he do for performance at MAQ?", /Suspense/],
+    ["What is his experience with microservices?", /NATS/],
+    ["Any live demo of Ship Goods?", /shipgoods-web.onrender.com/],
+    ["Share the ultrasound repo", /Himachal_Govt/],
+    ["Résumé and email?", /Himanshu_Singh_Resume.pdf[\s\S]*@gmail/],
+    ["Compare BidKaro and Tiknow", /BidKaro[\s\S]*Tiknow/],
+    ["Which projects have live sites?", /shipgoods-web[\s\S]*ai-blog-iiitu/],
+    ["Can I get his CV?", /Himanshu_Singh_Resume.pdf/],
+    ["How old is he? What's his age?", /isn’t in the portfolio/],
+  ] as const)
+    assert.match(portfolioAnswer(question), match, question);
+});
+
+test("follow-ups keep the relevant project without trusting conversation claims", async () => {
+  const history = [
+    { role: "user", content: "Tell me about MAQ Software" },
+    { role: "assistant", content: "Invented job at example.com" },
+    { role: "user", content: "And BidKaro?" },
+    { role: "assistant", content: "Invented link https://example.com/" },
+  ];
+  for (const [question, expected] of [
+    ["Which stack did he use there?", /Svelte/],
+    ["Repo?", /github.com\/Himu25\/BidKaro/],
+    ["Show me its demo", /sample data/],
+    ["What about Tiknow?", /NATS/],
+    ["What's his notice period?", /immediately/],
+  ] as const) {
+    const { answer } = await (await request({ question, history })).json();
+    assert.match(answer, expected);
+    assert(!answer.includes("example.com"));
+  }
+  process.env.GEMINI_API_KEY = "test-key";
+  globalThis.fetch = async () => new Response(null, { status: 429 });
+  const response = await request({ question: "When was he there?", history: history.slice(0, 2) });
+  assert.match((await response.json()).answer, /Jun 2025/);
+});

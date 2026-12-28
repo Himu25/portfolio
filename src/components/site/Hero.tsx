@@ -53,7 +53,8 @@ export default function Hero() {
             >
               <span className="live-dot" aria-hidden="true" />
               <span className="status-copy">
-                Looking for new opportunities{" "}
+                <span className="full-intro">Looking for new opportunities</span>
+                <span className="compact-intro">Open to work</span>{" "}
                 <span className="previous-employer">
                   Previously at <strong>MAQ Software</strong> <Icon name="upRight" size={13} />
                 </span>
@@ -72,7 +73,7 @@ export default function Hero() {
                 hotel operations tools.
               </span>
               <span className="compact-intro">
-                I build frontend, backend and AI features for multi-tenant monitoring and hotel operations.
+                I build interfaces, APIs and AI tools for hotel operations and multi-tenant monitoring.
               </span>
             </p>
             <div className="actions">
