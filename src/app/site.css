@@ -217,12 +217,6 @@ footer a:hover,
 .availability {
   color: #62da99;
 }
-.work-summary {
-  max-width: 665px;
-  color: var(--muted);
-  margin-top: 18px;
-  text-wrap: pretty;
-}
 .actions {
   gap: 10px;
   flex-wrap: wrap;
@@ -348,57 +342,18 @@ footer a:hover,
 .section-title h2 span {
   color: var(--muted);
 }
-.tile {
-  display: grid;
-  grid-template-columns: 40% 54%;
-  gap: 6%;
-  align-items: center;
-  padding: 54px 0;
-}
-.tile + .tile {
-  border-top: 1px solid var(--line);
-}
-.tile:last-of-type {
-  padding-bottom: 16px;
-}
-.tile h3,
 .story h3 {
   font-size: 30px;
   font-weight: 520;
   line-height: 1.2;
   letter-spacing: -0.025em;
 }
-.tile p,
 .story p,
 .connect p {
   margin-top: 12px;
   color: var(--muted);
   font-size: 15.5px;
   text-wrap: pretty;
-}
-.tools {
-  font: 12px/1.85 var(--mono);
-  margin: 18px 0 26px;
-  color: #c3bcde;
-}
-.tile .button {
-  min-height: 37px;
-  font-size: 12.5px;
-  padding: 0 12px;
-  border-radius: 7px;
-}
-.thumb {
-  display: block;
-  text-align: left;
-  overflow: hidden;
-  border-radius: 16px;
-  border: 1px solid var(--edge);
-  color: #1e222a;
-  width: 100%;
-}
-.eta i {
-  background: #068856;
-  border-radius: 50%;
 }
 .ai-workflow {
   margin-top: 32px;
@@ -539,16 +494,6 @@ footer {
   .facts dt {
     letter-spacing: 0.08em;
     font-size: 10px;
-  }
-  .tile {
-    grid-template-columns: 45% 51%;
-    gap: 4%;
-  }
-  .tile .actions {
-    gap: 6px;
-  }
-  .tile .button {
-    padding: 0 9px;
   }
   .hero h1 {
     font-size: 6.9vw;
@@ -794,8 +739,7 @@ footer {
     min-height: 40px;
   }
   .desktop-label,
-  .desktop-heading,
-  .work-summary {
+  .desktop-heading {
     display: none;
   }
   .title-row .mobile-heading {
@@ -808,61 +752,10 @@ footer {
   .eyebrow {
     display: none;
   }
-  .tile {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 16px;
-    padding: 0 0 28px;
-  }
-  .tile + .tile {
-    padding-top: 28px;
-  }
-  .tile:last-of-type {
-    padding-bottom: 0;
-  }
-  .thumb {
-    grid-row: 1;
-    border-radius: 15px;
-  }
-  .tile h3 {
-    font-size: 23px;
-  }
-  .tile p,
   .connect p {
     font-size: 14.5px;
     margin-top: 7px;
     line-height: 1.55;
-  }
-  .tile .tools {
-    margin: 13px 0 16px;
-    gap: 9px 15px;
-  }
-  .tile .tools li {
-    padding: 0;
-    border: none;
-    background: none;
-    color: #c9c8d3;
-    font-weight: 450;
-  }
-  .tile .tools li:nth-child(n + 4) {
-    display: none;
-  }
-  .tile .actions {
-    display: grid;
-    grid-auto-columns: minmax(0, 1fr);
-    grid-auto-flow: column;
-    gap: 8px;
-  }
-  .tile .button {
-    min-height: 44px;
-    gap: 6px;
-    font-size: 13px;
-    padding: 0 3px;
-    border-radius: 10px;
-  }
-  .tile a.button {
-    background: #111116;
-    padding: 0 2px;
-    color: #d2d0df;
   }
   .ai-workflow {
     padding: 17px 16px;
@@ -950,18 +843,8 @@ footer {
   .nav-in {
     width: calc(100% - 32px);
   }
-  .tile .button,
   .button {
     font-size: 12.5px;
-  }
-  .tile .actions {
-    gap: 6px;
-  }
-  .tile .tools {
-    gap: 7px 11px;
-  }
-  .tile .tools li {
-    font-size: 11.5px;
   }
   .status {
     padding-inline: 9px;
@@ -972,10 +855,6 @@ footer {
   }
   .facts {
     font-size: 14px;
-  }
-  .tile .button {
-    font-size: 12px;
-    gap: 4px;
   }
   .hero {
     padding-top: 86px;

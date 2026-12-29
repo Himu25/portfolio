@@ -24,16 +24,10 @@ const symbols = {
   NATS: "audio",
 } as const;
 
-export default function ProjectSkills({
-  skills = [],
-  compact = false,
-}: {
-  skills?: string[];
-  compact?: boolean;
-}) {
+export default function ProjectSkills({ skills = [] }: { skills?: string[] }) {
   return (
     <ul className="tools" aria-label="Technologies used">
-      {(compact ? skills.slice(0, 5) : skills).map((skill) => (
+      {skills.map((skill) => (
         <li key={skill} data-skill={skill}>
           {logos[skill] ? (
             <picture>

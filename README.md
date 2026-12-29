@@ -1,6 +1,6 @@
 # Himanshu Singh · Interactive portfolio
 
-A project gallery built with Next.js and TypeScript. The site serves its fonts, portrait and skill icons locally.
+An engineering portfolio built with Next.js and TypeScript. The site serves its fonts, portrait and skill icons locally.
 
 ## Local development
 
@@ -13,7 +13,7 @@ Visit [localhost on port 4000](http://localhost:4000). Run `npm run lint` and `n
 
 ## Interactive projects
 
-The five demos run locally with sample data. Closing a demo resets its state.
+Select a project to read its engineering story, then use **Try demo**. On phones each story expands below its project name. Links from Journey open the matching story. The five demos run locally with sample data. Closing a demo resets its state.
 
 - ShipGoods shows a simulated driver approaching Connaught Place. Start the trip or skip to the six-minute pickup alert. Ritu answers scripted questions about traffic and pickup in Hindi. No call is placed.
 - The Himachal Ultrasound Portal issues a sample referral token, lets a private centre accept or release it, and tracks the visit through completion. It uses no real patient data.
@@ -27,7 +27,7 @@ The project repositories, ShipGoods recording and deployed AI Blog are separate 
 
 - Personal links and availability live in `src/constants/strings.ts`. Project, role and skill data live in `src/data` and supply both the site and the assistant.
 - Edit the intro, skills, journey and contact sections in `src/components/site`. Keep the experience total and breakdown in `strings.ts` in sync with the month ranges in `journey.ts`. The total includes internships and excludes education and personal projects.
-- The gallery, artwork and dialogs live in `src/components/portfolio`. The ShipGoods simulation lives in `src/components/site/demos/TrackingDemo.tsx`.
+- The project index, illustrations and dialogs live in `src/components/portfolio`. Edit the stories in `src/data/projects.ts` and their diagrams in `ProjectIllustration.tsx`. The ShipGoods simulation lives in `src/components/site/demos/TrackingDemo.tsx`.
 - The portrait is `public/images/himanshu.webp`. The motion switch saves its preference in local storage and the site honors the operating system’s reduced-motion setting.
 - Set `SITE_URL` to the public URL for social previews on custom domains. Vercel URLs are detected automatically.
 - Sentry uses `NEXT_PUBLIC_SENTRY_DSN`.

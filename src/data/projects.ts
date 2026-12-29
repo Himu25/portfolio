@@ -1,6 +1,8 @@
 export interface Project {
   id: string;
   title: string;
+  focus: string;
+  headline: string;
   description: string;
   githubUrl: string;
   videoUrl?: string;
@@ -13,17 +15,19 @@ const projects: Project[] = [
   {
     id: "shipgoods",
     title: "ShipGoods",
+    focus: "Live tracking & voice AI",
+    headline: "One trip, two ways to follow it",
     description:
-      "Book a vehicle, follow the driver on a live map and ask Ritu, a Hindi voice assistant, about pickup or traffic.",
+      "I built a live tracking map and connected Ritu, a Hindi voice assistant, to the same trip data. Riders can ask when their driver will arrive.",
     url: "https://shipgoods-web.onrender.com/",
     videoUrl: "https://github.com/Himu25/ShipGoods/blob/main/docs/demo/shipgoods-live-tracking.mp4",
     githubUrl: "https://github.com/Himu25/ShipGoods",
     tags: [
       "Next.js",
-      "Node.js",
       "Socket.IO",
       "Redis",
       "Sarvam AI",
+      "Node.js",
       "MongoDB",
       "Leaflet",
       "Express.js",
@@ -36,8 +40,10 @@ const projects: Project[] = [
   {
     id: "ultrasound",
     title: "Himachal Ultrasound Portal",
+    focus: "Healthcare & referrals",
+    headline: "A referral that travels with the patient",
     description:
-      "Government health centres in Himachal Pradesh can refer patients to private ultrasound centres and track each referral with a token.",
+      "I built a shared referral system for public and private health centres in Himachal Pradesh. A single token follows each patient from referral to scan, with a record of every handoff.",
     githubUrl: "https://github.com/Himu25/Himachal_Govt_Ultrasound_management_portal",
     tags: ["Node.js", "Express.js", "MongoDB", "Passport.js", "Handlebars"],
     about:
@@ -46,7 +52,10 @@ const projects: Project[] = [
   {
     id: "bidkaro",
     title: "BidKaro",
-    description: "Bid on auction listings, follow price changes and review the bid history for each item.",
+    focus: "Auctions & concurrency",
+    headline: "When two bids arrive at once",
+    description:
+      "I used a Redis lock for each auction so the server checks one bid at a time. Two people can bid at the same instant without overwriting each other’s offers.",
     githubUrl: "https://github.com/Himu25/BidKaro",
     tags: ["Svelte", "TypeScript", "Node.js", "Redis"],
     about:
@@ -55,17 +64,22 @@ const projects: Project[] = [
   {
     id: "ticketing-app",
     title: "Tiknow",
+    focus: "Event-driven services",
+    headline: "Five minutes to hold a seat",
     description:
-      "List tickets for sale, reserve a seat for five minutes and complete checkout with Stripe.",
+      "I built a ticket marketplace where a reservation expires if payment never arrives. A delayed job and NATS events coordinate the ticket, order and payment services.",
     githubUrl: "https://github.com/Himu25/Ticketing_app",
-    tags: ["Next.js", "TypeScript", "Docker", "Kubernetes", "Stripe", "NATS"],
+    tags: ["Next.js", "NATS", "Stripe", "TypeScript", "Docker", "Kubernetes"],
     about:
       "I split authentication, tickets, orders, expiration and payments into services that exchange NATS events. A delayed Bull job triggers expiration so an unpaid ticket can go back on sale.",
   },
   {
     id: "ai-blog",
     title: "AI Blog · IIIT Una",
-    description: "Draft and publish stories for IIIT Una with AI suggestions for titles and article text.",
+    focus: "Publishing & generative AI",
+    headline: "From a rough draft to a campus story",
+    description:
+      "I built a publishing platform for students at IIIT Una. I integrated Gemini into the editor so writers can try a headline or revise a paragraph without leaving their draft.",
     githubUrl: "https://github.com/Himu25/AIBlog-IIITU",
     url: "https://ai-blog-iiitu.vercel.app",
     tags: ["Next.js", "Gemini", "Prisma", "NextAuth", "MongoDB"],

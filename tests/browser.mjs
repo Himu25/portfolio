@@ -106,12 +106,8 @@ test("Portfolio on desktop, mobile and short screens", async (t) => {
             document.querySelectorAll(".mobile-heading"),
             (el) => el.getBoundingClientRect().left
           ),
-          rows: Array.from(
-            document.querySelectorAll(".tile .actions, .hero .actions, .connect .actions"),
-            (el) =>
-              Array.from(el.querySelectorAll(".button"), (button) =>
-                button.getBoundingClientRect().toJSON()
-              )
+          rows: Array.from(document.querySelectorAll(".hero .actions, .connect .actions"), (el) =>
+            Array.from(el.querySelectorAll(".button"), (button) => button.getBoundingClientRect().toJSON())
           ),
         };
       });
@@ -126,17 +122,6 @@ test("Portfolio on desktop, mobile and short screens", async (t) => {
         assert.equal(row[0].left, boxes.inset);
         assert(Math.abs(row.at(-1).right - (width - boxes.inset)) < 0.1);
       }
-      assert(
-        await page
-          .locator(".tile")
-          .evaluateAll((tiles) =>
-            tiles.every(
-              (tile) =>
-                tile.querySelector(".thumb").getBoundingClientRect().bottom <=
-                tile.querySelector(".tile-text").getBoundingClientRect().top
-            )
-          )
-      );
       const menu = page.getByRole("button", { name: "Menu", exact: true });
       await menu.focus();
       await menu.press("Enter");
@@ -167,11 +152,35 @@ test("Portfolio on desktop, mobile and short screens", async (t) => {
     await page.keyboard.press("Escape");
     assert.equal(await trigger.evaluate((e) => e === document.activeElement), true);
     for (const id of ["shipgoods", "ultrasound", "bidkaro", "ticketing-app", "ai-blog"]) {
-      await page.locator("#" + id + " .actions button").click();
+      const toggle = page.locator("#" + id + " .work-toggle");
+      if ((await toggle.getAttribute("aria-expanded")) === "false") await toggle.click();
+      const panel = page.locator("#work-" + id);
+      await panel.waitFor();
+      assert.equal(await page.locator(".work-story:visible").count(), 1);
+      assert.equal(await page.locator(".work-art").getAttribute("data-scene"), id);
+      assert.match(await panel.locator("p").innerText(), /^I /);
+      assert.match(
+        await panel.locator("a").first().getAttribute("href"),
+        /^https:\/\/github.com\/Himu25\//
+      );
+      const story = await panel.boundingBox(),
+        heading = await toggle.boundingBox();
+      assert(
+        width <= 740 ? story.y >= heading.y + heading.height - 1 : story.x >= heading.x + heading.width
+      );
+      assert(await panel.evaluate((el) => el.scrollWidth <= el.clientWidth + 1));
+      await panel.locator(".work-links button").click();
       assert(
         await page.locator(".project-dialog[open]").evaluate((e) => e.scrollWidth <= e.clientWidth + 1)
       );
       await page.locator(".dismiss").click();
+    }
+    if (width <= 740) {
+      const toggle = page.locator("#ai-blog .work-toggle");
+      await toggle.press("Enter");
+      assert.equal(await page.locator(".work-story:visible").count(), 0);
+      await toggle.press("Space");
+      assert.equal(await page.locator("#work-ai-blog").isVisible(), true);
     }
     t.diagnostic("Checked viewport " + width + "x" + height);
   }
@@ -315,5 +324,14 @@ test("Portfolio on desktop, mobile and short screens", async (t) => {
   assert.equal(await activeStop.innerText(), "Freelancing");
   await swipe(120, 5);
   assert.equal(await activeStop.innerText(), "MAQ Software");
+  await phone.getByLabel("Select journey stop").selectOption("0");
+  await phone.locator('.story[aria-hidden=false] a[href="#ticketing-app"]').tap();
+  await phone.locator("#work-ticketing-app").waitFor();
+  await phone.waitForURL("**/#ticketing-app");
+  await phone.reload();
+  await phone.locator("#work-ticketing-app").waitFor();
+  await phone.locator("#bidkaro .work-toggle").tap();
+  await phone.locator("#work-bidkaro").waitFor();
+  assert.equal(new URL(phone.url()).hash, "#bidkaro");
   assert.deepEqual(errors, []);
 });

@@ -68,8 +68,7 @@
     opacity: 1;
     translate: none;
   }
-  .hero-photo svg,
-  .thumb :is(.pass, .headphones, .hills, .eta) {
+  .hero-photo svg {
     transition: transform 0.55s var(--ease);
   }
   .hero-photo:hover svg {
@@ -78,26 +77,11 @@
   .button:hover {
     transform: translateY(-2px);
   }
-  .tile:is(:hover, :focus-within) .pass {
-    transform: rotate(-3deg) translateY(-3%);
-  }
-  .tile:is(:hover, :focus-within) .headphones {
-    transform: rotate(9deg) scale(1.05);
-  }
-  .tile:is(:hover, :focus-within) .hills {
-    transform: scale(1.08);
-  }
-  .tile:is(:hover, :focus-within) .eta {
-    transform: translateY(10%);
-  }
 }
 @media (prefers-reduced-motion: reduce) {
   .motion-toggle,
   .page-progress {
     display: none;
-  }
-  .tile:hover .mock {
-    transform: none;
   }
 }
 html[data-still] {
