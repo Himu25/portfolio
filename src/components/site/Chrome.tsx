@@ -142,10 +142,10 @@ export function Nav() {
             href={Strings.resume}
             target="_blank"
             rel="noreferrer"
-            aria-label="View résumé (PDF)"
+            aria-label="View Resume (PDF)"
             onClick={() => setMenu(false)}
           >
-            Résumé <Icon name="upRight" size={14} />
+            Resume <Icon name="upRight" size={14} />
           </a>
           {!phone && <ChatLauncher floating={false} onOpen={openChat} />}
           <button
