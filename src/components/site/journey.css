@@ -1,170 +1,168 @@
+#journey {
+  --showcase-duration: 12s;
+}
+.journey-index {
+  display: grid;
+  grid-auto-rows: 1fr;
+  position: relative;
+}
+.journey-index::before {
+  content: "";
+  position: absolute;
+  left: 10px;
+  top: 10%;
+  bottom: 10%;
+  width: 1px;
+  background: var(--edge);
+}
+.journey-index button {
+  position: relative;
+  display: grid;
+  grid-template-columns: 35px 1fr;
+  align-content: center;
+  row-gap: 5px;
+  text-align: left;
+  color: #b7b5c2;
+  min-height: 82px;
+}
+.timeline-role {
+  color: #b5b4c4;
+  font-size: 14px;
+  line-height: 1.35;
+}
+.journey-index small {
+  font: 12px/1.45 var(--mono);
+  color: var(--muted);
+}
+.journey-dot {
+  grid-row: 1 / span 3;
+  place-self: center start;
+  margin-left: 6px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 1px solid #858393;
+  background: var(--paper);
+  box-shadow: 0 0 0 5px var(--paper);
+  transition: background 0.25s, box-shadow 0.25s;
+}
+.journey-index button:is(:hover, :focus-visible, [aria-selected="true"]) {
+  color: var(--ink);
+}
+.journey-index button:is(:hover, :focus-visible, [aria-selected="true"]) .journey-dot {
+  background: var(--accent);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px var(--paper), 0 0 0 5px #b5a7ff90, 0 0 18px #af9dff88;
+}
+.journey-index button[aria-selected="true"] small {
+  color: #c5bcee;
+}
+.journey-index .work-progress {
+  width: calc(100% - 35px);
+  left: 35px;
+  bottom: 5px;
+  height: 1px;
+}
 .journey-card {
-  --gutter: clamp(24px, 4vw, 46px);
+  min-width: 0;
   position: relative;
   isolation: isolate;
-  overflow: hidden;
-  border-radius: 25px;
-  background: #101828;
-  border: 1px solid #ffffff24;
-  margin-top: 32px;
-  padding: var(--gutter) var(--gutter) 24px;
-  color: #fff;
+  touch-action: pan-y pinch-zoom;
 }
 .journey-stories {
   display: grid;
-  width: 54%;
-  min-height: 312px;
-  align-items: center;
 }
 .story {
-  grid-area: 1 / 1;
+  grid-area: 1/1;
   min-width: 0;
 }
 .story[aria-hidden="true"] {
   visibility: hidden;
+  pointer-events: none;
 }
-.journey-date,
-.journey-date span {
+.story-heading {
   display: flex;
-  align-items: center;
-  gap: 12px;
-}
-.journey-date {
-  font: 500 11px/1.55 var(--mono);
-  letter-spacing: 0.075em;
-  color: #e1e8ff;
-  text-transform: uppercase;
+  align-items: baseline;
   flex-wrap: wrap;
-  row-gap: 4px;
+  gap: 5px 15px;
 }
-.journey-date span::before {
+.story-heading h3 {
+  font: inherit;
+  letter-spacing: inherit;
+}
+.story-heading span {
+  color: #c5bcee;
+  font-size: 15px;
+  letter-spacing: -0.01em;
+  font-weight: 450;
+}
+.story .work-links a {
+  color: var(--accent);
+}
+.sky-frame {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 16px;
+  aspect-ratio: 2.32;
+  background: linear-gradient(var(--sky), var(--horizon) 67%, var(--shade) 83%);
+}
+.sky-frame::after {
   content: "";
-  width: 18px;
-  height: 1px;
-  background: #ffffff64;
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, #09091afb, #09091ab0 14%, transparent 40%),
+    linear-gradient(130deg, #34226452, #0f0c200c);
+  box-shadow: inset 0 0 0 1px #ffffff20;
+  border-radius: inherit;
+  z-index: 2;
 }
-.journey-card h3 {
-  font-size: clamp(35px, 4.2vw, 50px);
-  font-weight: 520;
-  letter-spacing: -0.036em;
-  line-height: 1.1;
-  margin-top: 15px;
+.landscape {
+  width: 100%;
+  height: 100%;
+  display: block;
 }
-.journey-card .story p {
-  color: #e0e6f0;
-  line-height: 1.6;
-  font-size: 15.5px;
-  margin-top: 15px;
-  text-shadow: 0 1px 4px #08102a66;
-}
-.story-tools,
-.story-links {
+.weather-caption {
+  position: absolute;
+  inset: auto 18px 13px;
   display: flex;
+  justify-content: space-between;
+  gap: 6px;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 7px;
-  margin-top: 20px;
-}
-.story-tools li {
-  font: 12px/1.5 var(--mono);
-  color: #e4eafa;
-  background: #cfe1ff0d;
-  border: 1px solid #e2ecff30;
-  border-radius: 7px;
-  padding: 4px 9px;
-}
-.story-links {
-  gap: 9px 18px;
-}
-.story-links a {
-  gap: 5px;
-  font-size: 13.5px;
-  font-weight: 540;
-}
-.story-links svg {
-  color: #bcb9ff;
-}
-.journey-controls {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding-top: 20px;
-  margin-top: 30px;
-  border-top: 1px solid #dce6ff2b;
-}
-.journey-count {
-  color: #aeb9cf;
-  font: 12px var(--mono);
-  letter-spacing: 0.05em;
-}
-.journey-count b {
-  font-weight: 560;
+  z-index: 3;
+  font-size: 13px;
   color: white;
 }
-.journey-progress {
-  flex: 1;
-  max-width: 245px;
-  height: 3px;
+.weather-caption span,
+.weather-caption a {
   display: flex;
   gap: 6px;
-  margin: 0 10px;
+  align-items: center;
 }
-.journey-progress span {
-  flex: 1;
-  border-radius: 3px;
-  background: #dce3ff3d;
-  overflow: hidden;
+.weather-caption strong {
+  font-weight: 500;
 }
-.journey-progress .passed {
-  background: #c1bcff;
+.weather-caption small {
+  color: #d2cfe6;
+  font: 10px var(--mono);
 }
-.journey-progress i {
-  display: block;
-  height: 100%;
-  background: #fafaff;
-  transform-origin: left;
+.weather-caption a:hover small {
+  text-decoration: underline;
 }
-.journey-next {
-  color: #b8bfd1;
-  margin-left: auto;
-  margin-right: 12px;
-  font-size: 13px;
+.snowfall,
+.rainfall {
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  pointer-events: none;
+  z-index: 1;
+  mask-image: linear-gradient(black 26%, #0002 54%, #0001);
 }
-.journey-next b {
-  color: white;
-  margin-left: 6px;
-  font-weight: 530;
-}
-.journey-controls button {
-  width: 36px;
-  height: 36px;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  border: 1px solid #ffffff36;
-  background: #ffffff08;
-}
-.journey-controls button:first-of-type svg {
-  transform: rotate(180deg);
-}
-.journey-controls button:hover {
-  background: #ffffff23;
-}
-html[data-still] .journey-controls .journey-play {
-  display: none;
-}
-
-/* The landscape, light and weather share the full card, beneath the copy. */
 .postcard {
   --sky: #537ca2;
   --horizon: #ffcca4;
   --light: #ffcc9a;
   --shade: #111c32;
-  overflow: hidden;
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: linear-gradient(var(--sky), var(--horizon) 67%, var(--shade) 83%);
 }
 .postcard[data-thermal="cool"] {
   --light: #94dfff;
@@ -193,27 +191,6 @@ html[data-still] .journey-controls .journey-play {
 .postcard[data-scene="0"] {
   --light: #acddff;
 }
-.landscape {
-  position: absolute;
-  top: 0;
-  right: 0;
-  width: 62%;
-  height: 100%;
-  mask-image: linear-gradient(to right, transparent, black 23%);
-}
-.postcard::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to top, #080f20 0%, #080f20e6 12%, transparent 38%),
-    linear-gradient(
-      90deg,
-      var(--shade) 0%,
-      color-mix(in srgb, var(--shade) 95%, transparent) 28%,
-      color-mix(in srgb, var(--shade) 88%, transparent) 51%,
-      transparent 72%
-    );
-}
 .weather-light,
 .weather-haze {
   position: absolute;
@@ -240,62 +217,9 @@ html[data-still] .journey-controls .journey-play {
 .postcard[data-palette="night"] .weather-light {
   opacity: 0.12;
 }
-.snowfall,
-.rainfall {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  mask-image: linear-gradient(90deg, #0006, #0004 40%, black 72%);
-}
-.weather-caption {
-  position: absolute;
-  top: 22px;
-  right: 24px;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  background: #0711289c;
-  backdrop-filter: blur(14px);
-  border: 1px solid #ffffff3d;
-  border-radius: 14px;
-  padding: 11px 15px;
-  z-index: 2;
-  font-size: 13px;
-  font-weight: 510;
-  line-height: 1.4;
-}
-.weather-caption span,
-.weather-caption a {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-.weather-caption a {
-  gap: 10px;
-}
-.weather-caption strong {
-  font-weight: 470;
-}
-.weather-caption small {
-  font: 10px/1.4 var(--mono);
-  color: #e3e9f9;
-}
-.weather-caption a:hover small {
-  text-decoration: underline;
-}
-
-@keyframes chapter {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
-  }
-}
 @keyframes landscape-in {
   from {
     opacity: 0.2;
-    transform: scale(1.03);
   }
 }
 @keyframes cloud-drift {
@@ -328,14 +252,6 @@ html[data-still] .journey-controls .journey-play {
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  html:not([data-still]) .journey-progress i {
-    animation: chapter 12s linear both;
-  }
-  .journey-card[data-paused="true"] .journey-progress i,
-  .journey-card:has(a:is(:focus, :hover)) .journey-progress i,
-  .journey-card[data-visible="false"] .journey-progress i {
-    animation-play-state: paused !important;
-  }
   .story[aria-hidden="false"] {
     animation: up 0.65s var(--ease) backwards;
   }
@@ -368,252 +284,68 @@ html[data-still] .journey-controls .journey-play {
     animation-duration: 0.65s;
   }
   html[data-still] .postcard *,
-  .journey-card[data-visible="false"] .postcard *,
-  .journey-card[data-paused="true"] .postcard * {
+  .work-index[data-visible="false"] .postcard *,
+  body:has(dialog[open]) .postcard * {
     animation-play-state: paused;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .journey-card *,
-  .journey-card *::before {
-    transition-property: none;
-  }
-  .journey-controls .journey-play {
-    display: none;
-  }
-}
+
 @media (max-width: 960px) {
-  .journey-card {
-    --gutter: 28px;
+  .weather-caption a {
+    flex-direction: column;
+    gap: 1px;
+    align-items: flex-end;
+    text-align: right;
   }
-  .journey-stories {
-    width: 57%;
-  }
-  .journey-card .story p {
-    font-size: 14.5px;
-  }
-  .journey-date {
-    font-size: 10px;
-  }
-  .story-tools li {
-    font-size: 11px;
-  }
-  .story-links {
-    gap: 6px 14px;
-  }
-  .journey-progress {
-    max-width: 170px;
+  .weather-caption {
+    inset: auto 12px 8px;
+    font-size: 12px;
   }
 }
 @media (max-width: 740px) {
-  .journey-card {
-    --gutter: clamp(17px, 5vw, 28px);
-    --scene-height: min(54vw, 250px);
-    padding: calc(var(--scene-height) * 0.84) var(--gutter) 12px;
-    touch-action: pan-y pinch-zoom;
-    border-radius: 19px;
-    margin-top: 0;
+  .timeline-role {
+    display: none;
   }
-  .landscape {
-    width: 100%;
-    height: var(--scene-height);
-    mask-image: none;
+  .journey-index {
+    margin-bottom: 20px;
   }
-  .postcard {
-    background: var(--shade);
+  .journey-index button {
+    min-height: 46px;
+    grid-template-columns: 29px 1fr auto;
+    row-gap: 0;
+    align-items: center;
   }
-  .postcard::after {
-    background: linear-gradient(
-      transparent calc(var(--scene-height) * 0.56),
-      var(--shade) var(--scene-height),
-      #080f20
-    );
+  .journey-dot {
+    grid-row: auto;
+  }
+  .journey-index small {
+    font-size: 11px;
+    letter-spacing: -0.035em;
+  }
+  .journey-index .work-progress {
+    left: 29px;
+    width: calc(100% - 29px);
+    bottom: 1px;
+  }
+  .story-heading span {
+    font-size: 13px;
+  }
+  .sky-frame {
+    border-radius: 12px;
+    aspect-ratio: 2.2;
   }
   .weather-caption {
-    top: 12px;
-    right: 12px;
-    gap: 2px;
     font-size: 11.5px;
-    padding: 8px 10px;
-    border-radius: 11px;
   }
   .weather-caption small {
     font-size: 9px;
   }
-  .snowfall,
-  .rainfall {
-    mask-image: linear-gradient(black 16%, #0004 51%, #0006);
-  }
-  .journey-stories {
-    width: 100%;
-    min-height: 0;
-    align-items: start;
-  }
-  .journey-date {
-    gap: 6px 8px;
-    font-size: 10px;
-    letter-spacing: 0.04em;
-  }
-  .journey-date span {
-    gap: 8px;
-  }
-  .journey-card h3 {
-    font-size: 28px;
-    margin-top: 10px;
-  }
-  .journey-card .story p {
-    margin-top: 12px;
-  }
-  .story-tools,
-  .story-links {
-    margin-top: 16px;
-  }
-  .story-tools {
-    gap: 6px 12px;
-  }
-  .story-tools li {
-    padding: 0;
-    font-size: 12px;
-    border: 0;
-    background: none;
-    color: #cdd7ff;
-  }
-  .story-links {
-    gap: 0 16px;
-  }
-  .story-links a {
-    min-height: 34px;
-    font-size: 13px;
-  }
-  .journey-controls {
-    gap: 7px;
-    margin-top: 14px;
-    padding-top: 12px;
-  }
-  .journey-controls button {
-    width: 42px;
-    height: 42px;
-  }
-  .journey-progress {
-    gap: 4px;
-    max-width: none;
-  }
-  .journey-count {
-    font-size: 11px;
-  }
-  .journey-next {
-    display: none;
-  }
 }
-@media (max-width: 440px) {
-  .journey-date {
-    display: block;
-  }
-  .journey-date span::before {
-    display: none;
-  }
-  .journey-date span {
-    margin-top: 3px;
-  }
-}
-@media (max-width: 355px) {
-  .journey-progress {
-    margin: 0 3px;
-  }
-}
-
-.journey-summary {
-  margin-top: 14px;
-  color: var(--muted);
-  font-size: 15.5px;
-  text-wrap: pretty;
-}
-.journey-index {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 8px;
-  margin-top: 32px;
-}
-.journey-index button {
-  text-align: left;
-  padding: 11px 12px 13px;
-  border-radius: 10px 10px 0 0;
-  border-bottom: 2px solid var(--edge);
-  color: #bfbdca;
-  transition: color 0.2s, background-color 0.2s;
-}
-.journey-index button:hover {
-  background: var(--surface);
-  color: white;
-}
-.journey-index button[aria-pressed="true"] {
-  background: linear-gradient(transparent, #b4a5ff17);
-  color: #d5cdff;
-  border-color: var(--accent);
-}
-.journey-index span {
-  font-size: 15px;
-  font-weight: 550;
-}
-.journey-index small {
-  display: block;
-  font: 11px/1.4 var(--mono);
-  color: var(--muted);
-  margin-top: 3px;
-}
-@media (min-width: 741px) {
-  .journey-index + .journey-card {
-    margin-top: 18px;
-  }
-}
-body:has(dialog[open]) .journey-progress i {
-  animation-play-state: paused !important;
-}
-@media (max-width: 950px) {
-  .journey-index {
-    gap: 4px;
-  }
+@media (max-width: 360px) {
   .journey-index button {
-    padding-inline: 5px;
+    min-height: 44px;
   }
   .journey-index small {
     font-size: 10px;
-    letter-spacing: -0.04em;
-  }
-}
-
-.journey-picker {
-  display: none;
-}
-@media (max-width: 740px) {
-  .journey-summary,
-  .journey-index {
-    display: none;
-  }
-  .journey-picker {
-    display: flex;
-    align-items: center;
-    min-height: 44px;
-    position: relative;
-    margin-left: auto;
-    gap: 6px;
-    color: #c7c5d5;
-    font-size: 14px;
-  }
-  .journey-picker:has(select:focus-visible) {
-    outline: 2px solid var(--accent);
-    outline-offset: 3px;
-    border-radius: 6px;
-  }
-  .journey-picker select {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    opacity: 0;
-    font-size: 16px;
-  }
-  #journey:has(.journey-picker select:focus-visible) .journey-progress i {
-    animation-play-state: paused !important;
   }
 }

@@ -8,7 +8,6 @@ const logos: Record<string, string> = {
   Redis: "/skills/redis.svg",
   MongoDB: "/skills/mongodb.svg",
   "Redux Toolkit": "/skills/redux.svg",
-  Groq: "/skills/groq.svg",
   Svelte: "/skills/svelte.svg",
   TypeScript: "/skills/typescript.svg",
   Docker: "/skills/docker.svg",
@@ -18,6 +17,7 @@ const logos: Record<string, string> = {
 const symbols = {
   "Sarvam AI": "audio",
   Leaflet: "pin",
+  "MapLibre GL JS": "pin",
   "Passport.js": "shield",
   NextAuth: "shield",
   Stripe: "card",

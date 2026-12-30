@@ -4,11 +4,6 @@
     transform: translateY(13px);
   }
 }
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
 @keyframes pulse {
   0% {
     transform: scale(0.85);
@@ -22,7 +17,6 @@
 }
 @media (prefers-reduced-motion: no-preference) {
   .hero-copy > *,
-  .portrait,
   .facts,
   .nav-links.expanded,
   dialog[open],
@@ -36,8 +30,7 @@
   .role {
     animation-delay: 120ms;
   }
-  .about,
-  .portrait {
+  .about {
     animation-delay: 180ms;
   }
   .hero .actions {
@@ -45,9 +38,6 @@
   }
   .facts {
     animation-delay: 290ms;
-  }
-  .orbit {
-    animation: spin 110s linear infinite;
   }
   .live-dot::after {
     content: "";
@@ -68,12 +58,6 @@
     opacity: 1;
     translate: none;
   }
-  .hero-photo svg {
-    transition: transform 0.55s var(--ease);
-  }
-  .hero-photo:hover svg {
-    transform: scale(1.04);
-  }
   .button:hover {
     transform: translateY(-2px);
   }
@@ -90,7 +74,6 @@ html[data-still] {
 html[data-still] .page-progress {
   display: none;
 }
-:is(html[data-still], .hero.out-of-view) .orbit,
 :is(html[data-still], .hero.out-of-view) .live-dot::after {
   animation-play-state: paused;
 }
@@ -100,7 +83,7 @@ html[data-still] *::after {
   transition: none !important;
   scroll-behavior: auto !important;
 }
-html[data-still] *:not(.orbit, .landscape *),
+html[data-still] *:not(.landscape *),
 html[data-still] *::before,
 html[data-still] *:not(.live-dot)::after {
   animation-duration: 0s !important;

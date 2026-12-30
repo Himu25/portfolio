@@ -14,7 +14,7 @@ const education = `Himanshu studied Computer Science and Engineering at ${
 } in Himachal Pradesh (B.Tech, ${graduation.when}). His college projects include ${graduation.links
   .map(([name]) => name)
   .join(", ")}.`;
-const ai = `ShipGoods uses Sarvam for Ritu, a Hindi voice assistant, and Groq for tool calling. The IIIT Una blog uses Gemini for writing suggestions. Himanshu also uses ${aiTools} while coding.`;
+const ai = `Himanshu built the backend for Shubh, a Sarvam AI phone support agent for ShipGoods. He also worked with LLMs at MobiGuest. The IIIT Una blog uses Gemini for writing suggestions. Himanshu also uses ${aiTools} while coding.`;
 
 // Technical details from the public résumé, shared by the models and the local answers.
 const details = {
@@ -26,7 +26,7 @@ const details = {
   migration:
     "At MobiGuest, he moved hotel workflows from Firebase Functions to Node.js REST APIs with JSON schema validation, consistent responses and structured logging.",
   tracking:
-    "In ShipGoods, Socket.IO and Redis deliver driver positions to the map. Kafka streams validated locations into MongoDB.",
+    "In ShipGoods, Socket.IO and Redis deliver driver positions to the map. The server periodically saves the driver’s location to MongoDB.",
   cloud:
     "Himanshu worked with Azure at MAQ Software and with Google Cloud and Firebase at MobiGuest. He also used Docker and Kubernetes in Tiknow.",
 };
@@ -38,7 +38,7 @@ type Turn = { role: "user" | "assistant"; content: string };
 const topics = [
   [
     "shipgoods",
-    /\b(ship ?goods?|ritu|sarvam|logistics|shipment|live tracking|driver tracking|voice assistant)\b/,
+    /\b(ship ?goods?|shubh|sarvam|logistics|shipment|live tracking|driver tracking|voice assistant)\b/,
   ],
   ["ultrasound", /ultra ?sound|referral|health cent|himachal.*portal/],
   ["bidkaro", /bid ?karo|auction|bidding|redis lock|concurrent bids/],
@@ -89,7 +89,12 @@ function normalize(question: string) {
 
 function projectAnswer(project: typeof projects[number], q: string) {
   if (source.test(q)) return `${project.title} source code\n${project.githubUrl}`;
-  if (/video|recording/.test(q) && project.videoUrl) return project.videoUrl;
+  if (/video|recording/.test(q)) {
+    if (project.videoUrl) return project.videoUrl;
+    return `Try the interactive ${project.title} demo in Selected Work. It uses sample data.\n${
+      project.url || project.githubUrl
+    }`;
+  }
   if (demo.test(q) || /link|website|url/.test(q)) {
     const link = project.url ? "Live site " + project.url : "Source code " + project.githubUrl;
     return `Open ${project.title} in Selected Work and tap Try demo to explore it with sample data.\n${link}`;
@@ -109,7 +114,8 @@ function roleAnswer(role: typeof stops[number], q: string) {
     if (/auth|token|login|sign.in/.test(q)) return details.auth;
     if (/performance|faster|optimi|charts|refresh|loading|challenge/.test(q)) return details.dashboard;
   }
-  if (role.id === "mobiguest" && /backend|node|firebase|migrat|api/.test(q)) return details.migration;
+  if (role.id === "mobiguest" && /backend|node|firebase|migrat|api/.test(q) && !stack.test(q))
+    return details.migration;
   const website = role.links.find(([, href]) => href.startsWith("https://"))?.[1];
   if (/when|dates|duration|how long|tenure/.test(q)) return heading;
   if (stack.test(q)) return heading + "\n" + role.tools.join(", ");
@@ -181,7 +187,9 @@ export function portfolioAnswer(question: string, history: Turn[] = []) {
       .join("\n\n");
   if (/\b(languages?|java|javascript|sql)\b/.test(q)) return details.languages;
   if (/jest|\btests?\b|testing|quality assurance/.test(q)) return details.testing;
-  if (/kafka|socket|websocket|live map/.test(q)) return details.tracking;
+  if (/kafka/.test(q))
+    return "Kafka is in Himanshu’s backend skill set. The current version of ShipGoods uses Socket.IO, Redis and MongoDB for tracking.";
+  if (/socket|websocket|live map/.test(q)) return details.tracking;
   if (/redis|concurren|race condition|locking/.test(q))
     return "BidKaro uses a Redis lock per listing so competing bids are checked against the latest price. ShipGoods uses Redis with Socket.IO to deliver live driver updates.";
   if (/\bai\b|artificial intelligence|llm|groq|gemini|claude|copilot|cursor|grok/.test(q)) return ai;

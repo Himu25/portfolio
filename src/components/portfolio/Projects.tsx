@@ -7,6 +7,7 @@ import projects, { type Project } from "@/data/projects";
 import { Icon } from "./Icons";
 import ProjectIllustration from "./ProjectIllustration";
 import TrackingDemo from "@/components/site/demos/TrackingDemo";
+import { Playback, useShowcase } from "@/components/site/Showcase";
 import SectionTitle from "@/components/site/SectionTitle";
 import { Auction, Blog, Ticket, Referral } from "./Demos";
 import ProjectSkills from "./ProjectSkills";
@@ -35,10 +36,9 @@ function Source({ project }: { project: Project }) {
 
 export default function Projects() {
   const dialog = useRef<HTMLDialogElement>(null);
-  const [selected, setSelected] = useState(0);
-  const [paused, setPaused] = useState(false);
-  const [visible, setVisible] = useState(false);
-  const showcase = useRef<HTMLDivElement>(null);
+  const { selected, setSelected, paused, setPaused, visible, showcase, advance, navigate } = useShowcase(
+    projects.length
+  );
   const [active, setActive] = useState<Project | null>(null);
   const Demo = active && demos[active.id];
 
@@ -52,19 +52,6 @@ export default function Projects() {
   useEffect(() => {
     const node = showcase.current;
     if (!node) return;
-    let inView = !("IntersectionObserver" in window);
-    const update = () => setVisible(inView && !document.hidden);
-    const observer = inView
-      ? null
-      : new IntersectionObserver(
-          ([entry]) => {
-            inView = entry.intersectionRatio >= 0.35;
-            update();
-          },
-          { threshold: 0.35 }
-        );
-    observer?.observe(node);
-    update();
     function fromHash() {
       const i = projects.findIndex((project) => location.hash === "#" + project.id);
       if (i < 0) return;
@@ -73,22 +60,16 @@ export default function Projects() {
       node?.scrollIntoView({ block: "start", behavior: "instant" });
     }
     fromHash();
-    document.addEventListener("visibilitychange", update);
     window.addEventListener("hashchange", fromHash);
-    return () => {
-      observer?.disconnect();
-      document.removeEventListener("visibilitychange", update);
-      window.removeEventListener("hashchange", fromHash);
-    };
-  }, []);
+    return () => window.removeEventListener("hashchange", fromHash);
+  }, [showcase, setSelected, setPaused]);
 
-  function select(i: number, focus = false) {
+  function select(i: number) {
     setPaused(true);
     setSelected(i);
     if (projects.some((p) => location.hash === "#" + p.id)) {
       history.replaceState(history.state, "", "#" + projects[i].id);
     }
-    if (focus) document.getElementById(projects[i].id)?.focus({ preventScroll: true });
   }
 
   return (
@@ -97,26 +78,17 @@ export default function Projects() {
         <SectionTitle index="01" label="Selected Work">
           Shipped systems, <span>not just features.</span>
         </SectionTitle>
-        <div className="work-controls">
-          <span className="work-count" aria-label={`Project ${selected + 1} of ${projects.length}`}>
-            <b>{selected + 1}</b> / {projects.length}
-          </span>
-          <button
-            className="work-play"
-            type="button"
-            onClick={(event) => {
-              event.currentTarget.focus({ preventScroll: true });
-              if (paused && projects.some((p) => location.hash === "#" + p.id))
-                history.replaceState(history.state, "", "#projects");
-              setPaused(!paused);
-            }}
-            aria-label={paused ? "Play project showcase" : "Pause project showcase"}
-          >
-            <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-              <path d={paused ? "M6 3.5 16 10 6 16.5Z" : "M5.5 4h3v12h-3zm6 0h3v12h-3z"} />
-            </svg>
-          </button>
-        </div>
+        <Playback
+          label="project showcase"
+          selected={selected}
+          count={projects.length}
+          paused={paused}
+          toggle={() => {
+            if (paused && projects.some((p) => location.hash === "#" + p.id))
+              history.replaceState(history.state, "", "#projects");
+            setPaused(!paused);
+          }}
+        />
       </div>
       <div className="work-index reveal" ref={showcase} data-paused={paused} data-visible={visible}>
         <div className="work-list" role="tablist" aria-label="All projects" aria-orientation="vertical">
@@ -131,17 +103,7 @@ export default function Projects() {
               aria-controls={"work-" + project.id}
               tabIndex={selected === i ? 0 : -1}
               onClick={() => select(i)}
-              onKeyDown={(event) => {
-                const keys: Record<string, number> = {
-                  ArrowDown: (i + 1) % projects.length,
-                  ArrowUp: (i + projects.length - 1) % projects.length,
-                  Home: 0,
-                  End: projects.length - 1,
-                };
-                if (!Object.hasOwn(keys, event.key)) return;
-                event.preventDefault();
-                select(keys[event.key], true);
-              }}
+              onKeyDown={(event) => navigate(event, select)}
             >
               <span className="work-number" aria-hidden="true">
                 {String(i + 1).padStart(2, "0")}
@@ -152,13 +114,7 @@ export default function Projects() {
               </span>
               <Icon name="right" size={18} />
               {selected === i && (
-                <span
-                  aria-hidden="true"
-                  className="work-progress"
-                  onAnimationEnd={() => {
-                    if (!paused && visible) setSelected((current) => (current + 1) % projects.length);
-                  }}
-                />
+                <span aria-hidden="true" className="work-progress" onAnimationEnd={advance} />
               )}
             </button>
           ))}

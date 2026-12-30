@@ -34,7 +34,12 @@ test("Portfolio on desktop, mobile and short screens", async (t) => {
   assert.equal(await current.innerText(), "MAQ Software");
   assert.equal(await page.locator(".hero .status").getAttribute("href"), "https://maqsoftware.com/");
   assert.match(await page.locator(".hero [aria-label=LinkedIn]").getAttribute("href"), /linkedin.com/);
+  const resume = page.locator(".nav-resume");
+  assert.equal(await resume.getAttribute("href"), "/Himanshu_Singh_Resume.pdf");
+  const pdf = await page.request.get(url + "/Himanshu_Singh_Resume.pdf");
+  assert.equal(pdf.headers()["content-type"], "application/pdf");
   await page.locator(".journey-index button").first().click();
+  await page.locator("#story-una[aria-hidden=false]").waitFor();
   assert.equal(await current.innerText(), "IIIT Una");
   await page.locator(".journey-index button").nth(3).click();
   await page.emulateMedia({ reducedMotion: "no-preference" });
@@ -47,18 +52,28 @@ test("Portfolio on desktop, mobile and short screens", async (t) => {
   await page.keyboard.press("Escape");
   await page.locator(".journey-index").scrollIntoViewIfNeeded();
   await page.waitForTimeout(800);
-  await page.locator(".journey-play").click();
-  assert.equal(
-    await page.locator(".journey-progress i").evaluate((e) => getComputedStyle(e).animationPlayState),
-    "paused"
+  const journeyPlayback = page.locator("#journey .work-play");
+  const journeyProgress = page.locator("#journey .work-progress");
+  await journeyPlayback.click();
+  assert.equal(await journeyProgress.evaluate((el) => getComputedStyle(el).animationPlayState), "running");
+  await journeyProgress.evaluate((el) =>
+    el
+      .getAnimations()
+      .find((animation) => animation.animationName === "project-time")
+      .finish()
   );
+  await page.locator("#story-freelance").waitFor();
+  await journeyPlayback.click();
+  assert.equal(await journeyProgress.evaluate((e) => getComputedStyle(e).animationPlayState), "paused");
+  await page.locator("#stop-freelance").press("ArrowUp");
+  assert.equal(await current.innerText(), "MAQ Software");
   const ids = ["shipgoods", "ultrasound", "bidkaro", "ticketing-app", "ai-blog"];
-  const showcase = page.locator(".work-index");
-  const progress = page.locator(".work-progress");
-  const playback = page.locator(".work-play");
+  const showcase = page.locator("#projects .work-index");
+  const progress = page.locator("#projects .work-progress");
+  const playback = page.locator("#projects .work-play");
   await page.mouse.move(0, 0);
   await showcase.evaluate((el) => el.scrollIntoView({ behavior: "instant", block: "center" }));
-  await page.waitForSelector('.work-index[data-visible="true"]');
+  await page.waitForSelector('#projects .work-index[data-visible="true"]');
   const playState = () => progress.evaluate((el) => getComputedStyle(el).animationPlayState);
   for (const id of [...ids.slice(1), ids[0]]) {
     assert.equal(await playState(), "running");
@@ -140,13 +155,14 @@ test("Portfolio on desktop, mobile and short screens", async (t) => {
     assert.deepEqual(overflow, [], String(width) + "px overflow " + overflow.join(" "));
     await shot(page.locator("#journey"), "journey-" + width);
     await shot(page.locator("#hero"), "intro-" + width);
-    assert.equal(await page.locator(".journey-index").isVisible(), width > 740);
-    assert.equal(await page.getByLabel("Select journey stop").isVisible(), width <= 740);
+    assert.equal(await page.locator(".journey-index button:visible").count(), 5);
+    assert.equal(await page.locator(".hero-photo").count(), 0);
+    assert(await resume.isVisible());
     assert.equal(await page.locator("header .ask-trigger").count(), width <= 740 ? 0 : 1);
     assert.equal(await page.locator("header + .floating-chat").count(), width <= 740 ? 1 : 0);
     if (width <= 740) {
       assert.equal(await trigger.textContent(), "");
-      assert(await page.locator(".hero-photo").isVisible());
+      assert.equal(await page.locator(".hero .social:visible").count(), 3);
       assert.equal(await page.locator(".motion-toggle").isVisible(), false);
       assert.equal(await trigger.locator("span").first().isVisible(), false);
       assert(await trigger.locator(".chat-icon").isVisible());
@@ -161,10 +177,10 @@ test("Portfolio on desktop, mobile and short screens", async (t) => {
       const boxes = await page.evaluate(() => {
         const bounds = (selector) => document.querySelector(selector).getBoundingClientRect();
         return {
-          centers: [".hero-photo", ".hero .status", ".hero h1", ".role", ".hero-email"].map((selector) => {
-            const { x, width } = bounds(selector);
-            return x + width / 2;
-          }),
+          starts: [".hero .status", ".hero h1", ".role", ".about", ".hero-email"].map(
+            (selector) => bounds(selector).x
+          ),
+          lastSocial: bounds(".hero .social:last-child").right,
           badge: bounds(".hero .status").height,
           inset: bounds(".hero .actions").left,
           headings: Array.from(
@@ -176,16 +192,15 @@ test("Portfolio on desktop, mobile and short screens", async (t) => {
           ),
         };
       });
-      for (const center of boxes.centers)
-        assert(Math.abs(center - width / 2) <= 1, "Off-center hero at " + width);
+      for (const x of boxes.starts) assert.equal(x, boxes.inset);
+      assert(boxes.lastSocial <= width - boxes.inset + 1);
       assert(boxes.badge < 43, "Wrapped status at " + width);
       for (const left of boxes.headings) assert.equal(left, boxes.inset);
       for (const row of boxes.rows) {
         for (const button of row) {
-          assert(Math.abs(button.width - row[0].width) < 1 && button.y === row[0].y && button.height >= 44);
+          assert(button.y === row[0].y && button.height >= 44);
         }
         assert.equal(row[0].left, boxes.inset);
-        assert(Math.abs(row.at(-1).right - (width - boxes.inset)) < 0.1);
       }
       const menu = page.getByRole("button", { name: "Menu", exact: true });
       await menu.focus();
@@ -216,7 +231,7 @@ test("Portfolio on desktop, mobile and short screens", async (t) => {
     }
     await page.keyboard.press("Escape");
     assert.equal(await trigger.evaluate((e) => e === document.activeElement), true);
-    assert.equal(await page.locator(".work-name:visible").count(), ids.length);
+    assert.equal(await page.locator("#projects .work-name:visible").count(), ids.length);
     const initialHeight = (await showcase.boundingBox()).height;
     for (const id of ids) {
       const toggle = page.locator("#" + id);
@@ -242,6 +257,26 @@ test("Portfolio on desktop, mobile and short screens", async (t) => {
       assert(
         await page.locator(".project-dialog[open]").evaluate((e) => e.scrollWidth <= e.clientWidth + 1)
       );
+      if (id === "shipgoods" && [1200, 390].includes(width)) {
+        const dialog = page.locator(".project-dialog");
+        const action = (name) => dialog.getByRole("button", { name, exact: true }).click();
+        assert.match(await dialog.locator(".agent-title").innerText(), /Shubh/);
+        await action("Skip ahead");
+        await action("Move my pickup");
+        await action("Keep Gate 2");
+        await action("Move my pickup");
+        await action("Verify sample code");
+        await action("Confirm Gate 3");
+        assert.match(await dialog.locator(".d-bar").innerText(), /Gate 3/);
+        await action("Arrive");
+        assert.match(await dialog.locator(".tr-eta").innerText(), /Gate 3/);
+        await action("Replay");
+        assert.match(await dialog.locator(".d-bar").innerText(), /Gate 2/);
+        await action("Skip ahead");
+        await action("Arrive");
+        await action("Move my pickup");
+        assert.match(await dialog.locator(".tr-log").innerText(), /already arrived/);
+      }
       await page.locator(".dismiss").click();
     }
     await page.locator("#ai-blog").press("ArrowDown");
@@ -258,7 +293,8 @@ test("Portfolio on desktop, mobile and short screens", async (t) => {
     t.diagnostic("Checked viewport " + width + "x" + height);
   }
   for (const [i, name] of ["IIIT Una", "Nixon Bit", "MobiGuest", "MAQ Software", "Freelancing"].entries()) {
-    await page.getByLabel("Select journey stop").selectOption(String(i));
+    await page.locator(".journey-index button").nth(i).click();
+    await current.filter({ hasText: name }).waitFor();
     assert.equal(await current.innerText(), name);
     assert.match(
       await page.locator(".weather-caption").innerText(),
@@ -397,7 +433,7 @@ test("Portfolio on desktop, mobile and short screens", async (t) => {
   assert.equal(await activeStop.innerText(), "Freelancing");
   await swipe(120, 5);
   assert.equal(await activeStop.innerText(), "MAQ Software");
-  await phone.getByLabel("Select journey stop").selectOption("0");
+  await phone.locator("#stop-una").tap();
   await phone.locator('.story[aria-hidden=false] a[href="#ticketing-app"]').tap();
   await phone.locator("#work-ticketing-app").waitFor();
   await phone.waitForURL("**/#ticketing-app");

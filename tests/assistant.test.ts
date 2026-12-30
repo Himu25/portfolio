@@ -52,7 +52,12 @@ test("no key required for the recruiter shortcuts and project answers", async ()
     ["Which college?", /IIIT Una/],
     ["What is his Codolio DSA profile?", /codolio\.com\/profile\/Himanshu638684/],
     ["Nixon Bit", /Delhi Police/],
-    ["How does ShipGoods work?", /Sarvam/],
+    ["How does ShipGoods work?", /Shubh.*Sarvam/],
+    [
+      "Which skills did he use at MobiGuest?",
+      /React.js.*Next.js.*Node.js.*Firebase.*Firestore.*Google Cloud.*MUI.*LLMs/,
+    ],
+    ["Can I see the ShipGoods recording?", /shipgoods-web.onrender.com/],
     ["When can he join?", /immediately/],
     ["What's his tech stack?", /PostgreSQL/],
     ["Is there a demo?", /sample data/],

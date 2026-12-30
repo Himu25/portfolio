@@ -34,53 +34,43 @@ function position(progress: number) {
   return { x: 330, y: 40, a: -90 };
 }
 const TOTAL_KM = 12;
-const PICKUP_ALERT = 0.8;
+const NEAR_PICKUP = 0.8;
+// The second gate adds a short eastbound leg to the sample map.
+const EXTRA_LEG = 22;
+const GATE_OFFSET_KM = 0.4;
 const eta = (km: number) => Math.max(1, Math.ceil(km * 2.5));
 const DURATION = 36000;
 
 type Msg = { who: "bot" | "me" | "tool"; text: string };
 
-const QUESTIONS: { q: string; tool: string; allowed: boolean; reply: (km: number) => string }[] = [
+const greeting: Msg = {
+  who: "bot",
+  text: "Namaste! I’m Shubh from ShipGoods. How can I help with your pickup?",
+};
+const QUESTIONS = [
   {
     q: "Driver kab tak aayega?",
-    tool: "trip-info",
-    allowed: true,
-    reply: (km) =>
+    tool: "trip_status",
+    reply: (km: number) =>
       km === 0
-        ? "Driver pahunch chuka hai, pickup point par aapka intezaar kar raha hai."
+        ? "Driver pickup point par aapka intezaar kar raha hai."
         : `Driver lagbhag ${eta(km)} minute mein pahunch jayega.`,
   },
-  {
-    q: "Driver kaun hai?",
-    tool: "trip-info",
-    allowed: true,
-    reply: () => "Aapke driver Ramesh hain, white Maruti Swift, number DL 3C AB 1234. Rating 4.8.",
-  },
-  {
-    q: "Gaadi kahan khadi hai?",
-    tool: "find-vehicle",
-    allowed: true,
-    reply: (km) =>
-      km === 0
-        ? "Gaadi Gate 2 ke saamne khadi hai, hazard lights on hain."
-        : "Gaadi abhi raste mein hai. Pahunchte hi main location bata dunga.",
-  },
+  { q: "Who’s my driver?", tool: "trip_status", reply: () => "Ramesh is driving a white pickup truck." },
   {
     q: "Traffic kaisa hai?",
-    tool: "traffic-info",
-    allowed: true,
-    reply: (km) =>
+    tool: "trip_status",
+    reply: (km: number) =>
       km === 0
-        ? "Driver Gate 2 par hai."
+        ? "Driver pahunch gaya hai."
         : km > 3
         ? "Aage thoda traffic hai. ETA mein delay shaamil hai."
         : "Ab raasta clear hai.",
   },
   {
-    q: "Mera refund kar do",
-    tool: "Refund",
-    allowed: false,
-    reply: () => "Refund main nahi kar sakta. Main aapko support team se jod raha hoon.",
+    q: "What’s the fare?",
+    tool: "booking_details",
+    reply: () => "The fare is ₹480. Pay in the app after delivery.",
   },
 ];
 
@@ -88,13 +78,17 @@ export default function TrackingDemo() {
   const elapsed = useRef(0);
   const [p, setP] = useState(0);
   const [running, setRunning] = useState(false);
-  const pos = position(p);
-  const [log, setLog] = useState<Msg[]>([
-    { who: "bot", text: "Namaste! Main Ritu hoon. Start the trip or ask me about your pickup." },
-  ]);
-  const called = useRef({ near: false, arrived: false });
+
+  const [log, setLog] = useState<Msg[]>([greeting]);
+  const [change, setChange] = useState<"idle" | "verify" | "confirm" | "moved">("idle");
+  const moved = change === "moved";
+  const progress = moved ? (p * (length + EXTRA_LEG)) / length : p;
+  const nearPickup = progress >= NEAR_PICKUP - Number.EPSILON;
+  const pos = progress > 1 ? { x: 330 + (progress - 1) * length, y: 40, a: 0 } : position(progress);
+  const gate = moved ? "Gate 3" : "Gate 2";
+  const pending = change === "verify" || change === "confirm";
   const logRef = useRef<HTMLDivElement>(null);
-  const km = TOTAL_KM * (1 - p);
+  const km = (TOTAL_KM + (moved ? GATE_OFFSET_KM : 0)) * (1 - p);
 
   useEffect(() => {
     if (!running) return;
@@ -112,69 +106,59 @@ export default function TrackingDemo() {
   }, [running]);
 
   useEffect(() => {
-    const push = (m: Msg[]) => setLog((l) => [...l, ...m]);
-    if (p >= PICKUP_ALERT && p < 1 && !called.current.near) {
-      called.current.near = true;
-      push([
-        { who: "tool", text: "Pickup call · ETA within 6 minutes" },
-        {
-          who: "bot",
-          text: "Aapka driver kuch hi minute mein pahunchne wala hai. Aap Gate 2 par aa sakte hain?",
-        },
-      ]);
-    }
-    if (p >= 1 && !called.current.arrived) {
-      called.current.arrived = true;
-      push([
-        { who: "tool", text: "Driver arrived · Gate 2" },
-        { who: "bot", text: "Aapka driver pahunch gaya hai. White Swift, Gate 2 ke saamne." },
-      ]);
-    }
-  }, [p]);
-
-  useEffect(() => {
     logRef.current?.scrollTo?.({ top: logRef.current.scrollHeight, behavior: "auto" });
   }, [log]);
 
-  const ask = (k: number) => {
-    const item = QUESTIONS[k];
-    setLog((l) => [
-      ...l,
-      { who: "me", text: item.q },
-      {
-        who: "tool",
-        text: item.allowed ? `→ ${item.tool}` : `✕ ${item.tool} is not on the allowed tool list`,
-      },
-      { who: "bot", text: item.reply(km) },
+  function exchange(question: string, tool: string, answer: string) {
+    setLog((previous) => [
+      ...previous,
+      { who: "me", text: question },
+      { who: "tool", text: tool },
+      { who: "bot", text: answer },
     ]);
-  };
+  }
+
+  function requestMove() {
+    if (p >= 1) {
+      exchange(
+        "Move my pickup",
+        "trip_status",
+        "The driver has already arrived. Please meet them at Gate 2."
+      );
+      return;
+    }
+    setRunning(false);
+    setChange("verify");
+    exchange("Move my pickup", "trip_status", "First, verify the booking using the sample support code.");
+  }
 
   const reset = () => {
-    called.current = { near: false, arrived: false };
+    setChange("idle");
     setRunning(false);
     elapsed.current = 0;
     setP(0);
-    setLog([{ who: "bot", text: "Namaste! Main Ritu hoon. Start the trip or ask me about your pickup." }]);
+    setLog([greeting]);
   };
 
   return (
     <div className="demo">
       <div className="d-bar">
         <strong>
-          <Icon name="truck" /> Connaught Place · Gate 2
+          <Icon name="truck" /> Connaught Place · {gate}
         </strong>
         <span style={{ display: "flex", gap: 8 }}>
           {p < 1 && (
             <button
               className="d-btn ghost"
+              disabled={pending}
               onClick={() => {
-                const next = p < PICKUP_ALERT ? PICKUP_ALERT : 1;
+                const next = nearPickup ? 1 : NEAR_PICKUP;
                 setRunning(false);
                 elapsed.current = next * DURATION;
                 setP(next);
               }}
             >
-              {p < PICKUP_ALERT ? "Skip to call" : "Arrive"}
+              {nearPickup ? "Arrive" : "Skip ahead"}
             </button>
           )}
           {p >= 1 ? (
@@ -182,7 +166,7 @@ export default function TrackingDemo() {
               Replay
             </button>
           ) : (
-            <button className="d-btn" onClick={() => setRunning((r) => !r)}>
+            <button className="d-btn" disabled={pending} onClick={() => setRunning((r) => !r)}>
               {running ? "Pause" : p > 0 ? "Resume" : "Start trip"}
             </button>
           )}
@@ -232,7 +216,7 @@ export default function TrackingDemo() {
               </text>
             </g>
             <path
-              d={ROUTE}
+              d={moved ? ROUTE + " L352,40" : ROUTE}
               fill="none"
               stroke="rgba(15,123,108,.25)"
               strokeWidth="8"
@@ -240,7 +224,7 @@ export default function TrackingDemo() {
               strokeLinejoin="round"
             />
             <path
-              d={ROUTE}
+              d={moved ? ROUTE + " L352,40" : ROUTE}
               fill="none"
               stroke="var(--tint)"
               strokeWidth="4"
@@ -251,8 +235,10 @@ export default function TrackingDemo() {
               strokeDashoffset={-p}
             />
             <circle cx="40" cy="300" r="6" fill="white" stroke="var(--tint)" strokeWidth="3" />
-            <path fill="#152d28" d="M330 43q-15-14-15-24a15 15 0 0 1 30 0q0 10-15 24Z" />
-            <circle cx="330" cy="19" r="6" fill="white" />
+            <g transform={moved ? "translate(22 0)" : undefined}>
+              <path fill="#152d28" d="M330 43q-15-14-15-24a15 15 0 0 1 30 0q0 10-15 24Z" />
+              <circle cx="330" cy="19" r="6" fill="white" />
+            </g>
             <g transform={`translate(${pos.x},${pos.y}) rotate(${pos.a})`}>
               <circle r="15" fill="var(--tint)" stroke="white" strokeWidth="3" />
               <path d="M9,0 L-7,-7 L-3,0 L-7,7 Z" fill="white" />
@@ -260,7 +246,7 @@ export default function TrackingDemo() {
           </svg>
           <div className="tr-eta">
             <b>{p === 1 ? "Arrived" : `${km.toFixed(1)} km`}</b>
-            <div style={{ color: "var(--muted)" }}>{p === 1 ? "Gate 2" : `ETA ${eta(km)} min`}</div>
+            <div style={{ color: "var(--muted)" }}>{p === 1 ? gate : `ETA ${eta(km)} min`}</div>
           </div>
           <div className="tr-progress" style={{ transform: `scaleX(${p})` }} />
         </div>
@@ -268,8 +254,8 @@ export default function TrackingDemo() {
           <div className="agent-title">
             <Icon name="audio" size={24} />
             <div>
-              <b>Ritu · Pickup assistant</b>
-              <small>Hindi · Simulated transcript</small>
+              <b>Shubh · ShipGoods Support</b>
+              <small>Hindi & English · Simulated call</small>
             </div>
           </div>
           <div role="log" className="tr-log" ref={logRef}>
@@ -280,11 +266,65 @@ export default function TrackingDemo() {
             ))}
           </div>
           <div className="chips">
-            {QUESTIONS.map((x, k) => (
-              <button key={x.q} className="chip" onClick={() => ask(k)}>
-                {x.q}
-              </button>
-            ))}
+            {pending ? (
+              <>
+                {change === "verify" ? (
+                  <button
+                    className="chip"
+                    onClick={() => {
+                      setChange("confirm");
+                      exchange(
+                        "Verify sample code",
+                        "verify_code → pickup_quote",
+                        "Gate 3 is 400 m away. The fare stays ₹480. Confirm the change?"
+                      );
+                    }}
+                  >
+                    Verify sample code
+                  </button>
+                ) : (
+                  <button
+                    className="chip"
+                    onClick={() => {
+                      // Preserve the truck position as the route gains a final leg.
+                      const rerouted = (p * length) / (length + EXTRA_LEG);
+                      setP(rerouted);
+                      elapsed.current = rerouted * DURATION;
+                      setChange("moved");
+                      exchange(
+                        "Confirm Gate 3",
+                        "pickup_confirm",
+                        "Pickup changed to Gate 3. Your driver has the new location."
+                      );
+                    }}
+                  >
+                    Confirm Gate 3
+                  </button>
+                )}
+                <button
+                  className="chip"
+                  onClick={() => {
+                    setChange("idle");
+                    exchange("Keep Gate 2", "booking_details", "Your pickup is still at Gate 2.");
+                  }}
+                >
+                  Keep Gate 2
+                </button>
+              </>
+            ) : (
+              <>
+                {QUESTIONS.map((x) => (
+                  <button key={x.q} className="chip" onClick={() => exchange(x.q, x.tool, x.reply(km))}>
+                    {x.q}
+                  </button>
+                ))}
+                {!moved && (
+                  <button className="chip" onClick={requestMove}>
+                    Move my pickup
+                  </button>
+                )}
+              </>
+            )}
           </div>
         </div>
       </div>

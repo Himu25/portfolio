@@ -123,6 +123,7 @@ export function Nav() {
               hs
             </span>
             <span className="nav-full-name">{Strings.fullName}</span>
+            <span className="nav-role">Full-Stack Engineer</span>
           </a>
           <nav id="section-nav" className={menu ? "nav-links expanded" : "nav-links"} aria-label="Sections">
             {links.map((l) => (
@@ -136,6 +137,16 @@ export function Nav() {
               </a>
             ))}
           </nav>
+          <a
+            className="nav-resume"
+            href={Strings.resume}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="View résumé (PDF)"
+            onClick={() => setMenu(false)}
+          >
+            Résumé <Icon name="upRight" size={14} />
+          </a>
           {!phone && <ChatLauncher floating={false} onOpen={openChat} />}
           <button
             type="button"

@@ -65,14 +65,14 @@ function LiveRoute() {
       <g transform="translate(333 157)">
         <rect width="188" height="43" rx="21.5" fill="#100f1f" stroke="#726695" />
         <text x="19" y="27" fill="#f0eaff" fontSize="16" fontWeight="550">
-          Ritu
+          Shubh
         </text>
         {[3, 8, 15, 9, 5, 19, 26, 12, 16, 7, 3, 10, 18, 24, 16, 8, 13, 6, 3].map((h, i) => (
           <rect
             key={i}
             className="work-wave"
             style={{ animationDelay: -i * 0.31 + "s" }}
-            x={63 + i * 5.7}
+            x={78 + i * 5.25}
             y={21.5 - h / 2}
             width="3"
             height={h}

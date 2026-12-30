@@ -4,12 +4,10 @@ export default function SectionTitle({
   index,
   label,
   children,
-  mobileAction,
 }: {
   index: string;
   label: string;
   children: ReactNode;
-  mobileAction?: ReactNode;
 }) {
   return (
     <div className="section-title reveal">
@@ -19,7 +17,6 @@ export default function SectionTitle({
           <span className="desktop-label">{label}</span>
         </p>
         <h2 className="mobile-heading">{label}</h2>
-        {mobileAction}
       </div>
       <h2 className="desktop-heading">{children}</h2>
     </div>

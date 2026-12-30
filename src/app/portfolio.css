@@ -134,7 +134,7 @@
 .work-art[data-scene="ai-blog"] {
   --light: #565476;
 }
-.work-story h3 {
+:is(.work-story h3, .story-heading) {
   margin-top: 23px;
   font-size: clamp(23px, 2.2vw, 30px);
   font-weight: 520;
@@ -142,7 +142,7 @@
   letter-spacing: -0.03em;
   text-wrap: balance;
 }
-.work-story p {
+:is(.work-story, .story) p {
   font-size: 15.5px;
   line-height: 1.65;
   color: #b8b7c4;
@@ -212,7 +212,7 @@
 }
 @media (prefers-reduced-motion: no-preference) {
   html:not([data-still]) .work-progress {
-    animation: project-time 8s linear forwards;
+    animation: project-time var(--showcase-duration, 8s) linear forwards;
   }
   html:not([data-still]) .work-story[aria-hidden="false"] {
     animation: project-in 0.5s var(--ease);
@@ -231,7 +231,7 @@
   }
 }
 @media (hover: hover) {
-  .work-index:has(.work-links:hover) .work-progress {
+  .work-index:has(.work-links:hover, .weather-caption:hover) .work-progress {
     animation-play-state: paused !important;
   }
 }
@@ -248,7 +248,7 @@ html[data-still] .work-play {
     column-gap: 4%;
     grid-template-columns: minmax(0, 38fr) minmax(0, 58fr);
   }
-  .work-story p {
+  :is(.work-story, .story) p {
     font-size: 15px;
   }
   .work-links {
@@ -300,11 +300,11 @@ html[data-still] .work-play {
   .work-art {
     border-radius: 12px;
   }
-  .work-story h3 {
+  :is(.work-story h3, .story-heading) {
     font-size: 22px;
     margin-top: 17px;
   }
-  .work-story p {
+  :is(.work-story, .story) p {
     font-size: 14.5px;
     line-height: 1.55;
   }

@@ -371,43 +371,45 @@ export default function JourneyScene({
     : thermal;
   return (
     <div className="postcard" data-palette={palette} data-thermal={thermal} data-scene={scene}>
-      <svg className="landscape" viewBox="0 0 480 360" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
-        <Sky {...{ night, cloudy, rain, snow }} />
-        {scene === 0 ? <Mountains /> : <Cityscape scene={scene} />}
-        {night && <rect width="480" height="360" fill="#151740" opacity=".36" />}
-      </svg>
-      <div className="weather-light" aria-hidden="true" />
-      {cloudy && <div className="weather-haze" data-fog={sky === "Fog"} aria-hidden="true" />}
-      {(rain || snow) && <Precipitation snow={snow} />}
-      <div className="weather-caption">
-        <span>
-          <Icon name="pin" size={14} />
-          {location}
-        </span>
-        <a
-          href="https://open-meteo.com/"
-          target="_blank"
-          rel="noreferrer"
-          title={
-            weather
-              ? "Weather from Open-Meteo · " +
-                new Date(weather.time).toLocaleTimeString("en-IN", {
-                  timeZone: "Asia/Kolkata",
-                  hour: "numeric",
-                  minute: "2-digit",
-                }) +
-                " IST"
-              : "Open-Meteo"
-          }
-        >
-          {weather && (
-            <strong>
-              {temperature}°C · {sky}
-            </strong>
-          )}
-          <small>Open-Meteo ↗</small>
-        </a>
+      <div className="sky-frame">
+        <svg className="landscape" viewBox="0 24 480 268" aria-hidden="true" preserveAspectRatio="none">
+          <Sky {...{ night, cloudy, rain, snow }} />
+          {scene === 0 ? <Mountains /> : <Cityscape scene={scene} />}
+          {night && <rect width="480" height="360" fill="#151740" opacity=".36" />}
+        </svg>
+        <div className="weather-light" aria-hidden="true" />
+        {cloudy && <div className="weather-haze" data-fog={sky === "Fog"} aria-hidden="true" />}
+        <div className="weather-caption">
+          <span>
+            <Icon name="pin" size={14} />
+            {location}
+          </span>
+          <a
+            href="https://open-meteo.com/"
+            target="_blank"
+            rel="noreferrer"
+            title={
+              weather
+                ? "Weather from Open-Meteo · " +
+                  new Date(weather.time).toLocaleTimeString("en-IN", {
+                    timeZone: "Asia/Kolkata",
+                    hour: "numeric",
+                    minute: "2-digit",
+                  }) +
+                  " IST"
+                : "Open-Meteo"
+            }
+          >
+            {weather && (
+              <strong>
+                {temperature}°C · {sky}
+              </strong>
+            )}
+            <small>Open-Meteo ↗</small>
+          </a>
+        </div>
       </div>
+      {(rain || snow) && <Precipitation snow={snow} />}
     </div>
   );
 }
