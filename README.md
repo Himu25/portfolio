@@ -13,7 +13,7 @@ Visit [localhost on port 4000](http://localhost:4000). Run `npm run lint` and `n
 
 ## Interactive projects
 
-Select a project to read its engineering story, then use **Try demo**. On phones each story expands below its project name. Links from Journey open the matching story. The five demos run locally with sample data. Closing a demo resets its state.
+All five project names stay visible together. The illustrated stories rotate every eight seconds while the section is in view. Select a name to pause on its story, then use **Try demo**. The play button resumes rotation. Reduced motion and the global animation switch disable autoplay. Links from Journey open the matching story. The five demos run locally with sample data. Closing a demo resets its state.
 
 - ShipGoods shows a simulated driver approaching Connaught Place. Start the trip or skip to the six-minute pickup alert. Ritu answers scripted questions about traffic and pickup in Hindi. No call is placed.
 - The Himachal Ultrasound Portal issues a sample referral token, lets a private centre accept or release it, and tracks the visit through completion. It uses no real patient data.
@@ -34,7 +34,7 @@ The project repositories, ShipGoods recording and deployed AI Blog are separate 
 
 ## Portfolio assistant
 
-Open **Ask about me** in the desktop navigation or tap the floating chat icon at the bottom right on mobile. The phone and email links use the public contact details in `src/constants/strings.ts`.
+Open **Ask about me** in the desktop navigation or tap the floating chat icon at the bottom right on mobile. The full-page Contact section and the assistant share phone, email, LinkedIn, GitHub and Codolio details from `src/constants/strings.ts`.
 
 Set `GEMINI_API_KEY` in an ignored `.env.local` file or in the deployment’s server environment, then restart Next.js. The default is `gemini-3.1-flash-lite`. To select a different model, set `GEMINI_MODEL`. A server with only `GROQ_API_KEY` uses Groq and accepts an optional `GROQ_MODEL`. Never commit a key or use a public environment variable for it.
 

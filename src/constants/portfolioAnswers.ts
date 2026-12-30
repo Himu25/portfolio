@@ -7,7 +7,7 @@ const skills = groups.map((group) => group.title + " — " + group.items.map(([n
 const aiTools = assistants.map(([name]) => name).join(", ");
 const experience = `Himanshu has ${Strings.experience} of experience, including ${Strings.breakdown}. He now freelances from Noida and is available immediately for full-time software engineering roles.`;
 const contact = `Call Himanshu at ${Strings.phone} or email ${Strings.emailUsername}.`;
-const profiles = [Strings.linkedInLink, Strings.githubLink].join("\n");
+const profiles = [Strings.linkedInLink, Strings.githubLink, Strings.dsaProfileLink].join("\n");
 const graduation = stops.find((s) => s.id === "una")!;
 const education = `Himanshu studied Computer Science and Engineering at ${
   graduation.name
@@ -141,6 +141,8 @@ export function portfolioAnswer(question: string, history: Turn[] = []) {
     )
   )
     return contact + (/linkedin|social/.test(q) ? "\n" + profiles : "");
+  if (/codolio|codlio|coding profile|dsa profile|problem[ -]solving profile|leetcode/.test(q))
+    return "Himanshu’s DSA practice is on Codolio.\n" + Strings.dsaProfileLink;
   if (/linkedin|socials?|profiles? links?/.test(q)) return profiles;
   if (
     !topic(q) &&
@@ -203,7 +205,8 @@ export function portfolioAnswer(question: string, history: Turn[] = []) {
       graduation.name +
       " · " +
       graduation.tools.join(", ") +
-      ". He applied these fundamentals in four college projects."
+      ". He applied these fundamentals in four college projects.\n" +
+      Strings.dsaProfileLink
     );
   if (/live (projects?|sites?|demos?|links?)|deployed projects/.test(q)) {
     return projects

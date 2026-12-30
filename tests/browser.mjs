@@ -52,7 +52,62 @@ test("Portfolio on desktop, mobile and short screens", async (t) => {
     await page.locator(".journey-progress i").evaluate((e) => getComputedStyle(e).animationPlayState),
     "paused"
   );
+  const ids = ["shipgoods", "ultrasound", "bidkaro", "ticketing-app", "ai-blog"];
+  const showcase = page.locator(".work-index");
+  const progress = page.locator(".work-progress");
+  const playback = page.locator(".work-play");
+  await page.mouse.move(0, 0);
+  await showcase.evaluate((el) => el.scrollIntoView({ behavior: "instant", block: "center" }));
+  await page.waitForSelector('.work-index[data-visible="true"]');
+  const playState = () => progress.evaluate((el) => getComputedStyle(el).animationPlayState);
+  for (const id of [...ids.slice(1), ids[0]]) {
+    assert.equal(await playState(), "running");
+    await progress.evaluate((el) =>
+      el
+        .getAnimations()
+        .find((a) => a.animationName === "project-time")
+        .finish()
+    );
+    await page.locator("#work-" + id).waitFor();
+  }
+  await playback.click();
+  assert.equal(await playState(), "paused");
+  await playback.click();
+  assert.equal(await playState(), "running");
+  await page.locator("#ultrasound").click();
+  assert.equal(await playState(), "paused");
+  await playback.click();
+  assert.equal(await playState(), "running");
+  await page.locator(".motion-toggle").click();
+  assert.equal(await playback.isVisible(), false);
+  assert.equal(await progress.evaluate((el) => el.getAnimations().length), 0);
+  await page.locator(".motion-toggle").click();
   await page.emulateMedia({ reducedMotion: "reduce" });
+  assert.equal(await playback.isVisible(), false);
+  assert.equal(await progress.evaluate((el) => el.getAnimations().length), 0);
+  assert.deepEqual(
+    await page.locator("#contact a").evaluateAll((links) => links.map((a) => a.getAttribute("href"))),
+    [
+      "mailto:Himanshu638684@gmail.com",
+      "tel:+916386845325",
+      "https://linkedin.com/in/Himanshu255",
+      "https://github.com/Himu25",
+      "https://codolio.com/profile/Himanshu638684",
+      "#top",
+    ]
+  );
+  await page.evaluate(() =>
+    Object.defineProperty(navigator, "clipboard", {
+      value: {
+        writeText: async (text) => {
+          window.copiedText = text;
+        },
+      },
+    })
+  );
+  await page.getByRole("button", { name: "Copy email address" }).click();
+  assert.equal(await page.evaluate(() => window.copiedText), "Himanshu638684@gmail.com");
+  assert.equal(await page.locator(".contact-direct [role=status]").textContent(), "Copied");
   for (const [width, height] of [
     [1200, 900],
     [961, 760],
@@ -67,7 +122,17 @@ test("Portfolio on desktop, mobile and short screens", async (t) => {
     await page.setViewportSize({ width, height });
     await page.waitForTimeout(120);
     const overflow = await page.evaluate(() =>
-      ["html", ".nav-in", ".facts", ".journey-index", ".journey-card", ".hero-copy"].filter((s) => {
+      [
+        "html",
+        ".nav-in",
+        ".facts",
+        ".journey-index",
+        ".journey-card",
+        ".hero-copy",
+        ".contact-content",
+        ".work-index",
+        ".work-list",
+      ].filter((s) => {
         let e = document.querySelector(s);
         return e.scrollWidth > e.clientWidth + 1;
       })
@@ -106,7 +171,7 @@ test("Portfolio on desktop, mobile and short screens", async (t) => {
             document.querySelectorAll(".mobile-heading"),
             (el) => el.getBoundingClientRect().left
           ),
-          rows: Array.from(document.querySelectorAll(".hero .actions, .connect .actions"), (el) =>
+          rows: Array.from(document.querySelectorAll(".hero .actions"), (el) =>
             Array.from(el.querySelectorAll(".button"), (button) => button.getBoundingClientRect().toJSON())
           ),
         };
@@ -151,13 +216,17 @@ test("Portfolio on desktop, mobile and short screens", async (t) => {
     }
     await page.keyboard.press("Escape");
     assert.equal(await trigger.evaluate((e) => e === document.activeElement), true);
-    for (const id of ["shipgoods", "ultrasound", "bidkaro", "ticketing-app", "ai-blog"]) {
-      const toggle = page.locator("#" + id + " .work-toggle");
-      if ((await toggle.getAttribute("aria-expanded")) === "false") await toggle.click();
+    assert.equal(await page.locator(".work-name:visible").count(), ids.length);
+    const initialHeight = (await showcase.boundingBox()).height;
+    for (const id of ids) {
+      const toggle = page.locator("#" + id);
+      await toggle.click();
+      assert.equal(await toggle.getAttribute("aria-selected"), "true");
+      assert.equal((await showcase.boundingBox()).height, initialHeight);
       const panel = page.locator("#work-" + id);
       await panel.waitFor();
       assert.equal(await page.locator(".work-story:visible").count(), 1);
-      assert.equal(await page.locator(".work-art").getAttribute("data-scene"), id);
+      assert.equal(await panel.locator(".work-art").getAttribute("data-scene"), id);
       assert.match(await panel.locator("p").innerText(), /^I /);
       assert.match(
         await panel.locator("a").first().getAttribute("href"),
@@ -175,12 +244,16 @@ test("Portfolio on desktop, mobile and short screens", async (t) => {
       );
       await page.locator(".dismiss").click();
     }
-    if (width <= 740) {
-      const toggle = page.locator("#ai-blog .work-toggle");
-      await toggle.press("Enter");
-      assert.equal(await page.locator(".work-story:visible").count(), 0);
-      await toggle.press("Space");
-      assert.equal(await page.locator("#work-ai-blog").isVisible(), true);
+    await page.locator("#ai-blog").press("ArrowDown");
+    await page.locator("#work-shipgoods").waitFor();
+    await page.locator("#shipgoods").press("End");
+    await page.locator("#work-ai-blog").waitFor();
+    if (height >= 568) {
+      const contact = await page.locator("#contact").boundingBox();
+      assert(
+        contact.height <= height - (width <= 740 ? 62 : 74) + 1,
+        "Contact height " + contact.height + " at width " + width
+      );
     }
     t.diagnostic("Checked viewport " + width + "x" + height);
   }
@@ -330,7 +403,7 @@ test("Portfolio on desktop, mobile and short screens", async (t) => {
   await phone.waitForURL("**/#ticketing-app");
   await phone.reload();
   await phone.locator("#work-ticketing-app").waitFor();
-  await phone.locator("#bidkaro .work-toggle").tap();
+  await phone.locator("#bidkaro").tap();
   await phone.locator("#work-bidkaro").waitFor();
   assert.equal(new URL(phone.url()).hash, "#bidkaro");
   assert.deepEqual(errors, []);

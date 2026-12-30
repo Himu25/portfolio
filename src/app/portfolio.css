@@ -1,24 +1,51 @@
-/* Project selector and the open engineering story share one reading order. */
+.work-heading {
+  position: relative;
+}
+.work-controls {
+  position: absolute;
+  right: 0;
+  top: -12px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.work-count {
+  font: 13px var(--mono);
+  color: var(--muted);
+  white-space: nowrap;
+}
+.work-count b {
+  color: var(--accent);
+  font-weight: 550;
+}
+.work-play {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid var(--edge);
+  background: #15151d;
+  color: #ded9f1;
+}
+.work-play:hover {
+  border-color: var(--accent);
+}
 .work-index {
   display: grid;
   grid-template-columns: minmax(0, 37fr) minmax(0, 57fr);
-
-  align-items: stretch;
   column-gap: 6%;
   margin-top: 44px;
 }
-.work-entry {
-  display: contents;
-}
-.work-entry h3 {
-  grid-column: 1;
-  border-top: 1px solid var(--line);
-}
-.work-entry:last-child h3 {
+.work-list {
+  display: grid;
+  grid-auto-rows: 1fr;
   border-bottom: 1px solid var(--line);
 }
 .work-toggle {
   display: grid;
+  position: relative;
+  border-top: 1px solid var(--line);
   align-items: center;
   grid-template-columns: auto 1fr auto;
   gap: clamp(12px, 1.5vw, 22px);
@@ -52,29 +79,43 @@
   color: #696773;
   transition: transform 0.25s var(--ease);
 }
-.work-toggle[aria-expanded="true"] {
-  cursor: default;
+.work-toggle[aria-selected="true"] {
+  background: linear-gradient(90deg, transparent, #b4a5ff0c);
 }
-.work-toggle:is(:hover, [aria-expanded="true"], :focus-visible) {
+.work-toggle:is(:hover, [aria-selected="true"], :focus-visible) {
   color: var(--ink);
 }
-.work-toggle:is(:hover, [aria-expanded="true"], :focus-visible) :is(svg, .work-number) {
+.work-toggle:is(:hover, [aria-selected="true"], :focus-visible) :is(svg, .work-number) {
   color: var(--accent);
 }
-.work-toggle[aria-expanded="true"] svg {
+.work-toggle[aria-selected="true"] svg {
   transform: translateX(5px);
 }
-.work-toggle[aria-expanded="true"] small {
+.work-toggle[aria-selected="true"] small {
   color: #c5bcee;
 }
-.work-story {
+/* All stories share a fixed area so cycling never moves the page. */
+.work-panels {
+  display: grid;
   min-width: 0;
-  grid-column: 2;
-  grid-row: 1/-1;
-  align-self: start;
 }
-.work-story[hidden] {
-  display: none;
+.work-story {
+  grid-area: 1/1;
+  min-width: 0;
+}
+.work-story[aria-hidden="true"] {
+  visibility: hidden;
+  pointer-events: none;
+}
+.work-progress {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  height: 2px;
+  width: 100%;
+  background: var(--accent);
+  z-index: 1;
+  transform-origin: left;
 }
 .work-art {
   width: 100%;
@@ -93,7 +134,7 @@
 .work-art[data-scene="ai-blog"] {
   --light: #565476;
 }
-.work-story h4 {
+.work-story h3 {
   margin-top: 23px;
   font-size: clamp(23px, 2.2vw, 30px);
   font-weight: 520;
@@ -155,17 +196,51 @@
     transform: scaleY(0.3);
   }
 }
-@media (prefers-reduced-motion: no-preference) {
-  .work-story:not([hidden]) {
-    animation: up 0.35s var(--ease);
+@keyframes project-time {
+  from {
+    transform: scaleX(0);
   }
-  .work-flow {
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes project-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-still]) .work-progress {
+    animation: project-time 8s linear forwards;
+  }
+  html:not([data-still]) .work-story[aria-hidden="false"] {
+    animation: project-in 0.5s var(--ease);
+  }
+  .work-story[aria-hidden="false"] .work-flow {
     animation: work-route 2.4s linear infinite;
   }
-  .work-wave {
+  .work-story[aria-hidden="false"] .work-wave {
     animation: work-speak 0.55s ease-in-out alternate infinite;
     transform-box: fill-box;
     transform-origin: center;
+  }
+  .work-index:is([data-paused="true"], [data-visible="false"], :focus-within) .work-progress,
+  body:has(dialog[open]) .work-progress {
+    animation-play-state: paused !important;
+  }
+}
+@media (hover: hover) {
+  .work-index:has(.work-links:hover) .work-progress {
+    animation-play-state: paused !important;
+  }
+}
+html[data-still] .work-play {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .work-play {
+    display: none;
   }
 }
 @media (max-width: 960px) {
@@ -181,49 +256,61 @@
   }
 }
 @media (max-width: 740px) {
+  .work-controls {
+    top: 0;
+    height: 40px;
+    gap: 9px;
+  }
+  .work-play {
+    width: 40px;
+    height: 40px;
+  }
+  .work-count {
+    font-size: 12px;
+  }
   .work-index {
     display: block;
     margin-top: 0;
-    border-bottom: 1px solid var(--line);
   }
-  .work-entry:last-child h3 {
-    border-bottom: none;
+  .work-list {
+    margin-bottom: 20px;
   }
   .work-toggle {
-    min-height: 74px;
-    padding: 14px 0;
-    gap: 14px;
-  }
-  .work-toggle[aria-expanded="true"] {
-    cursor: pointer;
-  }
-  .work-toggle[aria-expanded="true"] svg {
-    transform: none;
+    min-height: 46px;
+    padding: 0 6px 0 0;
+    gap: 12px;
   }
   .work-name {
-    font-size: 19px;
+    font-size: 16px;
   }
   .work-name small {
-    font-size: 12.5px;
-    margin-top: 4px;
+    display: none;
   }
-  .work-story {
-    padding: 4px 0 22px;
+  .work-toggle svg {
+    width: 15px;
+    opacity: 0;
+  }
+  .work-toggle[aria-selected="true"] svg {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  .work-number {
+    font-size: 11px;
   }
   .work-art {
     border-radius: 12px;
   }
-  .work-story h4 {
+  .work-story h3 {
     font-size: 22px;
-    margin-top: 18px;
+    margin-top: 17px;
   }
   .work-story p {
     font-size: 14.5px;
-    line-height: 1.58;
+    line-height: 1.55;
   }
   .work-stack {
     font-size: 11.5px;
-    margin-top: 13px;
+    margin-top: 12px;
   }
   .work-stack li:not(:last-child)::after {
     margin-inline: 6px;
@@ -235,14 +322,14 @@
   }
 }
 @media (max-width: 360px) {
-  .work-name {
-    font-size: 17px;
-  }
-  .work-toggle {
-    gap: 10px;
-  }
   .work-links {
     font-size: 12.5px;
     gap: 0 16px;
+  }
+  .work-toggle {
+    min-height: 44px;
+  }
+  .work-name {
+    font-size: 15px;
   }
 }

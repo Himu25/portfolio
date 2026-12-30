@@ -50,6 +50,7 @@ test("no key required for the recruiter shortcuts and project answers", async ()
     ["What is his mobile number?", /\+916386845325/],
     ["How do I contact him?", /\+916386845325/],
     ["Which college?", /IIIT Una/],
+    ["What is his Codolio DSA profile?", /codolio\.com\/profile\/Himanshu638684/],
     ["Nixon Bit", /Delhi Police/],
     ["How does ShipGoods work?", /Sarvam/],
     ["When can he join?", /immediately/],

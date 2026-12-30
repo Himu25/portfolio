@@ -35,144 +35,179 @@ function Source({ project }: { project: Project }) {
 
 export default function Projects() {
   const dialog = useRef<HTMLDialogElement>(null);
-  const [selected, setSelected] = useState<string | null>(projects[0].id);
-  const [compact, setCompact] = useState(false);
-  const index = useRef<HTMLDivElement>(null);
-  const scrollToSelection = useRef(false);
+  const [selected, setSelected] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const [visible, setVisible] = useState(false);
+  const showcase = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState<Project | null>(null);
   const Demo = active && demos[active.id];
 
   function open(project: Project) {
+    setPaused(true);
     setActive(project);
     dialog.current?.showModal();
     if (dialog.current) dialog.current.scrollTop = 0;
   }
 
   useEffect(() => {
-    const phone = window.matchMedia("(max-width: 740px)");
-    const resize = () => {
-      setCompact(phone.matches);
-      if (!phone.matches) setSelected((id) => id ?? projects[0].id);
-    };
-    // A Journey link can point to a project that is currently closed.
+    const node = showcase.current;
+    if (!node) return;
+    let inView = !("IntersectionObserver" in window);
+    const update = () => setVisible(inView && !document.hidden);
+    const observer = inView
+      ? null
+      : new IntersectionObserver(
+          ([entry]) => {
+            inView = entry.intersectionRatio >= 0.35;
+            update();
+          },
+          { threshold: 0.35 }
+        );
+    observer?.observe(node);
+    update();
     function fromHash() {
-      const project = projects.find((p) => location.hash === "#" + p.id);
-      if (!project) return;
-      setSelected(project.id);
-      if (!phone.matches) index.current?.scrollIntoView({ block: "start", behavior: "instant" });
+      const i = projects.findIndex((project) => location.hash === "#" + project.id);
+      if (i < 0) return;
+      setSelected(i);
+      setPaused(true);
+      node?.scrollIntoView({ block: "start", behavior: "instant" });
     }
-    resize();
     fromHash();
-    phone.addEventListener("change", resize);
+    document.addEventListener("visibilitychange", update);
     window.addEventListener("hashchange", fromHash);
     return () => {
-      phone.removeEventListener("change", resize);
+      observer?.disconnect();
+      document.removeEventListener("visibilitychange", update);
       window.removeEventListener("hashchange", fromHash);
     };
   }, []);
 
-  useEffect(() => {
-    if (!compact || !selected) return;
-    const heading = document.getElementById(selected);
-    if (!heading) return;
-    if (location.hash === "#" + selected || scrollToSelection.current) {
-      scrollToSelection.current = false;
-      heading.scrollIntoView({ block: "start", behavior: "instant" });
-    }
-  }, [compact, selected]);
-
-  function select(id: string) {
-    const next = compact && selected === id ? null : id;
+  function select(i: number, focus = false) {
+    setPaused(true);
+    setSelected(i);
     if (projects.some((p) => location.hash === "#" + p.id)) {
-      history.replaceState(history.state, "", "#" + (next ?? "projects"));
+      history.replaceState(history.state, "", "#" + projects[i].id);
     }
-    scrollToSelection.current = compact && !!next;
-    setSelected(next);
+    if (focus) document.getElementById(projects[i].id)?.focus({ preventScroll: true });
   }
 
   return (
-    <section className="wrap section" id="projects">
-      <SectionTitle index="01" label="Selected Work">
-        Shipped systems, <span>not just features.</span>
-      </SectionTitle>
-      <div
-        className="work-index reveal"
-        ref={index}
-        style={{ gridTemplateRows: "repeat(" + projects.length + ", auto)" }}
-      >
-        {projects.map((project, i) => {
-          const expanded = selected === project.id;
-          const panel = "work-" + project.id;
-          return (
-            <div key={project.id} className="work-entry">
-              <h3 id={project.id}>
+    <section className="wrap section" id="projects" aria-label="Selected projects">
+      <div className="work-heading">
+        <SectionTitle index="01" label="Selected Work">
+          Shipped systems, <span>not just features.</span>
+        </SectionTitle>
+        <div className="work-controls">
+          <span className="work-count" aria-label={`Project ${selected + 1} of ${projects.length}`}>
+            <b>{selected + 1}</b> / {projects.length}
+          </span>
+          <button
+            className="work-play"
+            type="button"
+            onClick={(event) => {
+              event.currentTarget.focus({ preventScroll: true });
+              if (paused && projects.some((p) => location.hash === "#" + p.id))
+                history.replaceState(history.state, "", "#projects");
+              setPaused(!paused);
+            }}
+            aria-label={paused ? "Play project showcase" : "Pause project showcase"}
+          >
+            <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path d={paused ? "M6 3.5 16 10 6 16.5Z" : "M5.5 4h3v12h-3zm6 0h3v12h-3z"} />
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div className="work-index reveal" ref={showcase} data-paused={paused} data-visible={visible}>
+        <div className="work-list" role="tablist" aria-label="All projects" aria-orientation="vertical">
+          {projects.map((project, i) => (
+            <button
+              key={project.id}
+              id={project.id}
+              className="work-toggle"
+              type="button"
+              role="tab"
+              aria-selected={selected === i}
+              aria-controls={"work-" + project.id}
+              tabIndex={selected === i ? 0 : -1}
+              onClick={() => select(i)}
+              onKeyDown={(event) => {
+                const keys: Record<string, number> = {
+                  ArrowDown: (i + 1) % projects.length,
+                  ArrowUp: (i + projects.length - 1) % projects.length,
+                  Home: 0,
+                  End: projects.length - 1,
+                };
+                if (!Object.hasOwn(keys, event.key)) return;
+                event.preventDefault();
+                select(keys[event.key], true);
+              }}
+            >
+              <span className="work-number" aria-hidden="true">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <span className="work-name">
+                {project.title}
+                <small>{project.focus}</small>
+              </span>
+              <Icon name="right" size={18} />
+              {selected === i && (
+                <span
+                  aria-hidden="true"
+                  className="work-progress"
+                  onAnimationEnd={() => {
+                    if (!paused && visible) setSelected((current) => (current + 1) % projects.length);
+                  }}
+                />
+              )}
+            </button>
+          ))}
+        </div>
+        <div className="work-panels">
+          {projects.map((project, i) => (
+            <article
+              key={project.id}
+              id={"work-" + project.id}
+              className="work-story"
+              role="tabpanel"
+              aria-hidden={selected !== i}
+              aria-labelledby={project.id}
+              tabIndex={selected === i ? 0 : -1}
+            >
+              <ProjectIllustration id={project.id} />
+              <h3>{project.headline}</h3>
+              <p>{project.description}</p>
+              <ul className="work-stack" aria-label="Core technologies">
+                {project.tags.slice(0, 4).map((skill) => (
+                  <li key={skill}>{skill}</li>
+                ))}
+              </ul>
+              <div className="work-links">
                 <button
-                  className="work-toggle"
-                  aria-expanded={expanded}
-                  aria-disabled={expanded && !compact}
-                  aria-controls={panel}
                   type="button"
-                  onClick={() => select(project.id)}
+                  onClick={() => open(project)}
+                  aria-haspopup="dialog"
+                  aria-label={"Try " + project.title + " demo"}
                 >
-                  <span className="work-number" aria-hidden="true">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <span className="work-name">
-                    {project.title}
-                    <small>{project.focus}</small>
-                  </span>
-                  {compact ? (
-                    <svg
-                      aria-hidden="true"
-                      width="17"
-                      height="17"
-                      viewBox="0 0 18 18"
-                      stroke="currentColor"
-                      strokeWidth="1.5"
-                    >
-                      <path d={expanded ? "M2 9h14" : "M2 9h14M9 2v14"} />
-                    </svg>
-                  ) : (
-                    <Icon name="right" size={18} />
-                  )}
+                  <Icon name="play" size={17} /> Try demo
                 </button>
-              </h3>
-              <article id={panel} className="work-story" hidden={!expanded} aria-labelledby={project.id}>
-                {expanded && <ProjectIllustration id={project.id} />}
-                <h4>{project.headline}</h4>
-                <p>{project.description}</p>
-                <ul className="work-stack" aria-label="Core technologies">
-                  {project.tags.slice(0, 4).map((skill) => (
-                    <li key={skill}>{skill}</li>
-                  ))}
-                </ul>
-                <div className="work-links">
-                  <button
-                    type="button"
-                    onClick={() => open(project)}
-                    aria-haspopup="dialog"
-                    aria-label={"Try " + project.title + " demo"}
-                  >
-                    <Icon name="play" size={17} /> Try demo
-                  </button>
-                  <a
-                    href={project.githubUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    aria-label={project.title + " on GitHub"}
-                  >
-                    <FontAwesomeIcon icon={faGithub} /> GitHub
+                <a
+                  href={project.githubUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={project.title + " on GitHub"}
+                >
+                  <FontAwesomeIcon icon={faGithub} /> GitHub
+                </a>
+                {project.url && (
+                  <a href={project.url} target="_blank" rel="noreferrer">
+                    Live site <Icon name="upRight" size={14} />
                   </a>
-                  {project.url && (
-                    <a href={project.url} target="_blank" rel="noreferrer">
-                      Live site <Icon name="upRight" size={14} />
-                    </a>
-                  )}
-                </div>
-              </article>
-            </div>
-          );
-        })}
+                )}
+              </div>
+            </article>
+          ))}
+        </div>
       </div>
       <dialog
         className="project-dialog"

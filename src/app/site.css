@@ -46,10 +46,6 @@ body.site {
 .social,
 .status,
 .facts a,
-.email,
-.connect,
-footer,
-footer a,
 .story-links a,
 .motion-toggle,
 .eyebrow {
@@ -86,8 +82,7 @@ footer a,
 .nav-links a:is(:hover, [aria-current]),
 .social:hover,
 .motion-toggle:hover,
-footer a:hover,
-.email a:hover {
+footer a:hover {
   color: white;
 }
 .nav-links [aria-current]::after {
@@ -348,8 +343,7 @@ footer a:hover,
   line-height: 1.2;
   letter-spacing: -0.025em;
 }
-.story p,
-.connect p {
+.story p {
   margin-top: 12px;
   color: var(--muted);
   font-size: 15.5px;
@@ -446,33 +440,6 @@ footer a:hover,
 .toolbox li[data-tool="Next.js"] img {
   filter: brightness(0) invert(1);
 }
-.connect,
-footer {
-  justify-content: space-between;
-  gap: 20px;
-  flex-wrap: wrap;
-}
-.email {
-  margin-top: 12px;
-  gap: 10px;
-  font-size: clamp(16px, 2vw, 21px);
-  letter-spacing: -0.025em;
-}
-.email button,
-footer a {
-  display: flex;
-  gap: 6px;
-  align-items: center;
-  color: var(--muted);
-  font-size: 13px;
-}
-footer {
-  margin-top: 82px;
-  padding-top: 24px;
-  border-top: 1px solid var(--line);
-  color: var(--muted);
-  font-size: 13px;
-}
 @media (max-width: 960px) {
   .wrap,
   .nav-in {
@@ -514,9 +481,6 @@ footer {
 @media (max-width: 740px), (pointer: coarse) and (max-width: 960px) and (max-height: 540px) {
   html {
     scroll-padding-bottom: calc(80px + env(safe-area-inset-bottom));
-  }
-  #contact {
-    padding-bottom: calc(82px + env(safe-area-inset-bottom));
   }
   .nav .nav-in {
     height: 60px;
@@ -654,8 +618,7 @@ footer {
   .compact-intro {
     display: inline;
   }
-  .hero .actions,
-  .connect .actions {
+  .hero .actions {
     width: 100%;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -752,11 +715,6 @@ footer {
   .eyebrow {
     display: none;
   }
-  .connect p {
-    font-size: 14.5px;
-    margin-top: 7px;
-    line-height: 1.55;
-  }
   .ai-workflow {
     padding: 17px 16px;
     margin-top: 0;
@@ -798,44 +756,6 @@ footer {
   .toolbox img {
     width: 16px;
     height: 16px;
-  }
-  .connect {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 14px;
-  }
-  .connect p {
-    margin-top: 0;
-  }
-  .connect .email {
-    justify-content: space-between;
-    font-size: clamp(16px, 4.55vw, 21px);
-    gap: 6px;
-    margin-top: 6px;
-  }
-  .email button {
-    min-height: 44px;
-    min-width: 44px;
-    position: relative;
-    justify-content: center;
-  }
-  .email button span {
-    position: absolute;
-    top: 80%;
-    font-size: 11px;
-  }
-  .connect .button {
-    min-height: 44px;
-    font-size: 13px;
-    padding: 0 15px;
-  }
-  footer {
-    margin-top: 30px;
-    padding-top: 12px;
-    font-size: 12px;
-  }
-  footer a {
-    min-height: 44px;
   }
 }
 @media (max-width: 375px) {

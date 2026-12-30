@@ -7,6 +7,7 @@ export const answerLimit = 1200;
 export const historyLimit = 6;
 
 export const linkLabel = new Map<string, string>([
+  [Strings.dsaProfileLink, "Codolio · DSA practice"],
   [Strings.githubLink, "GitHub profile"],
   [Strings.linkedInLink, "LinkedIn profile"],
 ]);
